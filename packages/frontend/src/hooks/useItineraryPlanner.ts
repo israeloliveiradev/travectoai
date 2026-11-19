@@ -1,61 +1,87 @@
-import { useState, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { streamItinerary } from '../services/api.js';
 import {
   Itinerary,
   OrchestrationStepEvent,
   OrchestrationStepName,
+  ResolvedDestinationPreview,
   TravelPreferenceFormValues,
 } from '../types/index.js';
-import { streamItinerary } from '../services/api.js';
+
+export type PlannerStatus = 'idle' | 'planning' | 'ready' | 'failed';
 
 export function useItineraryPlanner() {
   const [itinerary, setItinerary] = useState<Itinerary | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [status, setStatus] = useState<PlannerStatus>('idle');
   const [currentStep, setCurrentStep] = useState<OrchestrationStepName | null>(null);
   const [stepEvents, setStepEvents] = useState<OrchestrationStepEvent[]>([]);
+  const [destinationPreview, setDestinationPreview] = useState<ResolvedDestinationPreview | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [lastRequest, setLastRequest] = useState<TravelPreferenceFormValues | null>(null);
+  const abortRef = useRef<(() => void) | null>(null);
 
-  const planTrip = useCallback((form: TravelPreferenceFormValues) => {
-    setIsLoading(true);
+  useEffect(() => () => abortRef.current?.(), []);
+
+  const planTrip = useCallback((form: TravelPreferenceFormValues, callbacks?: {
+    onReady?: (itinerary: Itinerary, stepEvents: OrchestrationStepEvent[]) => void;
+    onFailure?: (message: string) => void;
+  }) => {
+    abortRef.current?.();
+    setStatus('planning');
     setError(null);
-    setItinerary(null);
     setStepEvents([]);
+    setDestinationPreview(null);
     setCurrentStep('collect_preferences');
+    setLastRequest(form);
+    const receivedEvents: OrchestrationStepEvent[] = [];
 
-    const abortFn = streamItinerary(form, {
+    abortRef.current = streamItinerary(form, {
       onStep: (event) => {
+        receivedEvents.push(event);
         setCurrentStep(event.step);
-        setStepEvents((prev) => [...prev, event]);
+        setStepEvents([...receivedEvents]);
+        if (event.data?.destination) setDestinationPreview(event.data.destination);
       },
       onCompleted: (result) => {
         setItinerary(result);
         setCurrentStep('completed');
-        setIsLoading(false);
+        setStatus('ready');
+        callbacks?.onReady?.(result, [...receivedEvents]);
       },
-      onError: (err) => {
-        setError(err);
-        setIsLoading(false);
+      onError: (message) => {
+        setError(message);
+        setStatus('failed');
+        callbacks?.onFailure?.(message);
       },
     });
+  }, []);
 
-    return abortFn;
+  const showItinerary = useCallback((value: Itinerary) => {
+    abortRef.current?.();
+    setItinerary(value);
+    setStatus('ready');
+    setError(null);
   }, []);
 
   const reset = useCallback(() => {
+    abortRef.current?.();
     setItinerary(null);
-    setIsLoading(false);
+    setStatus('idle');
     setCurrentStep(null);
-    setStepEvents([]);
+    setDestinationPreview(null);
     setError(null);
   }, []);
 
   return {
     itinerary,
-    isLoading,
+    status,
     currentStep,
     stepEvents,
+    destinationPreview,
     error,
+    lastRequest,
     planTrip,
+    showItinerary,
     reset,
   };
 }
-

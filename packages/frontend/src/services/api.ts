@@ -11,82 +11,87 @@ import {
 
 const API_BASE = '/api';
 
-export async function checkHealth(): Promise<SystemHealth> {
-  const res = await fetch(`${API_BASE}/health`);
-  if (!res.ok) throw new Error('Falha ao obter status de saúde do backend');
-  return res.json();
+interface ApiEnvelope<T> {
+  success: boolean;
+  data: T;
+  error?: string;
 }
 
-export async function generateItinerary(
-  form: TravelPreferenceFormValues
-): Promise<Itinerary> {
-  const payload = {
-    destination: form.destination,
-    days: form.days,
-    budget: {
-      amount: form.budgetAmount,
-      currency: form.budgetCurrency,
-      tier: form.budgetTier,
-    },
-    style: {
-      type: form.styleType,
-      pace: form.stylePace,
-    },
-    travelersCount: form.travelersCount,
-    specialInterests: form.specialInterests,
-    departureDate: form.departureDate,
-  };
-
-  const res = await fetch(`${API_BASE}/itinerary/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-
-  const json = await res.json();
-  if (!res.ok || !json.success) {
-    throw new Error(json.error || 'Falha ao gerar itinerário');
+async function requestJson<T>(path: string, init: RequestInit, fallbackError: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, init);
+  } catch {
+    throw new Error('Não foi possível falar com o servidor. Verifique se o backend está rodando.');
   }
 
+  const json = (await response.json().catch(() => null)) as ApiEnvelope<T> | null;
+  if (!response.ok || !json?.success) {
+    throw new Error(json?.error || fallbackError);
+  }
   return json.data;
 }
 
-export function streamItinerary(
-  form: TravelPreferenceFormValues,
-  callbacks: {
-    onStep: (event: OrchestrationStepEvent) => void;
-    onCompleted: (itinerary: Itinerary) => void;
-    onError: (err: string) => void;
-  }
-): () => void {
-  const controller = new AbortController();
+const jsonPost = (body: unknown): RequestInit => ({
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(body),
+});
 
-  const payload = {
+function toGenerateItineraryPayload(form: TravelPreferenceFormValues) {
+  return {
     destination: form.destination,
     days: form.days,
-    budget: {
-      amount: form.budgetAmount,
-      currency: form.budgetCurrency,
-      tier: form.budgetTier,
-    },
-    style: {
-      type: form.styleType,
-      pace: form.stylePace,
-    },
+    budget: { amount: form.budgetAmount, currency: form.budgetCurrency },
+    style: { type: form.styleType, pace: form.stylePace },
     travelersCount: form.travelersCount,
     specialInterests: form.specialInterests,
-    departureDate: form.departureDate,
+    departureDate: form.departureDate || undefined,
+  };
+}
+
+export async function checkHealth(): Promise<SystemHealth> {
+  const response = await fetch(`${API_BASE}/health`);
+  if (!response.ok) throw new Error('O backend não respondeu ao health check.');
+  return response.json();
+}
+
+export interface StreamCallbacks {
+  onStep: (event: OrchestrationStepEvent) => void;
+  onCompleted: (itinerary: Itinerary) => void;
+  onError: (message: string) => void;
+}
+
+function parseServerSentEvent(block: string): { event: string; data: string } | null {
+  let event = 'message';
+  const dataLines: string[] = [];
+  for (const line of block.split('\n')) {
+    if (line.startsWith('event:')) event = line.slice(6).trim();
+    else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+  }
+  return dataLines.length > 0 ? { event, data: dataLines.join('\n') } : null;
+}
+
+export function streamItinerary(form: TravelPreferenceFormValues, callbacks: StreamCallbacks): () => void {
+  const controller = new AbortController();
+  let settled = false;
+
+  const dispatch = (event: string, payload: unknown) => {
+    if (event === 'node_step') {
+      callbacks.onStep(payload as OrchestrationStepEvent);
+    } else if (event === 'completed') {
+      settled = true;
+      callbacks.onCompleted((payload as { itinerary: Itinerary }).itinerary);
+    } else if (event === 'error') {
+      settled = true;
+      callbacks.onError((payload as { error?: string }).error || 'Não foi possível criar o roteiro.');
+    }
   };
 
-  fetch(`${API_BASE}/itinerary/stream`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-    signal: controller.signal,
-  })
+  fetch(`${API_BASE}/itinerary/stream`, { ...jsonPost(toGenerateItineraryPayload(form)), signal: controller.signal })
     .then(async (response) => {
       if (!response.ok || !response.body) {
-        throw new Error('Falha ao conectar no stream SSE');
+        throw new Error('O servidor não aceitou o pedido de roteiro.');
       }
 
       const reader = response.body.getReader();
@@ -98,117 +103,69 @@ export function streamItinerary(
         if (done) break;
 
         buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n\n');
-        buffer = lines.pop() || '';
+        const blocks = buffer.split('\n\n');
+        buffer = blocks.pop() ?? '';
 
-        for (const block of lines) {
-          if (!block.trim()) continue;
-
-          let eventName = 'message';
-          let dataText = '';
-
-          const blockLines = block.split('\n');
-          for (const line of blockLines) {
-            if (line.startsWith('event:')) {
-              eventName = line.replace('event:', '').trim();
-            } else if (line.startsWith('data:')) {
-              dataText = line.replace('data:', '').trim();
-            }
-          }
-
-          if (dataText) {
-            try {
-              const parsed = JSON.parse(dataText);
-              if (eventName === 'node_step') {
-                callbacks.onStep(parsed as OrchestrationStepEvent);
-              } else if (eventName === 'completed') {
-                callbacks.onCompleted(parsed.itinerary as Itinerary);
-              } else if (eventName === 'error') {
-                callbacks.onError(parsed.error || 'Erro na orquestração');
-              }
-            } catch (e) {
-              console.error('Falha ao decodificar evento SSE:', e);
-            }
+        for (const block of blocks) {
+          const message = parseServerSentEvent(block);
+          if (!message) continue;
+          try {
+            dispatch(message.event, JSON.parse(message.data));
+          } catch {
+            callbacks.onError('Recebemos uma resposta incompleta do servidor.');
           }
         }
       }
+
+      if (!settled) callbacks.onError('A conexão foi encerrada antes do roteiro ficar pronto.');
     })
-    .catch((err) => {
-      if (err.name !== 'AbortError') {
-        callbacks.onError(err.message || 'Erro de rede no stream do agente');
-      }
+    .catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      callbacks.onError(
+        error instanceof TypeError
+          ? 'Não foi possível falar com o servidor. Verifique se o backend está rodando.'
+          : error instanceof Error
+            ? error.message
+            : 'Não foi possível criar o roteiro.'
+      );
     });
 
   return () => controller.abort();
 }
 
-export async function listRagDocuments(): Promise<{
+export function listRagDocuments(): Promise<{
   documents: IndexedDocument[];
   stats: { totalDocuments: number; totalChunks: number };
 }> {
-  const res = await fetch(`${API_BASE}/rag/documents`);
-  const json = await res.json();
-  if (!res.ok || !json.success) throw new Error(json.error || 'Erro ao carregar documentos RAG');
-  return json.data;
+  return requestJson('/rag/documents', { method: 'GET' }, 'Não foi possível carregar os guias indexados.');
 }
 
-export async function indexRagDocument(payload: {
+export function indexRagDocument(payload: {
   title: string;
   destination: string;
   content: string;
   metadata?: Record<string, unknown>;
 }): Promise<IndexedDocument> {
-  const res = await fetch(`${API_BASE}/rag/index`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const json = await res.json();
-  if (!res.ok || !json.success) throw new Error(json.error || 'Erro ao indexar guia de viagem');
-  return json.data;
+  return requestJson('/rag/index', jsonPost(payload), 'Não foi possível indexar o guia.');
 }
 
-export async function queryRag(payload: {
-  query: string;
-  destination?: string;
-  limit?: number;
-}): Promise<ChunkCitation[]> {
-  const res = await fetch(`${API_BASE}/rag/query`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const json = await res.json();
-  if (!res.ok || !json.success) throw new Error(json.error || 'Erro ao consultar RAG');
-  return json.data;
+export function queryRag(payload: { query: string; destination?: string; limit?: number }): Promise<ChunkCitation[]> {
+  return requestJson('/rag/query', jsonPost(payload), 'A busca semântica falhou.');
 }
 
 export async function deleteRagDocument(id: string): Promise<void> {
-  const res = await fetch(`${API_BASE}/rag/documents/${id}`, {
-    method: 'DELETE',
-  });
-  const json = await res.json();
-  if (!res.ok || !json.success) throw new Error(json.error || 'Erro ao deletar documento');
+  const response = await fetch(`${API_BASE}/rag/documents/${encodeURIComponent(id)}`, { method: 'DELETE' });
+  const json = (await response.json().catch(() => null)) as { success?: boolean; error?: string } | null;
+  if (!response.ok || !json?.success) throw new Error(json?.error || 'Não foi possível remover o guia.');
 }
 
-export async function listMcpTools(): Promise<MCPToolDefinition[]> {
-  const res = await fetch(`${API_BASE}/mcp/tools`);
-  const json = await res.json();
-  if (!res.ok || !json.success) throw new Error(json.error || 'Erro ao carregar tools MCP');
+export function listMcpTools(): Promise<MCPToolDefinition[]> {
+  return requestJson('/mcp/tools', { method: 'GET' }, 'Não foi possível listar as ferramentas MCP.');
+}
+
+export async function executeMcpTool(toolName: string, args: Record<string, unknown>): Promise<MCPToolResult> {
+  const response = await fetch(`${API_BASE}/mcp/execute`, jsonPost({ toolName, arguments: args }));
+  const json = (await response.json().catch(() => null)) as ApiEnvelope<MCPToolResult> | null;
+  if (!response.ok || !json) throw new Error(json?.error || 'A chamada MCP falhou.');
   return json.data;
 }
-
-export async function executeMcpTool(
-  toolName: string,
-  args: Record<string, unknown>
-): Promise<MCPToolResult> {
-  const res = await fetch(`${API_BASE}/mcp/execute`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ toolName, arguments: args }),
-  });
-  const json = await res.json();
-  if (!res.ok) throw new Error(json.error || 'Erro ao executar ferramenta MCP');
-  return json.data;
-}
-

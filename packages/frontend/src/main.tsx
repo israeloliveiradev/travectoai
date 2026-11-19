@@ -1,7 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { App } from './App.js';
+import { BrowserRouter } from 'react-router-dom';
+import 'leaflet/dist/leaflet.css';
 import './index.css';
+import { AppRoutes } from './app/AppRoutes.js';
+import { SessionProvider } from './app/session.js';
+import { ThemedToaster } from './components/ui/ThemedToaster.js';
 
 const rootElement = document.getElementById('root');
 
@@ -11,7 +15,11 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <App />
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <SessionProvider>
+        <AppRoutes />
+        <ThemedToaster />
+      </SessionProvider>
+    </BrowserRouter>
   </React.StrictMode>
 );
-
