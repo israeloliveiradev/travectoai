@@ -289,8 +289,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Templo Senso-ji & Portão Kaminarimon',
         address: '2-3-1 Asakusa, Taito City, Tokyo 111-0032',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuBUcVWZyH6Kwdcep-jFDorf61smH7ZXvKpBiPqwP5fbkKsBY2kqVAYJwUbyaqRTBFiZPSBq26BwMUfEQH1YmEQ87fRvAUgXGBkoyQH9Rp7U2gzp6xRp9a9S7of5K4fBAySODqBKTdlnhY3NzJ18alUXloHlcYYOacj5jMqN-N-MqS6j_LguO2cNK91lRpJDnXi2qcpRUrQheSTQNPRBb8kYMnHJ7lWOh550I847QLvv',
-        imageCredit: 'Foto: © Asakusa Heritage',
+          'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Senso-ji Asakusa · Patrimônio Histórico',
         description:
           'O coração espiritual do bairro histórico de Asakusa, fundado no ano 645. A rua Nakamise oferece doces artesanais ningyo-yaki e leques tradicionais.',
         localTipTitle: 'Dica Local do Travecto',
@@ -306,8 +306,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Tokyo Skytree Town & Almoço Tonkatsu',
         address: '1-1-2 Oshiage, Sumida City, Tokyo 131-0045',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuC_-uRVyUgdNOVnbvodRHcBZJU4kHuyD_e2irZ3OF2ASY-hLLUSujCCz-frsRrtjHKLhdMX8KYAozT9kJprriO67dOhoxzXup8SDMmlmGla0kLaCOWOBKhRIl9x8XqOCqDD1HXmiTPcUa69eCy0i4C-yA4GU7VyDDt8eErnbqEo_BDERazJRiHE48EVDO5hj5Jox51X-JnUs7yyy8tGA_NTzZfqEIFKhGsYnhfYd2bj',
-        imageCredit: 'Skytree View 634m · Avaliação 4.7 ★',
+          'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Tokyo Skytree 634m · Avaliação 4.7 ★',
         description: 'Desfrute de um autêntico Tonkatsu crocante com vista panorâmica da maior torre de transmissão do Japão.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'A estação Oshiage conecta direto com o shopping Solamachi; guarde as malas pesadas nos armários coin lockers do piso B3.',
@@ -327,8 +327,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Akihabara Electric Town & Mandarake Complex',
         address: 'Sotokanda, Chiyoda City, Tokyo 101-0021',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuBK1JMteANL2-p4cJ0iBeVMdzLFcU_eZARbUPhjkil3T2wTPHn8nboM2uokFlxLBowAHFCbDaJ8XIPwZfr5DijS5D-U72icl0-g_w0omE1skN25JpIUahI2y4UUhq9GFd4M3BauJVIp6duUxCxNMse7r5V5MneoGGNABmxPOM5VTLeR0pcmVpfgkXBTMsjxoqhV_4faBWAQgMNAO6kMYc-q97wO4Wq89-HtmkolYqjZ',
-        imageCredit: 'Akihabara Retro & Neon',
+          'https://images.unsplash.com/photo-1578637387939-43c525550085?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Akihabara Electric Town · Cultura Pop & Neon',
         description: 'O epicentro mundial de gadgets, arcades retrô de 6 andares e colecionáveis raros de animação e jogos japoneses.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'Lojas Duty-Free exigem apresentação do passaporte com carimbo de entrada de turista para isenção dos 10% de imposto.',
@@ -445,8 +445,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Mori Art Museum & Roppongi Hills',
         address: '6-10-1 Roppongi, Minato City, Tokyo 106-6150',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuCQAMFxb3iVLpi7C6aYYjDeklGg7h53Xb1bl1Jdh6-Ml9EmnEpfWtOcg1tJriQKyNjGF3anN0qLzv5Fw1d5JE1mTot1n98d9thFxe9aKuyz39e2MX-KEb8CUUdp5CmNTEIw_Gh2lpVnlt_4q_UBOvW_7KUW6tAyK92hpuApEkr739kGQh9DATYklRMDTlEnnoNziKwR3dpKrd9Ccv5DZLsUqG01AEceh7zE-JXZWi-K',
-        imageCredit: 'Mori Building 53º andar',
+          'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Mori Art Museum · Roppongi Hills 53º Andar',
         description: 'Museu inovador que funciona até as 22h, trazendo bienais de vanguarda e arquitetura global.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'O ingresso do museu dá acesso conjunto ao Tokyo City View deck.',
@@ -461,8 +461,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Tokyo Tower & Templo Zojoji',
         address: '4-2-8 Shibakoen, Minato City, Tokyo 105-0011',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuDfv5NbvrpSwFCxWFyOkBPbY3rNN6prh7O1JZPjE1uSSd-xvEH9Aladr2NrN1xykNe198IqdpK6-V2-1ebYSoo_2r5nD8CgDNwIj2a1OO5-S0SxqHp1Z_-vixTNC3_bZoTbMGAR4JEx03rgVR00a32tmTf__S88GOtu8TS5Dc6_Q15OvJrIcUZvEF6bjCHXASnSa8UFvu5Tjwj7QIdIdwkuKHfNLoVJi_tqwXfrbnUc',
-        imageCredit: 'Iluminação Orange Luminous',
+          'https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Tokyo Tower · Iluminação Noturna Orange Luminous',
         description: 'Contemple a torre vermelha iluminada com as lanternas de pedra e o pavilhão antigo do templo Zojoji em primeiro plano.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'As melhores fotos sem multidão ficam no parque Shiba ao lado da escadaria sul.',
@@ -530,8 +530,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Mercado Exterior de Tsukiji (築地場外市場)',
         address: '4-16-2 Tsukiji, Chuo City, Tokyo 104-0045',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuBUcVWZyH6Kwdcep-jFDorf61smH7ZXvKpBiPqwP5fbkKsBY2kqVAYJwUbyaqRTBFiZPSBq26BwMUfEQH1YmEQ87fRvAUgXGBkoyQH9Rp7U2gzp6xRp9a9S7of5K4fBAySODqBKTdlnhY3NzJ18alUXloHlcYYOacj5jMqN-N-MqS6j_LguO2cNK91lRpJDnXi2qcpRUrQheSTQNPRBb8kYMnHJ7lWOh550I847QLvv',
-        imageCredit: 'Tsukiji Fresh Sushi & Ostras',
+          'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Tsukiji Fish Market · Sushis & Sashimis Frescos',
         description: 'Centenas de bancas tradicionais servindo sashimis de atum gordo (otoro), espetinhos de wagyu na brasa e omelete tamagoyaki fresco.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'Chegue com fome às 8h30; coma nas áreas delimitadas em frente às barracas, pois em Tóquio é desaconselhado andar comendo.',
@@ -551,8 +551,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Ginza Six & Jardim Panorâmico de Cobertura',
         address: '6-10-1 Ginza, Chuo City, Tokyo 104-0061',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuD6hHx2gKerEr-va6qIDLIrENW8GO-GLD61t9nEaSvbkg5y2VEpoQ-fIreDFWsFOAxwq68yJ2KNYIuhc4p3nWIs6xu-RZ0ia-k6IyskpJIbkKeFdj-jw7btFM76psEl91c6arpIwGGf2bEDcN5SHTJrgsLwzknwy-MkJQR0URCZcEfJEC_ZNYjObZ3T56ujleses7LZAGybp7nTRGY5CypKHQDl8aiBBZqXoe5-od_y',
-        imageCredit: 'Ginza Six Atrium Art',
+          'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Ginza Six · Arquitetura & Rooftop Garden',
         description: 'Complexo arquitetônico sofisticado com átrio decorado com instalações de Yayoi Kusama e jardim verde no terraço.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'A livraria Tsutaya Books no 6º piso tem cafeteria e livros raros de arte com design arquitetônico único.',
@@ -567,8 +567,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
         title: 'Jardins do Leste do Palácio Imperial (Kōkyo)',
         address: '1-1 Chiyoda, Chiyoda City, Tokyo 100-8111',
         imageUrl:
-          'https://lh3.googleusercontent.com/aida-public/AB6AXuAEYulTGNQAkXMBtiyc5eQvzFzhbzm7kPK_agJGoRggY2D-MZ_iz65c-XJTjk8_lhY9_BHE4OGBwa_Ha9JPJbaSpBHeXS5RqNr3UGP6A2NaHsOVUvdHIHoaf4SufTRBzHCfOELTJmeVbfxcTsuTd_0f_SOQe_N1mdaWBIWqXAHFI_3FWQYuaIX-Pln8o4pZBNzTattupvjNH4diHY1y6vbXbR1UJicCIkLNCwg1uRBA',
-        imageCredit: 'Nijubashi Bridge & Moat',
+          'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&auto=format&fit=crop&q=80',
+        imageCredit: 'Palácio Imperial Kōkyo · Ponte Nijubashi & Fosso Histórico',
         description: 'Passeie pelas fundações de pedra do antigo Castelo Edo e pelos jardins ornamentais da residência oficial da família imperial japonesa.',
         localTipTitle: 'Dica Local do Travecto',
         localTipText: 'Entrada franca pelo portão Otemon; fechado às segundas e sextas-feiras.',
@@ -705,21 +705,20 @@ export const TripPage: React.FC = () => {
   const tileUrl = TILE_LAYERS[theme].url;
 
   return (
-    <div className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-screen">
+    <div className="bg-surface font-body-md text-body-md text-on-surface antialiased h-screen overflow-hidden flex flex-col">
       {/* Sidebar */}
       <DashboardSidebar currentPath="itinerary" />
 
       {/* Main Container indented for sidebar */}
-      <div className="pl-64">
+      <div className="pl-64 h-full flex flex-col overflow-hidden">
         {/* Topbar */}
         <DashboardHeader />
 
-        <main className="relative pt-16 bg-surface w-full min-h-screen">
-          <div className="flex flex-col w-full relative">
-            {/* ========================================================================= */}
-            {/* TOP STICKY TRIP HEADER & CONTEXT BAR                                      */}
-            {/* ========================================================================= */}
-            <header className="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm border-b border-surface-container">
+        <main className="pt-16 flex-1 flex flex-col overflow-hidden w-full relative">
+          {/* ========================================================================= */}
+          {/* TOP STICKY TRIP HEADER & CONTEXT BAR                                      */}
+          {/* ========================================================================= */}
+          <header className="shrink-0 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm border-b border-surface-container z-30">
               <div className="px-space-base py-space-sm flex flex-col gap-space-xs">
                 {/* Top Primary Row */}
                 <div className="flex items-center justify-between gap-space-base">
@@ -844,120 +843,126 @@ export const TripPage: React.FC = () => {
             {/* MODAL / DRAWER: VISÃO GERAL DA VIAGEM                                    */}
             {/* ========================================================================= */}
             {isOverviewOpen && (
-              <aside className="fixed inset-x-0 top-32 mx-auto w-11/12 max-w-5xl z-50 bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-2xl p-space-lg transition-all duration-300 border border-surface-container animate-in fade-in zoom-in-95">
-                <div className="flex items-center justify-between pb-space-sm mb-space-base border-b border-surface-container">
-                  <div className="flex items-center gap-space-sm">
-                    <span className="material-symbols-outlined text-primary text-2xl">analytics</span>
-                    <div>
-                      <h2 className="font-headline-md text-headline-md text-on-surface">
-                        Inteligência Consolidada da Viagem
-                      </h2>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        Discriminação orçamentária, taxas de câmbio dinâmicas e preparação física
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsOverviewOpen(false)}
-                    className="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-lg">close</span>
-                  </button>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-space-base">
-                  {/* Categoria de Consumo */}
-                  <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-sm border border-surface-container">
-                    <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Consumo por Categoria</span>
-                    <div className="flex flex-col gap-space-xs pt-space-xs">
+              <>
+                <div
+                  className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 transition-opacity cursor-pointer"
+                  onClick={() => setIsOverviewOpen(false)}
+                />
+                <aside className="fixed inset-x-0 top-24 mx-auto w-11/12 max-w-5xl z-50 bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-2xl p-space-lg transition-all duration-300 border border-surface-container animate-in fade-in zoom-in-95">
+                  <div className="flex items-center justify-between pb-space-sm mb-space-base border-b border-surface-container">
+                    <div className="flex items-center gap-space-sm">
+                      <span className="material-symbols-outlined text-primary text-2xl">analytics</span>
                       <div>
-                        <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
-                          <span>Hospedagem</span>
-                          <span>42% (¥ 120.000)</span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                          <div className="h-full bg-primary rounded-full" style={{ width: '42%' }}></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
-                          <span>Alimentação &amp; Gastronomia</span>
-                          <span>28% (¥ 80.000)</span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                          <div className="h-full bg-tertiary-container rounded-full" style={{ width: '28%' }}></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
-                          <span>Atrações &amp; Museus</span>
-                          <span>18% (¥ 51.400)</span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                          <div className="h-full bg-primary-fixed-dim rounded-full" style={{ width: '18%' }}></div>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
-                          <span>Transporte Multimodal</span>
-                          <span>12% (¥ 34.200)</span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                          <div className="h-full bg-secondary rounded-full" style={{ width: '12%' }}></div>
-                        </div>
+                        <h2 className="font-headline-md text-headline-md text-on-surface">
+                          Inteligência Consolidada da Viagem
+                        </h2>
+                        <p className="font-body-sm text-body-sm text-on-surface-variant">
+                          Discriminação orçamentária, taxas de câmbio dinâmicas e preparação física
+                        </p>
                       </div>
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsOverviewOpen(false)}
+                      className="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-lg">close</span>
+                    </button>
                   </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-space-base">
+                    {/* Categoria de Consumo */}
+                    <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-sm border border-surface-container">
+                      <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Consumo por Categoria</span>
+                      <div className="flex flex-col gap-space-xs pt-space-xs">
+                        <div>
+                          <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+                            <span>Hospedagem</span>
+                            <span>42% (¥ 120.000)</span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                            <div className="h-full bg-primary rounded-full" style={{ width: '42%' }}></div>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+                            <span>Alimentação &amp; Gastronomia</span>
+                            <span>28% (¥ 80.000)</span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                            <div className="h-full bg-tertiary-container rounded-full" style={{ width: '28%' }}></div>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+                            <span>Atrações &amp; Museus</span>
+                            <span>18% (¥ 51.400)</span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                            <div className="h-full bg-primary-fixed-dim rounded-full" style={{ width: '18%' }}></div>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+                            <span>Transporte Multimodal</span>
+                            <span>12% (¥ 34.200)</span>
+                          </div>
+                          <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                            <div className="h-full bg-secondary rounded-full" style={{ width: '12%' }}></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
-                  {/* Câmbio e Moedas */}
-                  <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col justify-between border border-surface-container">
-                    <div>
-                      <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Cotação Live (Bacen &amp; Wise API)</span>
-                      <div className="flex flex-col gap-space-sm pt-space-base">
-                        <div className="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container">
-                          <span className="font-headline-sm text-headline-sm text-on-surface">1 BRL</span>
-                          <span className="font-label-data-md text-label-data-md text-secondary font-bold">30.12 JPY</span>
-                        </div>
-                        <div className="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container">
-                          <span className="font-headline-sm text-headline-sm text-on-surface">1 USD</span>
-                          <span className="font-label-data-md text-label-data-md text-primary font-bold">154.20 JPY</span>
+                    {/* Câmbio e Moedas */}
+                    <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col justify-between border border-surface-container">
+                      <div>
+                        <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Cotação Live (Bacen &amp; Wise API)</span>
+                        <div className="flex flex-col gap-space-sm pt-space-base">
+                          <div className="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container">
+                            <span className="font-headline-sm text-headline-sm text-on-surface">1 BRL</span>
+                            <span className="font-label-data-md text-label-data-md text-secondary font-bold">30.12 JPY</span>
+                          </div>
+                          <div className="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container">
+                            <span className="font-headline-sm text-headline-sm text-on-surface">1 USD</span>
+                            <span className="font-label-data-md text-label-data-md text-primary font-bold">154.20 JPY</span>
+                          </div>
                         </div>
                       </div>
+                      <div className="pt-space-sm">
+                        <span className="font-label-data-sm text-label-data-sm text-outline">Spread médio cartão IOF: 1.1% estimado</span>
+                      </div>
                     </div>
-                    <div className="pt-space-sm">
-                      <span className="font-label-data-sm text-label-data-sm text-outline">Spread médio cartão IOF: 1.1% estimado</span>
-                    </div>
-                  </div>
 
-                  {/* Checklist de Vestimenta */}
-                  <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-xs border border-surface-container">
-                    <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Checklist de Vestimenta &amp; Equipamento</span>
-                    <ul className="flex flex-col gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface">
-                      {[
-                        'Tênis de caminhada com suporte plantar (14k passos/dia)',
-                        'Casaco corta-vento leve (vento nas pontes de Roppongi)',
-                        'Adaptador de tomada tipo A (2 pinos paralelos planos)',
-                        'Cartão Suica/Pasmo salvo na Apple Wallet',
-                      ].map((item, idx) => (
-                        <li key={idx} className="flex items-center gap-space-xs">
-                          <span className="material-symbols-outlined text-secondary text-base">check_circle</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {/* Checklist de Vestimenta */}
+                    <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-xs border border-surface-container">
+                      <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Checklist de Vestimenta &amp; Equipamento</span>
+                      <ul className="flex flex-col gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface">
+                        {[
+                          'Tênis de caminhada com suporte plantar (14k passos/dia)',
+                          'Casaco corta-vento leve (vento nas pontes de Roppongi)',
+                          'Adaptador de tomada tipo A (2 pinos paralelos planos)',
+                          'Cartão Suica/Pasmo salvo na Apple Wallet',
+                        ].map((item, idx) => (
+                          <li key={idx} className="flex items-center gap-space-xs">
+                            <span className="material-symbols-outlined text-secondary text-base">check_circle</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
-              </aside>
+                </aside>
+              </>
             )}
 
             {/* ========================================================================= */}
             {/* MAIN SPLIT WORKSPACE: 55% TIMELINE / 45% SYNCED INTERACTIVE MAP         */}
             {/* ========================================================================= */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 w-full min-h-[calc(100vh-128px)]">
+            <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 w-full overflow-hidden min-h-0">
               {/* --------------------------------------------------------------------- */}
               {/* LEFT COLUMN: DETAILED DAY TIMELINE (55% = col-span-7)                 */}
               {/* --------------------------------------------------------------------- */}
-              <section className="lg:col-span-7 px-space-base lg:px-space-xl py-space-lg flex flex-col gap-space-xl border-r border-surface-container">
+              <section className="lg:col-span-7 h-full overflow-y-auto px-space-base lg:px-space-xl py-space-lg flex flex-col gap-space-xl border-r border-surface-container min-w-0">
                 {/* Day Introduction Banner */}
                 <div className="p-space-base rounded-2xl bg-surface-container-lowest shadow-md flex items-center justify-between gap-space-base border border-surface-container">
                   <div className="flex flex-col gap-space-xxs">
@@ -1305,9 +1310,9 @@ export const TripPage: React.FC = () => {
               {/* --------------------------------------------------------------------- */}
               {/* RIGHT COLUMN: MAPA REAL INTERATIVO COM LEAFLET (45% = col-span-5)      */}
               {/* --------------------------------------------------------------------- */}
-              <aside className="lg:col-span-5 sticky top-16 h-[calc(100vh-64px)] bg-surface-container-low flex flex-col relative overflow-hidden">
+              <aside className="lg:col-span-5 h-full relative overflow-hidden bg-surface-container-low min-w-0 flex flex-col">
                 {/* Top Floating Map Control Bar */}
-                <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-space-sm pointer-events-none">
+                <div className="absolute top-4 left-4 right-4 z-[400] flex items-center justify-between gap-space-sm pointer-events-none">
                   <div className="pointer-events-auto flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-lg border border-surface-container">
                     <span className="material-symbols-outlined text-primary text-base">layers</span>
                     <span className="font-headline-sm text-headline-sm text-on-surface">Tóquio Metropolitano GTFS</span>
@@ -1427,7 +1432,7 @@ export const TripPage: React.FC = () => {
                 </div>
 
                 {/* Bottom Map Legend Widget */}
-                <div className="absolute bottom-4 left-4 right-4 z-20 bg-surface-container-lowest/90 backdrop-blur-md p-space-sm rounded-xl shadow-lg flex items-center justify-between text-on-surface border border-surface-container pointer-events-auto">
+                <div className="absolute bottom-4 left-4 right-4 z-[400] bg-surface-container-lowest/90 backdrop-blur-md p-space-sm rounded-xl shadow-lg flex items-center justify-between text-on-surface border border-surface-container pointer-events-auto">
                   <div className="flex items-center gap-space-sm font-label-data-sm text-label-data-sm">
                     <div className="flex items-center gap-space-xxs">
                       <span className="w-3 h-1.5 rounded-full" style={{ backgroundColor: '#9ACD32' }}></span>
@@ -1618,9 +1623,8 @@ export const TripPage: React.FC = () => {
                 </button>
               </div>
             </aside>
-          </div>
-        </main>
+          </main>
+        </div>
       </div>
-    </div>
-  );
-};
+    );
+  };
