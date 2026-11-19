@@ -1,7 +1,7 @@
 import { DestinationPreference } from '../entities/destination-preference.entity.js';
 import { DocumentCitation, Itinerary } from '../entities/itinerary.entity.js';
-import { WeatherToolOutput } from '../../infrastructure/mcp/tools/weather-forecast.tool.js';
-import { CurrencyToolOutput } from '../../infrastructure/mcp/tools/currency-exchange.tool.js';
+import { CurrencyToolOutput, WeatherToolOutput } from '../types/mcp-tool-outputs.types.js';
+import { ResolvedDestination } from './destination-atlas.interface.js';
 
 export type OrchestrationStepName =
   | 'collect_preferences'
@@ -22,7 +22,7 @@ interface BaseStepEvent<S extends OrchestrationStepName, D = unknown> {
 
 export type CollectPreferencesStepEvent = BaseStepEvent<
   'collect_preferences',
-  { preferences?: DestinationPreference }
+  { preferences?: DestinationPreference; destination?: ResolvedDestination }
 >;
 
 export type RetrieveContextStepEvent = BaseStepEvent<

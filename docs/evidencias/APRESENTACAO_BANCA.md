@@ -30,78 +30,127 @@ Testes consolidados executados em ambiente de testes unitários e de integraçã
   "days": 4,
   "budget": {
     "amount": 12000,
-    "currency": "BRL",
-    "tier": "moderate"
+    "currency": "BRL"
   },
   "style": {
     "type": "cultural",
     "pace": "balanced"
   },
   "travelersCount": 2,
-  "specialInterests": ["templos", "shinkansen", "gastronomia", "akihabara"]
+  "specialInterests": ["templos", "gastronomia", "akihabara"],
+  "departureDate": "2026-12-16"
 }
 ```
 
-### 2.2 Saída Consolidada Sintetizada (Response)
+### 2.2 Saída Real Resumida (Response)
+
+Trecho de uma resposta real, reduzido a uma atividade: o almoço do Dia 1 e o deslocamento até a próxima parada (Akihabara) pela Linha Ginza. As geometrias (polylines codificadas) e as listas de instruções foram encurtadas com `…`.
 
 ```json
 {
   "success": true,
   "data": {
-    "id": "7f8b9e10-c12d-4567-89ab-cdef01234567",
-    "title": "Roteiro Exclusivo Travecto: Tóquio (4 Dias)",
+    "id": "270b0eaf-cb74-466f-9a8e-589fab7d6345",
+    "title": "Tóquio, Japão",
     "destination": "Tóquio",
     "dateRange": {
-      "startDate": "2026-11-12T00:00:00.000Z",
-      "endDate": "2026-11-15T00:00:00.000Z",
+      "startDate": "2026-12-16T00:00:00.000Z",
+      "endDate": "2026-12-19T00:00:00.000Z",
       "durationInDays": 4
     },
-    "budget": {
-      "amount": 12000,
-      "currency": "BRL",
-      "tier": "moderate"
-    },
-    "weatherInfo": {
-      "destination": "Tóquio, Japão",
-      "season": "Outono Dourado",
-      "temperatureRange": "12°C a 23°C (Média: 18°C)",
-      "advice": "Casaco médio, camadas leves e sapatos confortáveis para caminhar mais de 15.000 passos/dia.",
-      "rainyProbability": "Baixa (tempo ensolarado)",
-      "bestClothing": "Casaco médio, camadas leves e sapatos confortáveis."
-    },
-    "currencyConversion": {
-      "baseCurrency": "BRL",
-      "targetCurrency": "JPY",
-      "exchangeRate": 26.5152,
-      "convertedAmount": 318182.4,
-      "formattedConversion": "12.000 BRL ≈ 318.182,4 JPY (1 BRL = 26.5152 JPY)",
-      "practicalTip": "Japão ainda valoriza dinheiro em espécie para templos menores... Cartões IC digitais (Suica/Pasmo) são aceitos no comércio amplo."
-    },
-    "citations": [
-      {
-        "source": "Guia Oficial Travecto: Tóquio Essencial & Secreto (Seção 1)",
-        "chunkId": "tokyo-chk-1",
-        "content": "Para trens-bala (Shinkansen), bagagens cujas dimensões totais... somem entre 160 cm e 250 cm exigem reserva antecipada do assento...",
-        "relevanceScore": 0.842
-      }
-    ],
+    "budget": { "amount": 12000, "currency": "BRL", "tier": "luxury" },
+    "weatherInfo": { "temperatureRange": "3°C – 13°C", "condition": "Fresco", "season": "Inverno Frio e Seco" },
+    "currencyConversion": { "baseCurrency": "BRL", "targetCurrency": "JPY", "exchangeRate": 26.5152 },
     "days": [
       {
         "dayNumber": 1,
-        "date": "qui., 12/11",
-        "theme": "Dia 1: Tradição Milenar & Futuro Neon",
-        "dayCostEstimate": 3000,
-        "morning": [
+        "isoDate": "2026-12-16",
+        "city": "Tóquio",
+        "theme": "Tradição milenar e o futuro neon",
+        "dayCostEstimate": { "amount": 19140, "currency": "JPY" },
+        "afternoon": [
           {
-            "id": "act-1",
-            "title": "Visita ao Templo Senso-ji e Nakamise-dori",
-            "description": "Imersão no templo mais antigo de Tóquio...",
-            "location": "Asakusa, Tóquio",
-            "timeSlot": "morning",
-            "estimatedCost": 750,
-            "category": "História & Cultura",
-            "localTip": "Chegue antes das 09h00 para fotografar o templo sem multidões...",
-            "sourceCitations": ["Guia Oficial Travecto: Tóquio Essencial & Secreto (Seção 1)"]
+            "id": "4ef225e1-9951-49d6-af9c-f76b3815f586",
+            "kind": "meal",
+            "title": "Daikokuya Tempura",
+            "description": "Casa de tempurá de Asakusa aberta em 1887, famosa pelo tendo…",
+            "location": "Asakusa",
+            "category": "Almoço",
+            "timeSlot": "afternoon",
+            "startTime": "12:00",
+            "endTime": "13:00",
+            "durationMinutes": 60,
+            "estimatedCostPerPerson": { "amount": 2200, "currency": "JPY" },
+            "coordinates": { "lat": 35.71274, "lng": 139.79559 },
+            "coordinatesPrecision": "exact",
+            "meal": {
+              "type": "lunch",
+              "cuisine": "Japonesa (tempurá)",
+              "mustTry": "Ebi tendon",
+              "priceRange": { "min": 1800, "max": 3000, "currency": "JPY" }
+            },
+            "localTip": "A fila anda rápido; o tendon (tigela de arroz com tempurá) é o pedido clássico.",
+            "sourceCitations": [],
+            "transitToNext": {
+              "distanceKm": 4.5,
+              "durationMinutes": 26,
+              "recommendedMode": "transit",
+              "geometrySource": "street",
+              "departsAt": "13:00",
+              "publicTransit": {
+                "lineName": "Linha Ginza",
+                "lineCode": "G",
+                "lineColor": "#FF9500",
+                "operator": "Tokyo Metro",
+                "vehicle": "metro",
+                "direction": "Shibuya",
+                "headwayMinutes": 4,
+                "boardingStop": { "name": "Asakusa", "coordinates": { "lat": 35.710838, "lng": 139.79784 } },
+                "alightingStop": { "name": "Suehirocho", "coordinates": { "lat": 35.70294, "lng": 139.7717 } },
+                "intermediateStops": ["Tawaramachi", "Inaricho", "Ueno", "Ueno-hirokoji"],
+                "stopCount": 5,
+                "walkToStop": {
+                  "distanceMeters": 414,
+                  "durationMinutes": 5,
+                  "geometry": "qc~xEczftYh@DR}DbH…",
+                  "steps": [
+                    { "instruction": "Caminhe para sul em Asakusa Chuo-dori.", "distanceMeters": 23 },
+                    { "instruction": "Vire à esquerda.", "distanceMeters": 65 }
+                  ]
+                },
+                "waitMinutes": 2,
+                "rideMinutes": 10,
+                "rideGeometry": "ww}xEoggtY|GzDn@t@…",
+                "walkFromStop": {
+                  "distanceMeters": 779,
+                  "durationMinutes": 9,
+                  "geometry": "ef|xEadbtYAs@P{D|B…",
+                  "steps": [
+                    { "instruction": "Caminhe para este em Kuramaebashi-dori.", "distanceMeters": 110 },
+                    { "instruction": "Vire à direita.", "distanceMeters": 70 }
+                  ]
+                },
+                "durationMinutes": 26,
+                "fareEstimate": { "amount": 180, "currency": "JPY" },
+                "paymentTip": "Use o cartão Suica ou Pasmo, físico ou no celular: basta encostar na catraca na entrada e na saída."
+              },
+              "rideHailing": {
+                "serviceName": "Uber Taxi",
+                "estimatedPriceRange": { "min": 1800, "max": 2300, "currency": "JPY" },
+                "durationMinutes": 13,
+                "distanceKm": 3.5,
+                "geometry": "qc~xEczftYpIp@v@}L…"
+              },
+              "walking": {
+                "distanceMeters": 3390,
+                "durationMinutes": 42,
+                "geometry": "qc~xEczftYfIp@QnCz…",
+                "steps": [
+                  { "instruction": "Caminhe para sul em Asakusa Chuo-dori.", "distanceMeters": 184 },
+                  { "instruction": "Vire à direita pela calçada.", "distanceMeters": 65 }
+                ]
+              }
+            }
           }
         ]
       }
@@ -116,21 +165,23 @@ Testes consolidados executados em ambiente de testes unitários e de integraçã
 
 | # | Descrição da Evidência | Arquivo Sugerido | Aspecto Arquitetural Comprovado |
 | :--- | :--- | :--- | :--- |
-| **01** | Painel Geral com Grafo de Estados Ativo | `print-01-langgraph-streaming.png` | Orquestração do StateGraph via `@langchain/langgraph` e streaming SSE |
-| **02** | Roteiro Gerado com Citações e Alertas MCP | `print-02-itinerary-viewer.png` | Agrupamento por turnos (manhã/tarde/noite), clima e câmbio em tempo real |
-| **03** | Modal de Inspeção de Citação Semântica | `print-03-rag-citation-inspector.png` | Rastreabilidade e grounding sem alucinações |
-| **04** | Dashboard RAG com Fatiamento de Chunks | `print-04-rag-dashboard.png` | Recursive Text Splitter e Similaridade de Cosseno |
-| **05** | Console MCP com Disparo Manual de Tool | `print-05-mcp-console.png` | Conformidade com o Model Context Protocol |
-| **06** | Execução dos Testes Unitários no Terminal | `print-06-unit-tests-pass.png` | Cobertura de testes automatizados com Node.js Test Runner |
+| **01** | Página inicial com a prévia real de um dia em Tóquio | `print-01-landing.png` | Produto apresentado com dados reais, sem mockups |
+| **02** | Viagem aberta: timeline do dia e mapa com as rotas pelas ruas | `print-02-trip-day.png` | Contrato `ItinerarySchema` com coordenadas, horários, refeições e `transitToNext` |
+| **03** | Trecho de metrô passo a passo selecionado no mapa | `print-03-transit-leg.png` | Planejador de mobilidade: linha, sentido, paradas, espera, tarifa e caminhadas |
+| **04** | Inspetor técnico, aba Execução (Ctrl/⌘ + K) | `print-04-inspector-execution.png` | `StateGraph` do LangGraph com 4 nós, latências e eventos SSE |
+| **05** | Inspetor técnico, aba RAG, com busca semântica e citações | `print-05-inspector-rag.png` | Recursive Text Splitter, TF-IDF e similaridade de cosseno |
+| **06** | Inspetor técnico, aba MCP, com disparo manual de ferramenta | `print-06-inspector-mcp.png` | Conformidade com o Model Context Protocol |
+| **07** | Roteiro extremo de teste (break-ui) | `print-07-break-ui.png` | Robustez da interface com textos longos, valores altos e atrasos |
+| **08** | Execução dos testes automatizados no terminal | `print-08-tests-pass.png` | 14 testes com Node.js Test Runner |
 
 ---
 
 ## 4. Checklist de Demonstração ao Vivo (Live Demo - 25 Minutos)
 
-- [x] **00:00 - 04:00**: Contextualização do projeto Travecto, motivação acadêmica e arquitetura de agentes.
-- [x] **04:00 - 08:00**: Demonstração do isolamento estrito de camadas (Domain, Application, Infrastructure, Presentation).
-- [x] **08:00 - 14:00**: Demonstração do Planejador: clique em um preset (ex: Tóquio), visualização dos 4 nós do LangGraph no visualizador dinâmico.
-- [x] **14:00 - 18:00**: Demonstração do RAG Engine: consulta semântica ao vivo e indexação de novo guia em Markdown.
-- [x] **18:00 - 21:00**: Demonstração do MCP: execução manual das ferramentas `weather_forecast_tool` e `currency_exchange_tool`.
-- [x] **21:00 - 25:00**: Conclusão técnica, análise das métricas de latência e abertura para arguição da banca examinadora.
-
+- [ ] **00:00 - 04:00**: Contextualização do Travecto, motivação acadêmica e a página inicial (prévia interativa de um dia real em Tóquio).
+- [ ] **04:00 - 08:00**: Isolamento de camadas (Domain, Application, Infrastructure, Presentation) e o contrato `ItinerarySchema` (Zod).
+- [ ] **08:00 - 14:00**: Entrar com a conta de demonstração (`ana@travecto.app` / `viajar2026`), criar a viagem sugerida para Tóquio e, com Ctrl/⌘ + K, acompanhar os 4 nós do LangGraph e os eventos SSE no inspetor.
+- [ ] **14:00 - 17:00**: Abrir um trecho de metrô: estação de embarque, sentido, paradas, desembarque, tarifa e o percurso real da linha no mapa. Explicar as rotas pré-calculadas (Valhalla e OpenStreetMap) e o limite dos horários estimados pela frequência.
+- [ ] **17:00 - 20:00**: Aba RAG: consulta semântica ao vivo e indexação de um novo guia em Markdown.
+- [ ] **20:00 - 22:00**: Aba MCP: execução manual de `weather_forecast_tool` e `currency_exchange_tool`.
+- [ ] **22:00 - 25:00**: Roteiro extremo (break-ui), testes automatizados, conclusão e arguição da banca.

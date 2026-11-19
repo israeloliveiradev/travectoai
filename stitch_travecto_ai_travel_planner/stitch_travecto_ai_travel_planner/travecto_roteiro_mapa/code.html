@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#434655","tertiary":"#784b00","on-error":"#ffffff","surface-container-lowest":"#ffffff","primary":"#004ac6","on-tertiary-fixed":"#2a1700","primary-fixed":"#dbe1ff","on-primary-fixed-variant":"#003ea8","error":"#ba1a1a","background":"#faf8ff","tertiary-container":"#996100","on-tertiary-container":"#ffeedd","on-tertiary":"#ffffff","surface-container-low":"#f2f3ff","secondary-fixed":"#6ffbbe","error-container":"#ffdad6","on-surface":"#131b2e","on-primary-fixed":"#00174b","secondary-fixed-dim":"#4edea3","surface-variant":"#dae2fd","on-secondary-fixed-variant":"#005236","primary-container":"#2563eb","surface-dim":"#d2d9f4","surface-tint":"#0053db","on-secondary-fixed":"#002113","outline-variant":"#c3c6d7","primary-fixed-dim":"#b4c5ff","surface":"#faf8ff","on-primary-container":"#eeefff","surface-container-highest":"#dae2fd","on-secondary":"#ffffff","secondary":"#006c49","inverse-surface":"#283044","outline":"#737686","on-secondary-container":"#00714d","on-tertiary-fixed-variant":"#653e00","surface-container-high":"#e2e7ff","on-error-container":"#93000a","surface-bright":"#faf8ff","on-primary":"#ffffff","on-background":"#131b2e","secondary-container":"#6cf8bb","tertiary-fixed":"#ffddb8","surface-container":"#eaedff","tertiary-fixed-dim":"#ffb95f","inverse-primary":"#b4c5ff","inverse-on-surface":"#eef0ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","space-2xl":"3rem","space-xxs":"0.125rem",margin:"2rem",gutter:"1rem","space-base":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","margin-mobile":"1rem","space-md":"0.75rem"},fontFamily:{"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"badge-transit":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-data-sm":["JetBrains Mono"],"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-data-md":["JetBrains Mono"],"body-lg":["Inter"],"label-data-lg":["JetBrains Mono"],"body-sm":["Inter"]},fontSize:{"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"badge-transit":["11px",{lineHeight:"12px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-data-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"label-data-md":["13px",{lineHeight:"18px",letterSpacing:"0em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-data-lg":["15px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.005em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-space-base pb-space-lg"><div class="flex items-center gap-space-sm px-space-base mb-space-lg"><img alt="Travecto Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCGTLOodCeh1BybTeAYb1nwGPCKnWavgzwLucKMh91XxnFP6SMDpwUkDK_tzCgQ8hhFNFh_b6OY6oT8Cbv507VC-Zo9RnePyxiubNeP6F60_GwUppNqgEF1bDf1UqLtven4gaNoDSIR8TpBh-1EPx6zZRjDN9LEYq9OTiHqiqgq9yVIWKW_9BEjD104oBvJrTGyGbZEtEVqfrfY8ieTBQrzh5JfOHPgGY2dQus8VtMK5A"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Travecto</span></div><div class="px-space-base mb-space-sm"><span class="font-badge-transit text-badge-transit uppercase tracking-wider text-outline">Workspace &amp; Rotas</span></div><nav class="flex-1 px-space-sm flex flex-col gap-space-xxs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a class="flex items-center gap-space-sm px-space-base py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="landing" href="#"><span class="material-symbols-outlined text-lg">explore</span>Início (Landing)</a><a class="flex items-center gap-space-sm px-space-base py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="trips" href="#"><span class="material-symbols-outlined text-lg">luggage</span>Minhas Viagens</a><a class="flex items-center gap-space-sm px-space-base py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="new-trip" href="#"><span class="material-symbols-outlined text-lg">edit_calendar</span>Novo Roteiro</a><a aria-current="page" class="flex items-center gap-space-sm px-space-base py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-headline-sm" data-path="itinerary" href="#"><span class="material-symbols-outlined text-lg">alt_route</span>Explorar Rotas</a></nav><div class="px-space-base pt-space-base"><div class="bg-surface-container p-space-sm rounded-lg flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="h-2 w-2 rounded-full bg-secondary inline-block"></span><span class="font-label-data-sm text-label-data-sm text-on-surface">Transit GTFS</span></div><span class="font-label-data-sm text-label-data-sm text-secondary font-semibold">99.8% Live</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/85 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-base gap-space-base"><div class="flex items-center gap-space-sm"><div class="hidden md:inline-flex items-center bg-surface-container-low px-space-sm py-space-xxs rounded-full font-label-data-sm text-label-data-sm text-on-surface-variant"><span class="px-space-xs py-space-xxs rounded-full bg-surface-container-lowest text-on-surface font-semibold shadow-sm">BRL</span><span class="px-space-xs py-space-xxs">USD</span><span class="px-space-xs py-space-xxs">EUR</span><span class="px-space-xs py-space-xxs">JPY</span></div></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-space-xxs rounded-full"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-label-data-sm text-label-data-sm text-on-surface-variant">Live Transit API: <span class="text-secondary font-semibold">Online</span></span></div><button aria-label="Toggle Dark/Light Mode" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-lg">light_mode</span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx0QlsORyMAT2HevNYiNgAEHltSS0re2cU0FBvhfG-QliTKsGaOokg0q6PLQWcpUBvu8QAnBaiGMayhVy_lhzVIX03-xT3nZzNALN_Li6KgpbPevFOKILcYVfCT2dGaBrgFq17YwWis1y7S24YSOawG4IKxGqBQj0nf1MuTIjx3rnWvSR7MwO7jtjWngko7XJq8cYaAXagRG0R_gNJKA4zqytKJJVBvOEWUU9mUz6g"/><span class="material-symbols-outlined text-on-surface-variant text-base cursor-pointer">expand_more</span></div></div></header><main class="relative pt-16 bg-surface w-full min-h-screen"><div class="flex flex-col w-full relative">
+<!-- ========================================================================= -->
+<!-- TOP STICKY TRIP HEADER & CONTEXT BAR                                      -->
+<!-- ========================================================================= -->
+<header class="sticky top-0 z-30 bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="px-space-base py-space-sm flex flex-col gap-space-xs">
+<!-- Top Primary Row -->
+<div class="flex items-center justify-between gap-space-base">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-container text-on-primary-container shadow-md shrink-0">
+<span class="material-symbols-outlined text-2xl">location_city</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-data-sm text-label-data-sm text-primary uppercase">Roteiro Ativo #TK-2024</span>
+<span class="h-1 w-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-data-sm text-label-data-sm text-secondary flex items-center gap-space-xxs">
+<span class="h-1.5 w-1.5 rounded-full bg-secondary inline-block"></span>
+                GTFS Sincronizado
+              </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface truncate">Tóquio Essencial: Tradição &amp; Futurismo</h1>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors font-headline-sm text-headline-sm" id="btn-toggle-overview" type="button">
+<span class="material-symbols-outlined text-base">pie_chart</span>
+<span>Visão Geral da Viagem</span>
+</button>
+<button class="group flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-on-surface transition-all shadow-md" id="btn-toggle-inspector" type="button">
+<span class="material-symbols-outlined text-base text-secondary-fixed">terminal</span>
+<span class="font-headline-sm text-headline-sm">Modo Dev / MCP</span>
+<span class="font-label-data-sm text-label-data-sm px-space-xs py-space-xxs rounded bg-inverse-on-surface/20 text-inverse-on-surface">⌘K</span>
+</button>
+</div>
+</div>
+<!-- Sub-bar: Contextual Data Pills -->
+<div class="flex items-center gap-space-xs flex-wrap pt-space-xxs">
+<!-- Clima -->
+<div class="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm shadow-sm">
+<span>☀️</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">19°C</span>
+<span class="text-on-surface-variant">• Outono Ameno (Casaco leve recomendado)</span>
+</div>
+<!-- Orçamento Consumido -->
+<div class="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm shadow-sm">
+<span class="material-symbols-outlined text-sm text-tertiary">payments</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface">¥ 14.800</span>
+<span class="text-on-surface-variant">de ¥ 22.000 / dia</span>
+<div class="w-14 h-2 rounded-full bg-surface-container-highest overflow-hidden inline-flex mx-space-xxs">
+<div class="h-full bg-primary rounded-full" style="width: 67%"></div>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-primary font-semibold">67%</span>
+<span class="text-on-surface-variant">• ~R$ 495 / dia</span>
+</div>
+<!-- Viajantes & Datas -->
+<div class="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm shadow-sm">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">group</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">2 Pessoas</span>
+<span class="text-on-surface-variant">• 15 a 21 de Novembro</span>
+</div>
+<!-- Moeda Live Tag -->
+<div class="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-secondary-fixed/30 text-on-secondary-fixed font-label-data-sm text-label-data-sm ml-auto">
+<span class="material-symbols-outlined text-xs">currency_exchange</span>
+<span>1 BRL = 30.12 JPY</span>
+</div>
+</div>
+<!-- Sticky Day Tabs Navigation -->
+<nav class="flex items-center gap-space-xs pt-space-xs overflow-x-auto no-scrollbar">
+<button class="px-space-md py-space-xs rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center gap-space-xs shadow-sm shrink-0">
+<span>Dia 1: Shinjuku &amp; Meiji</span>
+<span class="px-space-xs py-space-xxs rounded-full bg-on-primary-container/20 text-on-primary-container text-badge-transit font-badge-transit">HOJE</span>
+</button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-headline-sm text-headline-sm shrink-0">
+          Dia 2: Asakusa &amp; Akihabara
+        </button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-headline-sm text-headline-sm shrink-0">
+          Dia 3: Shibuya &amp; Roppongi
+        </button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-headline-sm text-headline-sm shrink-0">
+          Dia 4: Tsukiji &amp; Ginza
+        </button>
+<button class="px-space-md py-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-headline-sm text-headline-sm flex items-center gap-space-xxs shrink-0 ml-auto" id="btn-tab-budget">
+<span class="material-symbols-outlined text-base">account_balance_wallet</span>
+<span>Visão Geral do Orçamento</span>
+</button>
+</nav>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MODAL / DRAWER: VISÃO GERAL DA VIAGEM (INTEGRADA)                        -->
+<!-- ========================================================================= -->
+<aside class="hidden fixed inset-x-0 top-32 mx-auto w-11/12 max-w-5xl z-40 bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-2xl p-space-lg transition-all duration-300" id="panel-overview">
+<div class="flex items-center justify-between pb-space-sm mb-space-base">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-2xl">analytics</span>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Inteligência Consolidada da Viagem</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Discriminação orçamentária, taxas de câmbio dinâmicas e preparação física</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors" id="btn-close-overview">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-base">
+<!-- Categoria de Consumo -->
+<div class="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Consumo por Categoria</span>
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div>
+<div class="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+<span>Hospedagem</span>
+<span>42% (¥ 120.000)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+<span>Alimentação &amp; Gastronomia</span>
+<span>28% (¥ 80.000)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 28%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+<span>Atrações &amp; Museus</span>
+<span>18% (¥ 51.400)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-fixed-dim rounded-full" style="width: 18%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
+<span>Transporte Multimodal</span>
+<span>12% (¥ 34.200)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Câmbio e Moedas -->
+<div class="p-space-base rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Cotação Live (Bacen &amp; Wise API)</span>
+<div class="flex flex-col gap-space-sm pt-space-base">
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="font-headline-sm text-headline-sm text-on-surface">1 BRL</span>
+<span class="font-label-data-md text-label-data-md text-secondary font-bold">30.12 JPY</span>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest">
+<span class="font-headline-sm text-headline-sm text-on-surface">1 USD</span>
+<span class="font-label-data-md text-label-data-md text-primary font-bold">154.20 JPY</span>
+</div>
+</div>
+</div>
+<div class="pt-space-sm">
+<span class="font-label-data-sm text-label-data-sm text-outline">Spread médio cartão IOF: 1.1% estimado</span>
+</div>
+</div>
+<!-- Checklist de Vestimenta -->
+<div class="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Checklist de Vestimenta &amp; Equipamento</span>
+<ul class="flex flex-col gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Tênis de caminhada com suporte plantar (14k passos/dia)</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Casaco corta-vento leve (vento nas pontes de Roppongi)</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Adaptador de tomada tipo A (2 pinos paralelos planos)</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base">check_circle</span>
+<span>Cartão Suica/Pasmo salvo na Apple Wallet</span>
+</li>
+</ul>
+</div>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- MAIN SPLIT WORKSPACE: 55% ITINERARY / 45% SYNCED INTERACTIVE MAP         -->
+<!-- ========================================================================= -->
+<main class="grid grid-cols-1 lg:grid-cols-12 w-full min-h-[calc(100vh-128px)]">
+<!-- --------------------------------------------------------------------- -->
+<!-- LEFT COLUMN: DETAILED DAY TIMELINE (55% = col-span-7)                 -->
+<!-- --------------------------------------------------------------------- -->
+<section class="lg:col-span-7 px-space-base lg:px-space-xl py-space-lg flex flex-col gap-space-xl">
+<!-- Day Introduction / Hero Banner Card -->
+<div class="p-space-base rounded-2xl bg-surface-container-lowest shadow-md flex items-center justify-between gap-space-base">
+<div class="flex flex-col gap-space-xxs">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-space-xxs rounded bg-secondary-fixed/40 text-on-secondary-fixed text-badge-transit font-badge-transit uppercase">Roteiro Otimizado</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant">Distância Total: 4.8 km • 3 Conexões</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Dia 1: Contraste Espiritual de Meiji ao Pulso Urbano de Shibuya</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Conectando florestas centenárias de cedros sagrados à gastronomia de precisão e avenidas de design.</p>
+</div>
+<div class="shrink-0 hidden sm:flex flex-col items-end">
+<span class="font-label-data-lg text-label-data-lg text-on-surface font-semibold">09:00 — 16:30</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Tempo livre restante: 2h 45m</span>
+</div>
+</div>
+<!-- TIMELINE ROOT CONTAINER -->
+<div class="relative flex flex-col gap-space-lg pl-space-base">
+<!-- Continuous Vertical Connector Line -->
+<div class="absolute left-3.5 top-6 bottom-6 w-0.5 bg-surface-variant -z-0"></div>
+<!-- =================================================================== -->
+<!-- PARADA 1: MEIJI JINGU                                               -->
+<!-- =================================================================== -->
+<article class="relative flex items-start gap-space-base group">
+<!-- Timeline Marker Pip -->
+<div class="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label-data-sm text-label-data-sm font-bold shadow-md ring-4 ring-surface shrink-0">
+            1
+          </div>
+<div class="flex-1 rounded-2xl bg-surface-container-lowest p-space-base shadow-md transition-shadow hover:shadow-xl">
+<!-- Header Block -->
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xxs">
+<span class="font-label-data-sm text-label-data-sm px-space-xs py-space-xxs rounded bg-primary-fixed text-on-primary-fixed">09:00 — 10:45</span>
+<span class="font-badge-transit text-badge-transit px-space-xs py-space-xxs rounded-full bg-surface-container text-on-surface-variant uppercase">Cultura &amp; Templos</span>
+<span class="font-label-data-sm text-label-data-sm text-secondary font-bold">Grátis</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Santuário Meiji Jingu (明治神宮)</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Yoyogikamizonocho, Shibuya City, Tokyo 151-8557</span>
+</div>
+<button aria-label="Ações da parada" class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">bookmark_border</span>
+</button>
+</div>
+<!-- Visual Showcase -->
+<div class="relative rounded-xl overflow-hidden mb-space-base aspect-[16/9] shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Stunning cinematic morning photograph of the giant wooden Torii gate of Meiji Jingu Shrine in Tokyo surrounded by lush ancient cedar trees with soft misty atmospheric sunlight rays shining through the forest canopy, pristine pebble paths, Japanese serene traditional architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTgyg-1WcWMZGykIaC8EI7ohnVJkvGIoo5Ah-oDmH0LhznyHrL_KFWhLniskdx204gzGHbVOACDJAbx4GHFekRlOjYfnayvTPVuE1tVqhFj96_J9CrxCqw1ZsFcdScYewFLAENVx_UG_3XgsVgtJLv4o4IHKxBhUGirnlev0vkOjEtI1DU6CgBf1gHkZMpHwef0zXB-aCqkaYwAQV0UNCFPQLW-z53qxHuGPZUSeAo"/>
+<div class="absolute bottom-2 right-2 px-space-xs py-space-xxs rounded bg-on-surface/70 text-on-primary font-label-data-sm text-label-data-sm backdrop-blur-sm">
+                Foto: © Tokyo Shinto Archives
+              </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-space-sm">
+              O mais reverenciado santuário xintoísta de Tóquio, consagrado aos espíritos deificados do Imperador Meiji e da Imperatriz Shoken. A floresta artificial possui mais de 100.000 árvores doadas de todo o Japão.
+            </p>
+<!-- Selo Dica Local -->
+<div class="p-space-sm rounded-xl bg-tertiary-fixed/30 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg shrink-0 mt-0.5">tips_and_updates</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Dica Local do Travecto</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Entre pelo portão Torii de Harajuku antes das 10h para evitar grupos de turismo e ver os barris cerimoniais de saquê (<em class="italic">kazaridaru</em>) iluminados pelo sol da manhã.
+                </p>
+</div>
+</div>
+</div>
+</article>
+<!-- =================================================================== -->
+<!-- TRANSIT SEGMENT CARD: Harajuku -> Shibuya (O Diferencial Travecto)  -->
+<!-- =================================================================== -->
+<div class="relative flex items-start gap-space-base pl-1">
+<!-- Mini Node Pip -->
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold shadow-sm ring-4 ring-surface shrink-0 ml-1">
+<span class="material-symbols-outlined text-sm">directions_subway</span>
+</div>
+<div class="flex-1 rounded-2xl bg-surface-container-low p-space-base shadow-sm">
+<!-- Modal Selector Header -->
+<div class="flex items-center justify-between gap-space-sm flex-wrap pb-space-xs mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant font-semibold">OPÇÕES DE DESLOCAMENTO:</span>
+</div>
+<div class="flex items-center gap-space-xxs bg-surface-container-lowest p-space-xxs rounded-lg shadow-sm">
+<button class="px-space-sm py-space-xxs rounded-md bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center gap-space-xxs">
+<span class="material-symbols-outlined text-sm">train</span>
+<span>Transporte Público (Recomendado)</span>
+</button>
+<button class="px-space-sm py-space-xxs rounded-md text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xxs">
+<span class="material-symbols-outlined text-sm">local_taxi</span>
+<span>Carro por App (¥ 1.200)</span>
+</button>
+<button class="px-space-sm py-space-xxs rounded-md text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xxs">
+<span class="material-symbols-outlined text-sm">directions_walk</span>
+<span>A pé (18 min)</span>
+</button>
+</div>
+</div>
+<!-- Transit Card Body -->
+<div class="bg-surface-container-lowest rounded-xl p-space-base shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<!-- Yamanote Line Official Badge -->
+<div class="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-md text-white font-badge-transit text-badge-transit font-bold" style="background-color: #9ACD32;">
+<span>JY</span>
+<span class="text-white">Linha Yamanote</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Sentido Shibuya / Shinagawa</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-data-sm text-label-data-sm text-secondary font-semibold bg-secondary-fixed/30 px-space-xs py-space-xxs rounded">
+<span class="material-symbols-outlined text-xs">timer</span>
+<span>Headway: a cada 3 min</span>
+</div>
+</div>
+<!-- Journey Steps & Stations -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-sm py-space-xs">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-base mt-0.5">trip_origin</span>
+<div>
+<span class="font-label-data-md text-label-data-md text-on-surface font-semibold">Estação Harajuku (Plataforma 1)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Acesso pela saída Meiji-dori (3 min de caminhada)</p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5">location_on</span>
+<div>
+<span class="font-label-data-md text-label-data-md text-on-surface font-semibold">Estação Shibuya (Hachiko Exit)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Desembarque direto no cruzamento principal</p>
+</div>
+</div>
+</div>
+<!-- Metrics Footer -->
+<div class="flex items-center justify-between pt-space-xs bg-surface-container-low/50 px-space-sm py-space-xs rounded-lg">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-data-sm text-label-data-sm text-on-surface">1 parada (2 min de viagem)</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface">Tarifa: <strong class="text-primary font-bold">¥ 150</strong> por pessoa (~R$ 5,00)</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm text-secondary">contactless</span>
+<span>Pagar com cartão Suica / Pasmo digital</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- =================================================================== -->
+<!-- PARADA 2: SHIBUYA & AFURI RAMEN                                     -->
+<!-- =================================================================== -->
+<article class="relative flex items-start gap-space-base group">
+<!-- Timeline Marker Pip -->
+<div class="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label-data-sm text-label-data-sm font-bold shadow-md ring-4 ring-surface shrink-0">
+            2
+          </div>
+<div class="flex-1 rounded-2xl bg-surface-container-lowest p-space-base shadow-md transition-shadow hover:shadow-xl ring-2 ring-primary/20">
+<!-- Header Block -->
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xxs">
+<span class="font-label-data-sm text-label-data-sm px-space-xs py-space-xxs rounded bg-primary-fixed text-on-primary-fixed">11:00 — 13:00</span>
+<span class="font-badge-transit text-badge-transit px-space-xs py-space-xxs rounded-full bg-tertiary-fixed text-on-tertiary-fixed uppercase">Almoço &amp; Gastronomia</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant">¥ 1.480 (~R$ 50/pessoa)</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Shibuya Crossing &amp; Almoço no Afuri Ramen</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">1-1-1 Jinnan, Shibuya City (5 min do Hachiko)</span>
+</div>
+<div class="flex items-center gap-space-xxs">
+<span class="px-space-xs py-space-xxs rounded bg-secondary-fixed/40 text-on-secondary-fixed font-label-data-sm text-label-data-sm font-semibold">Avaliação 4.8 ★</span>
+</div>
+</div>
+<!-- Visual Showcase -->
+<div class="relative rounded-xl overflow-hidden mb-space-base aspect-[16/9] shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Artisanal steaming bowl of Japanese Yuzu Shio Ramen from Afuri in Tokyo with tender charcoal grilled chashu pork slices, fresh bamboo shoots, half soft boiled seasoned egg with golden runny yolk, thin springy noodles in glistening golden citrus broth, photorealistic food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEYulTGNQAkXMBtiyc5eQvzFzhbzm7kPK_agJGoRggY2D-MZ_iz65c-XJTjk8_lhY9_BHE4OGBwa_Ha9JPJbaSpBHeXS5RqNr3UGP6A2NaHsOVUvdHIHoaf4SufTRBzHCfOELTJmeVbfxcTsuTd_0f_SOQe_N1mdaWBIWqXAHFI_3FWQYuaIX-Pln8o4pZBNzTattupvjNH4diHY1y6vbXbR1UJicCIkLNCwg1uRBA"/>
+<div class="absolute top-2 left-2 px-space-sm py-space-xxs rounded-lg bg-surface-container-lowest/90 text-on-surface font-label-data-sm text-label-data-sm font-bold shadow-md flex items-center gap-space-xxs">
+<span class="material-symbols-outlined text-tertiary text-sm">stars</span>
+<span>Must-Eat Tokyo 2024</span>
+</div>
+</div>
+<!-- Must Try Badge -->
+<div class="p-space-sm rounded-xl bg-surface-container mb-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-lg">restaurant_menu</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">⭐ Must Try: Yuzu Shio Ramen com Chashu no Carvão</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-tertiary font-bold">¥ 1.480</span>
+</div>
+<!-- Selo Dica Local -->
+<div class="p-space-sm rounded-xl bg-tertiary-fixed/30 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg shrink-0 mt-0.5">tips_and_updates</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-tertiary-fixed">Dica Local do Travecto</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Peça o pedido na máquina touch screen logo na entrada; não aceita dinheiro em espécie, pague direto encostando o Apple Pay com Suica ou cartão Visa/Mastercard.
+                </p>
+</div>
+</div>
+</div>
+</article>
+<!-- =================================================================== -->
+<!-- TRANSIT SEGMENT 2: WALKING THROUGH CAT STREET                       -->
+<!-- =================================================================== -->
+<div class="relative flex items-start gap-space-base pl-1">
+<!-- Mini Walking Pip -->
+<div class="relative z-10 flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-highest text-on-surface font-bold shadow-sm ring-4 ring-surface shrink-0 ml-1">
+<span class="material-symbols-outlined text-sm">directions_walk</span>
+</div>
+<div class="flex-1 rounded-2xl bg-surface-container-low p-space-base shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-space-xxs rounded bg-secondary-fixed/50 text-on-secondary-fixed font-badge-transit text-badge-transit uppercase">Passeio Cênico a Pé</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Caminhada pela Cat Street até Omotesando</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant font-semibold">12 min • 950m</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Siga pela rota pedonal sombreada entre Shibuya e Harajuku, repleta de microcafés artesanais (Roastery by Nozy), galerias de sneakers e arquitetura conceitual independente sem carros.
+            </p>
+</div>
+</div>
+<!-- =================================================================== -->
+<!-- PARADA 3: OMOTESANDO HILLS & NEZU MUSEUM                            -->
+<!-- =================================================================== -->
+<article class="relative flex items-start gap-space-base group">
+<!-- Timeline Marker Pip -->
+<div class="relative z-10 flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label-data-sm text-label-data-sm font-bold shadow-md ring-4 ring-surface shrink-0">
+            3
+          </div>
+<div class="flex-1 rounded-2xl bg-surface-container-lowest p-space-base shadow-md transition-shadow hover:shadow-xl">
+<!-- Header Block -->
+<div class="flex items-start justify-between gap-space-sm mb-space-sm">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xxs">
+<span class="font-label-data-sm text-label-data-sm px-space-xs py-space-xxs rounded bg-primary-fixed text-on-primary-fixed">13:30 — 15:30</span>
+<span class="font-badge-transit text-badge-transit px-space-xs py-space-xxs rounded-full bg-surface-container text-on-surface-variant uppercase">Arquitetura &amp; Jardim Secreto</span>
+<span class="font-label-data-sm text-label-data-sm text-tertiary font-bold">¥ 1.300 / entrada</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Omotesando Hills &amp; Museu Nezu (根津美術館)</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">6-5-1 Minamiaoyama, Minato City, Tokyo 107-0062</span>
+</div>
+<button aria-label="Favoritar" class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-base">bookmark_border</span>
+</button>
+</div>
+<!-- Visual Showcase -->
+<div class="relative rounded-xl overflow-hidden mb-space-base aspect-[16/9] shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Serene bamboo walkway corridor designed by Kengo Kuma leading into the Nezu Museum in Tokyo, lush Japanese strolling garden with stone moss lanterns, tranquil reflection pond, contemporary glass and natural wood architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChY7IJdVqD6TH1Ky3h_wme07tRtRl5mtqF4GWapCTBiHqURh0NDUgT78yL5Har0NHjV8mVza9x-jIeBuxke3p_fRh5D8BLgm5BtZ7uUwVj-gSas9X9PDF9ADIGwfRbP_wVGxYQvUsrT8lZLvP4ZOqCcZAja7wkcsWtXCCKT0JRGV0dm959XzXLQnbqrXqErhXjZIKxx83FLqij8J5UPnCnmhcaJVFZkAlf7n6uWU98"/>
+<div class="absolute bottom-2 right-2 px-space-xs py-space-xxs rounded bg-on-surface/70 text-on-primary font-label-data-sm text-label-data-sm backdrop-blur-sm">
+                Arquitetura: Kengo Kuma &amp; Associates
+              </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-space-sm">
+              O museu preserva a espetacular coleção privada de arte pré-moderna japonesa e do leste asiático do empresário Nezu Kaichiro. Seu maior tesouro é o imenso jardim japonês privado de 17.000m² escondido no centro da metrópole.
+            </p>
+<div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface-variant">Próxima Parada sugerida: Roppongi Hills Sunset Deck (¥ 2.000)</span>
+<span class="font-label-data-sm text-label-data-sm text-primary font-semibold">16:15 ➔ Linha Chiyoda</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- --------------------------------------------------------------------- -->
+<!-- RIGHT COLUMN: SYNCHRONIZED INTERACTIVE MAP (45% = col-span-5)         -->
+<!-- --------------------------------------------------------------------- -->
+<aside class="lg:col-span-5 sticky top-16 h-[calc(100vh-64px)] bg-surface-container-low flex flex-col relative overflow-hidden">
+<!-- Top Floating Map Control Bar -->
+<div class="absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-space-sm pointer-events-none">
+<div class="pointer-events-auto flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-lg">
+<span class="material-symbols-outlined text-primary text-base">layers</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Tóquio Metropolitano GTFS</span>
+<span class="h-2 w-2 rounded-full bg-secondary"></span>
+</div>
+<div class="pointer-events-auto flex items-center gap-space-xs">
+<button class="w-10 h-10 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md shadow-lg flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">my_location</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md shadow-lg flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+<button class="w-10 h-10 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md shadow-lg flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+</div>
+</div>
+<!-- MAP VIEW CONTAINER -->
+<div class="relative w-full h-full bg-cover bg-center overflow-hidden flex items-center justify-center" data-location="Harajuku Shibuya Tokyo Japan" style="">
+<!-- MAP SVG OVERLAYS & TRANSIT TRACKS -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<!-- Background stylized map grid lines -->
+<defs>
+<lineargradient id="yamanoteGlow" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#9ACD32" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#2563EB" stop-opacity="0.9"></stop>
+</lineargradient>
+<filter height="140%" id="glowEffect" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Yamanote Line Real-time track path (Harajuku to Shibuya) -->
+<path d="M 230 190 Q 240 280 285 360" fill="none" filter="url(#glowEffect)" stroke="url(#yamanoteGlow)" stroke-linecap="round" stroke-width="6"></path>
+<path d="M 230 190 Q 240 280 285 360" fill="none" stroke="#ffffff" stroke-dasharray="6 4" stroke-linecap="round" stroke-width="2"></path>
+<!-- Walking Path (Shibuya to Omotesando / Nezu) -->
+<path d="M 285 360 Q 340 370 410 460" fill="none" stroke="#2563EB" stroke-dasharray="4 4" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<!-- PIN 1: HARAJUKU / MEIJI JINGU -->
+<div class="absolute" style="top: 170px; left: 215px;">
+<div class="relative flex items-center justify-center group cursor-pointer">
+<span class="animate-ping absolute inline-flex h-10 w-10 rounded-full bg-primary opacity-30"></span>
+<div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label-data-sm text-label-data-sm font-bold shadow-xl border-2 border-surface-container-lowest">
+              1
+            </div>
+<div class="absolute -top-7 px-space-xs py-space-xxs rounded bg-surface-container-lowest text-on-surface font-label-data-sm text-label-data-sm shadow-md whitespace-nowrap opacity-90">
+              Meiji Jingu (09:00)
+            </div>
+</div>
+</div>
+<!-- PIN 2: SHIBUYA CROSSING (ACTIVE POPOVER CARD) -->
+<div class="absolute" style="top: 340px; left: 270px;">
+<div class="relative flex items-center justify-center cursor-pointer">
+<div class="relative z-10 flex items-center justify-center w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container font-label-data-sm text-label-data-sm font-bold shadow-2xl border-2 border-surface-container-lowest scale-110">
+              2
+            </div>
+<!-- Tooltip / Interactive Card Popover -->
+<div class="absolute -top-40 -left-28 w-64 bg-surface-container-lowest/95 backdrop-blur-xl rounded-xl p-space-sm shadow-2xl z-30 pointer-events-auto">
+<div class="relative h-20 w-full rounded-lg overflow-hidden mb-space-xs">
+<img class="w-full h-full object-cover" data-alt="Tokyo Shibuya crossing bird-eye view at noon with colorful crosswalks and pedestrians crossing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4oJfUCNp2yWpE2ETaAcWv5WsfcWegobeWVWqrYxGxyG9m_cgYul67wPqj1U8P7uFJG0X4ThyMicke8cQDwwKIehcXntu4VK4gMlSDWd59JR2fj8BpTgrVds4eGBm-TayuvqzQZlhoUFtauxn5flue3e2fNHoaeYx_wTW8qeJKoDSztazP3exEX1zvWiTontOAvBTGHawDfSmd_TPrGvymxuY1CsDJjoLUY038SaEu"/>
+<span class="absolute top-1 left-1 px-space-xs py-space-xxs rounded bg-tertiary text-on-tertiary text-badge-transit font-badge-transit uppercase">Parada Atual</span>
+</div>
+<div class="flex flex-col gap-space-xxs">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Shibuya Crossing &amp; Afuri</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Almoço programado: 11:00 - 13:00</span>
+<div class="flex items-center justify-between pt-space-xxs">
+<span class="font-label-data-sm text-label-data-sm text-secondary font-semibold">Templo Gastronômico</span>
+<span class="font-label-data-sm text-label-data-sm text-primary">¥ 1.480/pp</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PIN 3: OMOTESANDO / NEZU MUSEUM -->
+<div class="absolute" style="top: 440px; left: 395px;">
+<div class="relative flex items-center justify-center group cursor-pointer">
+<div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label-data-sm text-label-data-sm font-bold shadow-xl border-2 border-surface-container-lowest">
+              3
+            </div>
+<div class="absolute -bottom-7 px-space-xs py-space-xxs rounded bg-surface-container-lowest text-on-surface font-label-data-sm text-label-data-sm shadow-md whitespace-nowrap opacity-90">
+              Nezu Museum (13:30)
+            </div>
+</div>
+</div>
+<!-- Bottom Map Legend Widget -->
+<div class="absolute bottom-4 left-4 right-4 z-20 bg-surface-container-lowest/90 backdrop-blur-md p-space-sm rounded-xl shadow-lg flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-space-sm font-label-data-sm text-label-data-sm">
+<div class="flex items-center gap-space-xxs">
+<span class="w-3 h-1 rounded-full" style="background-color: #9ACD32;"></span>
+<span>JY Yamanote Line</span>
+</div>
+<div class="flex items-center gap-space-xxs">
+<span class="w-3 h-0.5 rounded-full bg-primary border-t border-dashed"></span>
+<span>Caminhada Cat St.</span>
+</div>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-outline">Satélite GTFS v2.4</span>
+</div>
+</div>
+</aside>
+</main>
+<!-- ========================================================================= -->
+<!-- RETRACTABLE MCP / TECHNICAL DEV INSPECTOR (DRAWER BANCA EXAMINADORA)      -->
+<!-- ========================================================================= -->
+<aside class="fixed top-16 right-0 w-full sm:w-[480px] h-[calc(100vh-64px)] bg-inverse-surface text-inverse-on-surface z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out" id="drawer-inspector">
+<!-- Inspector Header -->
+<div class="px-space-base py-space-md bg-inverse-surface border-b border-inverse-on-surface/10 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">terminal</span>
+</div>
+<div>
+<span class="font-label-data-sm text-label-data-sm text-secondary-fixed block">TRAVECTO AGENTIC MCP RUNTIME</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Execution Graph &amp; Tools Inspector</h3>
+</div>
+</div>
+<button class="w-8 h-8 rounded-lg bg-inverse-on-surface/10 hover:bg-inverse-on-surface/20 flex items-center justify-center text-inverse-on-surface transition-colors" id="btn-close-inspector">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<!-- Inspector Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-space-base flex flex-col gap-space-base font-body-sm text-body-sm">
+<!-- Graph Metrics Summary -->
+<div class="grid grid-cols-3 gap-space-xs text-center">
+<div class="p-space-xs rounded-lg bg-inverse-on-surface/5">
+<span class="font-label-data-sm text-label-data-sm text-outline-variant block">Latency E2E</span>
+<span class="font-label-data-md text-label-data-md text-secondary-fixed font-bold">304 ms</span>
+</div>
+<div class="p-space-xs rounded-lg bg-inverse-on-surface/5">
+<span class="font-label-data-sm text-label-data-sm text-outline-variant block">MCP Tools</span>
+<span class="font-label-data-md text-label-data-md text-primary-fixed-dim font-bold">5 Chamadas</span>
+</div>
+<div class="p-space-xs rounded-lg bg-inverse-on-surface/5">
+<span class="font-label-data-sm text-label-data-sm text-outline-variant block">Context Window</span>
+<span class="font-label-data-md text-label-data-md text-tertiary-fixed font-bold">4.2k Tokens</span>
+</div>
+</div>
+<!-- EXECUTION GRAPH NODES (Linear / Pro style) -->
+<div>
+<span class="font-label-data-sm text-label-data-sm text-secondary-fixed uppercase tracking-wider block mb-space-sm">Orquestração Multi-Agente (DAG)</span>
+<div class="flex flex-col gap-space-xs">
+<!-- Node 1 -->
+<div class="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-data-sm text-label-data-sm text-inverse-on-surface">1. User Prompt Parser &amp; Context Ingestion</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-outline-variant">14ms</span>
+</div>
+<!-- Node 2 -->
+<div class="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-data-sm text-label-data-sm text-inverse-on-surface">2. RAG Hybrid Vector Retrieval (Pinecone)</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-secondary-fixed font-semibold">88ms [Top-K: 12 POIs]</span>
+</div>
+<!-- Node 3 -->
+<div class="p-space-sm rounded-lg bg-inverse-on-surface/10 ring-1 ring-primary/40 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-data-sm text-label-data-sm text-inverse-on-surface font-semibold">3. Mobility Routing Engine (GTFS + Valhalla)</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-primary-fixed">142ms</span>
+</div>
+<!-- Node 4 -->
+<div class="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-data-sm text-label-data-sm text-inverse-on-surface">4. Budget &amp; Currency Tool (Live Wise API)</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-outline-variant">32ms</span>
+</div>
+<!-- Node 5 -->
+<div class="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-data-sm text-label-data-sm text-inverse-on-surface">5. OpenWeatherMap Sazonal Forecast Tool</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-outline-variant">28ms</span>
+</div>
+</div>
+</div>
+<!-- RAW JSON MCP PAYLOAD VIEW -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-data-sm text-label-data-sm text-outline-variant uppercase">MCP Tool Call Payload [transit_route_request]</span>
+<button class="font-label-data-sm text-label-data-sm text-primary-fixed hover:underline">Copiar JSON</button>
+</div>
+<pre class="p-space-sm rounded-xl bg-on-surface font-label-data-sm text-label-data-sm text-secondary-fixed overflow-x-auto leading-relaxed shadow-inner"><code>{
+  "tool": "travecto_mobility_gtfs",
+  "method": "compute_intermodal_journey",
+  "params": {
+    "origin": {
+      "name": "Meiji Jingu Torii",
+      "lat": 35.6764,
+      "lon": 139.6993
+    },
+    "destination": {
+      "name": "Shibuya Crossing",
+      "lat": 35.6595,
+      "lon": 139.7004
+    },
+    "modal_preferences": ["rail", "subway"],
+    "realtime_feed": "Tokyo_Metro_ODPT_v4"
+  },
+  "result": {
+    "agency": "JR East",
+    "route_id": "JY_YAMANOTE",
+    "board_station": "HARAJUKU_P1",
+    "alight_station": "SHIBUYA_HACHIKO",
+    "fare_jpy": 150,
+    "headway_secs": 180,
+    "confidence_score": 0.998
+  }
+}</code></pre>
+</div>
+<!-- Agent Reasoning Chain -->
+<div class="p-space-sm rounded-xl bg-inverse-on-surface/5 flex flex-col gap-space-xxs">
+<span class="font-label-data-sm text-label-data-sm text-primary-fixed">Agent Thinking Stream:</span>
+<p class="font-body-sm text-body-sm text-inverse-on-surface/80 leading-normal">
+          "O viajante indicou preferência por gastronomia com alta avaliação sem estourar o orçamento diário de ¥ 22.000. Selecionei Afuri Ramen (Yuzu Shio clássico) por estar estrategicamente situado na rota de descida entre Harajuku e a caminhada para Omotesando."
+        </p>
+</div>
+</div>
+<!-- Inspector Footer -->
+<div class="p-space-base bg-inverse-surface border-t border-inverse-on-surface/10 flex items-center justify-between shrink-0">
+<span class="font-label-data-sm text-label-data-sm text-secondary-fixed">Status: Banca Dev Ready • Modo Auditoria</span>
+<button class="px-space-md py-space-xs rounded-lg bg-secondary text-on-secondary font-headline-sm text-headline-sm">
+        Re-Executar MCP
+      </button>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- CLIENT-SIDE SCRIPT FOR INTERACTION (MODALS & DRAWER)                      -->
+<!-- ========================================================================= -->
+<script>
+    (function() {
+      const inspectorDrawer = document.getElementById('drawer-inspector');
+      const btnToggleInspector = document.getElementById('btn-toggle-inspector');
+      const btnCloseInspector = document.getElementById('btn-close-inspector');
+
+      const overviewPanel = document.getElementById('panel-overview');
+      const btnToggleOverview = document.getElementById('btn-toggle-overview');
+      const btnCloseOverview = document.getElementById('btn-close-overview');
+      const btnTabBudget = document.getElementById('btn-tab-budget');
+
+      function toggleInspector() {
+        if (!inspectorDrawer) return;
+        const isClosed = inspectorDrawer.classList.contains('translate-x-full');
+        if (isClosed) {
+          inspectorDrawer.classList.remove('translate-x-full');
+        } else {
+          inspectorDrawer.classList.add('translate-x-full');
+        }
+      }
+
+      function toggleOverview() {
+        if (!overviewPanel) return;
+        overviewPanel.classList.toggle('hidden');
+      }
+
+      if (btnToggleInspector) btnToggleInspector.addEventListener('click', toggleInspector);
+      if (btnCloseInspector) btnCloseInspector.addEventListener('click', toggleInspector);
+
+      if (btnToggleOverview) btnToggleOverview.addEventListener('click', toggleOverview);
+      if (btnTabBudget) btnTabBudget.addEventListener('click', toggleOverview);
+      if (btnCloseOverview) btnCloseOverview.addEventListener('click', toggleOverview);
+
+      // Keyboard Shortcut (⌘K ou Ctrl+K) para alternar o inspetor MCP
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          toggleInspector();
+        }
+        if (e.key === 'Escape') {
+          if (inspectorDrawer && !inspectorDrawer.classList.contains('translate-x-full')) {
+            inspectorDrawer.classList.add('translate-x-full');
+          }
+          if (overviewPanel && !overviewPanel.classList.contains('hidden')) {
+            overviewPanel.classList.add('hidden');
+          }
+        }
+      });
+    })();
+  </script>
+</div></main></div></body></html>

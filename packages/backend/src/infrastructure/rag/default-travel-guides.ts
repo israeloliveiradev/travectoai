@@ -117,5 +117,55 @@ O Coliseu, Fórum Romano e Palatino proíbem a entrada de mochilas de acampament
 ## Dicas de Economia e Transporte
 O centro histórico de Roma é um museu a céu aberto perfeitamente caminhável. Evite táxis não oficiais (pegue apenas carros brancos com letreiro oficial e taxímetro ligado). O café no balcão (*al banco*) custa geralmente entre 1,10€ e 1,50€, enquanto sentar em mesas externas em praças turísticas pode triplicar o valor devido à taxa de serviço de mesa (*coperto*).`,
   },
+  {
+    title: 'Guia Local & Mobilidade: Austin (Texas)',
+    destination: 'Austin',
+    metadata: {
+      country: 'Estados Unidos',
+      continent: 'América do Norte',
+      category: 'Música ao vivo & Natureza urbana',
+      currency: 'USD',
+    },
+    content: `# Guia Oficial Travecto: Austin, a capital da música ao vivo
+
+## Mobilidade e tarifas da CapMetro
+As linhas Rapid 801 (North Lamar/South Congress) e 803 (Burnet/South Lamar) passam a cada 10 a 15 minutos e têm painéis com o tempo real de espera em todas as estações. A tarifa local é de US$ 1,25 por viagem ou US$ 2,50 pelo dia inteiro. Pague por aproximação com cartão ou celular, ou carregue saldo no app Umo. A linha 30 liga o centro ao Zilker Park pela Barton Springs Road.
+
+## Clima e melhor época
+Os verões são longos e quentes, com máximas frequentes acima de 35 °C entre junho e setembro: deixe as atividades ao ar livre para o início da manhã ou para o fim da tarde. A primavera (março a maio) e o outono (outubro e novembro) são as épocas mais agradáveis para caminhar pela cidade.
+
+## Atrações e dicas locais
+- **Capitólio do Texas**: os tours guiados pela rotunda e pelas galerias são gratuitos e acontecem ao longo do dia.
+- **Congress Avenue Bridge**: de março a outubro, a maior colônia urbana de morcegos da América do Norte deixa a ponte ao entardecer. Chegue 30 minutos antes do pôr do sol e assista do gramado da margem sul.
+- **Barton Springs Pool**: a água das nascentes fica em torno de 20 °C o ano inteiro. Nos fins de semana de verão, chegue logo na abertura para evitar fila.
+- **South Congress**: o mural "i love you so much" fica na parede do Jo's Coffee. Fotografe pela manhã, antes de a calçada encher.
+- **Churrasco texano**: nas casas de brisket, o pedido é feito por peso no balcão. Meia libra por pessoa costuma bastar.
+- **Mount Bonnell**: a escadaria até o topo é curta, mas o estacionamento é pequeno. Chegue cedo para garantir lugar no pôr do sol.`,
+  },
+  {
+    title: 'Guia Local & Patrimônio: San Antonio (Texas)',
+    destination: 'San Antonio',
+    metadata: {
+      country: 'Estados Unidos',
+      continent: 'América do Norte',
+      category: 'Patrimônio UNESCO & Tex-Mex',
+      currency: 'USD',
+    },
+    content: `# Guia Oficial Travecto: San Antonio, missões e River Walk
+
+## Mobilidade e tarifas da VIA
+A passagem de ônibus da VIA custa US$ 1,30 e o passe diário sai por US$ 2,75, com transferências gratuitas. Pague em dinheiro, cartão ou carteira digital direto no ônibus, ou use o app goMobile+. A linha 42 Roosevelt liga o centro às missões espanholas, e as linhas da Broadway levam ao Pearl e ao Museum Reach.
+
+## Clima e melhor época
+O verão é quente e úmido, com máximas acima de 35 °C: o River Walk, sombreado por ciprestes, é o melhor refúgio nas horas mais quentes. A primavera e o outono têm dias amenos, ideais para pedalar pela trilha das missões.
+
+## Atrações e dicas locais
+- **O Álamo**: a entrada na igreja é gratuita. Reserve um horário no site oficial para evitar fila nos fins de semana.
+- **River Walk**: os barcos narrados saem de vários pontos do centro. Embarque perto do pôr do sol, quando as luzes das pontes se acendem.
+- **Mission San José**: no centro de visitantes do parque nacional, os rangers conduzem visitas gratuitas várias vezes ao dia.
+- **Mission Concepción**: repare no teto da antiga biblioteca, onde o afresco do "Olho de Deus" ainda é visível.
+- **Pearl**: o mercado de produtores acontece aos fins de semana. Venha a pé pelo Museum Reach, à beira do rio.
+- **Historic Market Square**: o Mi Tierra Café y Panadería funciona dia e noite. Leve pan dulce da padaria para o café da manhã.`,
+  },
 ];
 

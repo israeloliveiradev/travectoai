@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#434655","tertiary":"#784b00","on-error":"#ffffff","surface-container-lowest":"#ffffff","primary":"#004ac6","on-tertiary-fixed":"#2a1700","primary-fixed":"#dbe1ff","on-primary-fixed-variant":"#003ea8","error":"#ba1a1a","background":"#faf8ff","tertiary-container":"#996100","on-tertiary-container":"#ffeedd","on-tertiary":"#ffffff","surface-container-low":"#f2f3ff","secondary-fixed":"#6ffbbe","error-container":"#ffdad6","on-surface":"#131b2e","on-primary-fixed":"#00174b","secondary-fixed-dim":"#4edea3","surface-variant":"#dae2fd","on-secondary-fixed-variant":"#005236","primary-container":"#2563eb","surface-dim":"#d2d9f4","surface-tint":"#0053db","on-secondary-fixed":"#002113","outline-variant":"#c3c6d7","primary-fixed-dim":"#b4c5ff","surface":"#faf8ff","on-primary-container":"#eeefff","surface-container-highest":"#dae2fd","on-secondary":"#ffffff","secondary":"#006c49","inverse-surface":"#283044","outline":"#737686","on-secondary-container":"#00714d","on-tertiary-fixed-variant":"#653e00","surface-container-high":"#e2e7ff","on-error-container":"#93000a","surface-bright":"#faf8ff","on-primary":"#ffffff","on-background":"#131b2e","secondary-container":"#6cf8bb","tertiary-fixed":"#ffddb8","surface-container":"#eaedff","tertiary-fixed-dim":"#ffb95f","inverse-primary":"#b4c5ff","inverse-on-surface":"#eef0ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","gutter-mobile":"0.75rem","space-xs":"0.25rem","space-2xl":"3rem","space-xxs":"0.125rem",margin:"2rem",gutter:"1rem","space-base":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","margin-mobile":"1rem","space-md":"0.75rem"},fontFamily:{"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"badge-transit":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-data-sm":["JetBrains Mono"],"headline-md":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"label-data-md":["JetBrains Mono"],"body-lg":["Inter"],"label-data-lg":["JetBrains Mono"],"body-sm":["Inter"]},fontSize:{"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"600"}],"display-lg-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"badge-transit":["11px",{lineHeight:"12px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"600"}],"label-data-sm":["11px",{lineHeight:"14px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.015em",fontWeight:"600"}],"display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.03em",fontWeight:"700"}],"label-data-md":["13px",{lineHeight:"18px",letterSpacing:"0em",fontWeight:"500"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"400"}],"label-data-lg":["15px",{lineHeight:"20px",letterSpacing:"-0.01em",fontWeight:"500"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.005em",fontWeight:"400"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-gutter flex items-center justify-between gap-space-base"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="Travecto Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCGTLOodCeh1BybTeAYb1nwGPCKnWavgzwLucKMh91XxnFP6SMDpwUkDK_tzCgQ8hhFNFh_b6OY6oT8Cbv507VC-Zo9RnePyxiubNeP6F60_GwUppNqgEF1bDf1UqLtven4gaNoDSIR8TpBh-1EPx6zZRjDN9LEYq9OTiHqiqgq9yVIWKW_9BEjD104oBvJrTGyGbZEtEVqfrfY8ieTBQrzh5JfOHPgGY2dQus8VtMK5A"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Travecto</span></div><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm"><a aria-current="page" class="px-space-md py-space-xs rounded transition-colors bg-primary-container text-on-primary-container font-headline-sm" data-path="landing" href="#">Início</a><a class="px-space-md py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-md" data-path="trips" href="#">Minhas Viagens</a><a class="px-space-md py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-md" data-path="new-trip" href="#">Novo Roteiro</a><a class="px-space-md py-space-xs rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors font-body-md text-body-md" data-path="itinerary" href="#">Explorar Rotas</a></nav></div><div class="flex items-center gap-space-sm"><div class="hidden sm:inline-flex items-center bg-surface-container-low px-space-sm py-space-xxs rounded-full font-label-data-sm text-label-data-sm text-on-surface-variant"><span class="px-space-xs py-space-xxs rounded-full bg-surface-container-lowest text-on-surface font-semibold shadow-sm">BRL</span><span class="px-space-xs py-space-xxs">USD</span><span class="px-space-xs py-space-xxs">EUR</span><span class="px-space-xs py-space-xxs">JPY</span></div><div class="hidden xl:flex items-center gap-space-xs bg-surface-container-low px-space-sm py-space-xxs rounded-full"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-label-data-sm text-label-data-sm text-on-surface-variant">Live Transit API: <span class="text-secondary font-semibold">Online</span></span></div><button aria-label="Toggle Dark/Light Mode" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-lg">light_mode</span></button><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx0QlsORyMAT2HevNYiNgAEHltSS0re2cU0FBvhfG-QliTKsGaOokg0q6PLQWcpUBvu8QAnBaiGMayhVy_lhzVIX03-xT3nZzNALN_Li6KgpbPevFOKILcYVfCT2dGaBrgFq17YwWis1y7S24YSOawG4IKxGqBQj0nf1MuTIjx3rnWvSR7MwO7jtjWngko7XJq8cYaAXagRG0R_gNJKA4zqytKJJVBvOEWUU9mUz6g"/><span class="material-symbols-outlined text-on-surface-variant text-base cursor-pointer">expand_more</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Hero Section -->
+<section class="relative w-full overflow-hidden py-space-2xl md:py-32 flex flex-col items-center justify-center">
+<!-- Subtle Ambient Glow -->
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[380px] bg-gradient-to-tr from-primary-fixed/40 via-surface-variant/30 to-secondary-fixed/20 blur-3xl pointer-events-none -z-10 rounded-full"></div>
+<div class="w-full max-w-6xl mx-auto px-gutter flex flex-col items-center text-center">
+<!-- Eyebrow Badge -->
+<div class="inline-flex items-center gap-space-xs bg-surface-container-low px-space-md py-1.5 rounded-full shadow-sm mb-space-lg transition-transform hover:scale-105 duration-200 cursor-default">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-data-sm text-label-data-sm text-primary font-semibold tracking-wide">
+          ✨ Powered by Multi-Agent RAG &amp; Real-Time Transit APIs
+        </span>
+</div>
+<!-- Main Headline -->
+<h1 class="font-display-lg text-display-lg text-on-surface max-w-4xl tracking-tight leading-none mb-space-base">
+        Seu roteiro sob medida.<br/>
+<span class="text-primary-container">Rotas reais</span>, zero imprevistos.
+      </h1>
+<!-- Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-space-xl">
+        A primeira IA de viagens que calcula horários exatos de metrô, ônibus, caminhadas passo a passo e custos reais em tempo real em mais de 120 metrópoles.
+      </p>
+<!-- CTAs -->
+<div class="flex flex-col sm:flex-row items-center justify-center gap-space-md w-full sm:w-auto mb-space-2xl">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-primary-container text-on-primary-container px-space-xl py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 font-headline-sm text-headline-sm" href="#demo-preview">
+<span class="material-symbols-outlined text-lg">route</span>
+          Planejar Minha Viagem
+        </a>
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-surface-container text-on-surface px-space-lg py-3 rounded-lg hover:bg-surface-container-high transition-colors font-headline-sm text-headline-sm" id="open-video-trigger" type="button">
+<span class="material-symbols-outlined text-lg text-primary">play_circle</span>
+          Ver Demonstração ao Vivo
+        </button>
+</div>
+<!-- Micro Metrics Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-base w-full max-w-3xl pt-space-base">
+<div class="flex flex-col items-center bg-surface-container-lowest/80 backdrop-blur-md p-space-base rounded-xl shadow-sm">
+<span class="font-label-data-lg text-label-data-lg text-primary font-bold">45.000+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rotas urbanas otimizadas</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-lowest/80 backdrop-blur-md p-space-base rounded-xl shadow-sm">
+<span class="font-label-data-lg text-label-data-lg text-secondary font-bold">99,4%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Precisão de conexões</span>
+</div>
+<div class="flex flex-col items-center bg-surface-container-lowest/80 backdrop-blur-md p-space-base rounded-xl shadow-sm">
+<span class="font-label-data-lg text-label-data-lg text-tertiary font-bold">120+ Cidades</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sincronização em tempo real</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Product Preview (Floating Window UI) -->
+<section class="w-full max-w-6xl mx-auto px-gutter pb-space-2xl -mt-6" id="demo-preview">
+<div class="bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden">
+<!-- Window Title Bar -->
+<div class="h-12 bg-surface-container-low px-space-base flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-secondary-fixed-dim inline-block"></span>
+<span class="ml-space-sm font-label-data-sm text-label-data-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">lock</span>
+            travecto.app/itinerary/tokyo-day-01
+          </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded text-secondary font-label-data-sm text-label-data-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Live Sync GTFS-RT
+          </span>
+</div>
+</div>
+<!-- Window Workspace Layout: Split View (Timeline Itinerary + Spatial Route Canvas) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+<!-- Itinerary Left Column -->
+<div class="lg:col-span-6 p-space-base sm:p-space-lg flex flex-col justify-between bg-surface-container-lowest">
+<div>
+<div class="flex items-center justify-between mb-space-base">
+<div>
+<span class="font-label-data-sm text-label-data-sm uppercase tracking-wider text-primary font-semibold">Roteiro Ativo • Dia 1 de 4</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Tóquio: Tradição &amp; Futurismo</h2>
+</div>
+<div class="text-right">
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant block">Custo Estimado</span>
+<span class="font-label-data-md text-label-data-md text-on-surface font-bold">¥ 3.840 (~R$ 138)</span>
+</div>
+</div>
+<!-- Segment 1: Shinjuku departure -->
+<div class="relative pl-7 pb-space-lg">
+<span class="absolute left-2 top-1 bottom-0 w-0.5 bg-surface-container-highest"></span>
+<span class="absolute left-0 top-1 w-4.5 h-4.5 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-[10px]">
+<span class="material-symbols-outlined text-xs">radio_button_checked</span>
+</span>
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant">09:15 JST • Partida</span>
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full font-label-data-sm text-label-data-sm font-semibold">A Pé 4 min</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Hotel Groovy Shinjuku</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Caminhada plana até a Estação de Shinjuku (Plataforma 14).</p>
+</div>
+</div>
+<!-- Segment 2: Transit via Yamanote Line -->
+<div class="relative pl-7 pb-space-lg">
+<span class="absolute left-2 top-1 bottom-0 w-0.5 bg-secondary"></span>
+<span class="absolute left-0 top-1 w-4.5 h-4.5 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-xs">train</span>
+</span>
+<div class="bg-surface-container-lowest shadow-sm p-space-sm rounded-xl">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="bg-[#80C241] text-[#002113] font-badge-transit text-badge-transit px-2 py-0.5 rounded-full font-bold">JY17 YAMANOTE</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant">09:23 → 09:30</span>
+</div>
+<span class="font-label-data-sm text-label-data-sm text-secondary font-semibold">No Horário</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Shinjuku para Shibuya (3 paradas)</h3>
+<div class="flex items-center gap-space-sm mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs text-primary">credit_card</span> IC Card: ¥178</span>
+<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs text-secondary">airline_seat_recline_normal</span> Ocupação Baixa</span>
+</div>
+</div>
+</div>
+<!-- Segment 3: Shibuya Crossing & Lunch Spot -->
+<div class="relative pl-7 pb-space-sm">
+<span class="absolute left-0 top-1 w-4.5 h-4.5 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary">
+<span class="material-symbols-outlined text-xs">restaurant</span>
+</span>
+<div class="bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-data-sm text-label-data-sm text-tertiary font-semibold">11:30 JST • Gastronomia Curada</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-data-sm text-label-data-sm px-2 py-0.5 rounded-full">★ 4.9 (840+)</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ichiran Ramen Shibuya Dogenzaka</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prato sugerido: Tonkotsu Ramen Clássico com caldo reduzido e ovo marinado.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Action -->
+<div class="pt-space-base flex items-center justify-between bg-surface-container-low/50 p-space-sm rounded-xl mt-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-xl">departure_board</span>
+<span class="font-body-sm text-body-sm text-on-surface">Próximo alerta: <strong>Desembarque em Shibuya</strong></span>
+</div>
+<button class="bg-primary text-on-primary px-space-md py-1.5 rounded-lg text-body-sm font-medium hover:bg-primary/90 transition-colors">
+              Navegar Agora
+            </button>
+</div>
+</div>
+<!-- Spatial Map Canvas Right Column -->
+<div class="lg:col-span-6 bg-surface-container-high relative min-h-[380px] lg:min-h-full flex flex-col justify-between overflow-hidden">
+<!-- Real Static Map Base Layer via data-location -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-location="Shibuya Crossing, Tokyo" style=""></div>
+<!-- Interactive Glassmorphic Controls Top -->
+<div class="relative z-10 m-space-base flex items-center justify-between">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md px-space-md py-1.5 rounded-full shadow-sm flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface font-semibold">Tóquio Metropolitano • Live GPS</span>
+</div>
+<div class="flex gap-space-xs">
+<button class="w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">layers</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-sm">my_location</span>
+</button>
+</div>
+</div>
+<!-- Floating Waypoint Overlay Pill -->
+<div class="relative z-10 m-space-base bg-surface-container-lowest/95 backdrop-blur-md p-space-base rounded-xl shadow-lg">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">directions_transit</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Yamanote Line (JY)</span>
+<span class="font-label-data-sm text-label-data-sm text-secondary font-bold">A cada 3 min</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Próxima chegada: Plataforma 14 em 02 min e 45 seg</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section (4 connected pro-grade cards) -->
+<section class="w-full bg-surface-container-low py-space-2xl">
+<div class="w-full max-w-6xl mx-auto px-gutter">
+<div class="text-center max-w-2xl mx-auto mb-space-2xl">
+<span class="font-label-data-sm text-label-data-sm uppercase tracking-widest text-primary font-bold">Engenharia Autônoma de Viagens</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">Como o Travecto Constrói sua Jornada Perfeita</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Sem listas genéricas de blogs. Orquestramos cada minuto considerando trânsito real, tempo de fila e preferências pessoais.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-base">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between mb-space-base">
+<span class="font-label-data-lg text-label-data-lg text-primary font-bold">01</span>
+<span class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">tune</span>
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Defina Estilo &amp; Orçamento</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Escolha o ritmo (slow travel vs intensivo), modal preferido (metrô, bikes ou caminhada) e teto de gastos diário.</p>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-1.5 rounded-lg flex items-center justify-between font-label-data-sm text-label-data-sm text-on-surface-variant">
+<span>Ritmo: Otimizado</span>
+<span class="text-primary font-semibold">100% Personalizado</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between mb-space-base">
+<span class="font-label-data-lg text-label-data-lg text-primary font-bold">02</span>
+<span class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">smart_toy</span>
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Agentes Paralelos Atuam</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Modelos RAG consultam horários de funcionamento, previsão meteorológica e densidade de filas ao vivo nas atrações.</p>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-1.5 rounded-lg flex items-center justify-between font-label-data-sm text-label-data-sm text-on-surface-variant">
+<span>RAG Concorrente</span>
+<span class="text-secondary font-semibold">Ativo</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between mb-space-base">
+<span class="font-label-data-lg text-label-data-lg text-primary font-bold">03</span>
+<span class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-lg">sync_alt</span>
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Sincronização de Trânsito</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cruzamento de linhas metroviárias, tarifas exatas em moeda local, relevo de caminhadas e risco de trânsito em apps de carona.</p>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-1.5 rounded-lg flex items-center justify-between font-label-data-sm text-label-data-sm text-on-surface-variant">
+<span>Feed GTFS &amp; APIs</span>
+<span class="text-primary font-semibold">Sub-segundo</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div>
+<div class="flex items-center justify-between mb-space-base">
+<span class="font-label-data-lg text-label-data-lg text-primary font-bold">04</span>
+<span class="w-10 h-10 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-lg">navigation</span>
+</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Navegação Dinâmica</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receba alertas contextuais com antecedência: atrasos na linha, troca de plataforma e recalculação inteligente instantânea.</p>
+</div>
+<div class="mt-space-lg pt-space-sm bg-surface-container-low px-space-sm py-1.5 rounded-lg flex items-center justify-between font-label-data-sm text-label-data-sm text-on-surface-variant">
+<span>Auto-Reroute</span>
+<span class="text-secondary font-semibold">Instantâneo</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Real Trip Comparative Showcase (Milan Transit Example) -->
+<section class="w-full py-space-2xl">
+<div class="w-full max-w-6xl mx-auto px-gutter">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-sm">
+<div>
+<span class="font-label-data-sm text-label-data-sm text-primary uppercase font-bold tracking-wider">Benchmark Multimodal em Tempo Real</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Comparativo de Deslocamento Inteligente</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Trecho verificado: <strong>Milano Centrale → Navigli (Darsena)</strong> em horário de pico (18:15).</p>
+</div>
+<div class="bg-surface-container-low px-space-md py-space-xs rounded-xl flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-sm">verified</span>
+<span class="font-label-data-sm text-label-data-sm text-on-surface">Atualizado há 4 minutos</span>
+</div>
+</div>
+<!-- Comparative Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-base">
+<!-- 1. Subway Card (Recommended by Travecto) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute top-0 right-0 bg-secondary text-on-secondary px-space-md py-1 rounded-bl-xl font-label-data-sm text-label-data-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">recommend</span> RECOMENDAÇÃO TRAVECTO
+          </div>
+<div>
+<div class="flex items-center gap-space-sm mb-space-base mt-2">
+<span class="w-10 h-10 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">subway</span>
+</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Metrô ATM Milão</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Linha M3 Amarela + M2 Verde</span>
+</div>
+</div>
+<!-- Stats Bar Graphic -->
+<div class="space-y-space-sm mb-space-lg">
+<div class="flex items-center justify-between font-label-data-md text-label-data-md">
+<span class="text-on-surface-variant">Duração</span>
+<span class="text-secondary font-bold">18 min (Previsível)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 35%"></div>
+</div>
+<div class="flex items-center justify-between font-label-data-md text-label-data-md pt-space-xs">
+<span class="text-on-surface-variant">Tarifa</span>
+<span class="text-on-surface font-bold">€ 2,20 (~R$ 13)</span>
+</div>
+<div class="flex items-center justify-between font-label-data-md text-label-data-md">
+<span class="text-on-surface-variant">Impacto Trânsito</span>
+<span class="text-secondary font-semibold">0% (Independente)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-xl">
+<strong>Como fazer:</strong> Embarque na M3 em Centrale FS sentido San Donato, baldeação em Duomo para a M2 sentido Assago Milanofiori.
+            </p>
+</div>
+<div class="pt-space-base mt-space-base">
+<div class="flex items-center justify-between font-label-data-sm text-label-data-sm text-secondary font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">savings</span> Economiza €22,30</span>
+<span>14 min mais rápido</span>
+</div>
+</div>
+</div>
+<!-- 2. Ride Hailing (Uber / Taxi) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-base">
+<span class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">local_taxi</span>
+</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Uber / Táxi Local</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Via Bastioni di Porta Nuova</span>
+</div>
+</div>
+<!-- Stats Bar Graphic -->
+<div class="space-y-space-sm mb-space-lg">
+<div class="flex items-center justify-between font-label-data-md text-label-data-md">
+<span class="text-on-surface-variant">Duração</span>
+<span class="text-tertiary-container font-bold">32-40 min (+8 min pico)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex items-center justify-between font-label-data-md text-label-data-md pt-space-xs">
+<span class="text-on-surface-variant">Tarifa</span>
+<span class="text-on-surface font-bold">€ 24,50 - € 29,00</span>
+</div>
+<div class="flex items-center justify-between font-label-data-md text-label-data-md">
+<span class="text-on-surface-variant">Impacto Trânsito</span>
+<span class="text-error font-semibold">Alto (Engarrafamentos)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-xl">
+<strong>Atenção:</strong> Zona ZTL restrita no centro histórico exige desvio pelos anéis viários externos, ampliando o tempo.
+            </p>
+</div>
+<div class="pt-space-base mt-space-base">
+<span class="font-label-data-sm text-label-data-sm text-on-surface-variant block">Conforto com bagagem pesada</span>
+</div>
+</div>
+<!-- 3. Scenic Walking Route -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-base">
+<span class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">directions_walk</span>
+</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rota Panorâmica a Pé</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Via Brera &amp; Corso di Porta Ticinese</span>
+</div>
+</div>
+<!-- Stats Bar Graphic -->
+<div class="space-y-space-sm mb-space-lg">
+<div class="flex items-center justify-between font-label-data-md text-label-data-md">
+<span class="text-on-surface-variant">Duração</span>
+<span class="text-on-surface font-bold">48 min (3,4 km)</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex items-center justify-between font-label-data-md text-label-data-md pt-space-xs">
+<span class="text-on-surface-variant">Tarifa</span>
+<span class="text-secondary font-bold">€ 0,00 (Grátis)</span>
+</div>
+<div class="flex items-center justify-between font-label-data-md text-label-data-md">
+<span class="text-on-surface-variant">Altimetria</span>
+<span class="text-secondary font-semibold">Totalmente plano (+12m)</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded-xl">
+<strong>Riqueza do trajeto:</strong> Passa em frente à Galeria Vittorio Emanuele II, Pinacoteca di Brera e 3 cafeterias de torra especial.
+            </p>
+</div>
+<div class="pt-space-base mt-space-base">
+<span class="font-label-data-sm text-label-data-sm text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">local_fire_department</span> Queima ~210 kcal
+            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Transit Cities Grid -->
+<section class="w-full bg-surface-container-low py-space-2xl">
+<div class="w-full max-w-6xl mx-auto px-gutter">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-sm">
+<div>
+<span class="font-label-data-sm text-label-data-sm uppercase tracking-wider text-primary font-bold">Metrópoles Otimizadas</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Conectividade Global de Alta Densidade</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Descubra métricas de mobilidade pré-calculadas antes de comprar a passagem.</p>
+</div>
+<a class="font-headline-sm text-headline-sm text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1" href="#demo-preview">
+          Ver todas as 120 cidades <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<!-- Grid of Destinations -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-base">
+<!-- City 1: Tokyo -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="h-44 w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Tokyo city aerial street view showcasing modern transit infrastructure, clean asphalt streets, organized pedestrian crossings with illuminated shop signs in deep blues and warm amber tones during golden hour twilight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUcVWZyH6Kwdcep-jFDorf61smH7ZXvKpBiPqwP5fbkKsBY2kqVAYJwUbyaqRTBFiZPSBq26BwMUfEQH1YmEQ87fRvAUgXGBkoyQH9Rp7U2gzp6xRp9a9S7of5K4fBAySODqBKTdlnhY3NzJ18alUXloHlcYYOacj5jMqN-N-MqS6j_LguO2cNK91lRpJDnXi2qcpRUrQheSTQNPRBb8kYMnHJ7lWOh550I847QLvv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full font-label-data-sm text-label-data-sm font-bold text-on-surface">
+              WalkScore 96
+            </span>
+</div>
+<div class="p-space-base">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Tóquio, Japão</h3>
+<span class="text-secondary font-label-data-sm text-label-data-sm font-semibold">100% Integrado</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-base">Suica &amp; Pasmo digitais na Apple Wallet com conexão direta em 882 estações.</p>
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low p-space-sm rounded-xl text-center font-label-data-sm text-label-data-sm">
+<div>
+<span class="text-on-surface-variant block text-[10px]">Custo Médio/Dia</span>
+<span class="font-bold text-on-surface">¥ 800 (~R$ 28)</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">Pontualidade</span>
+<span class="font-bold text-secondary">99.8%</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">Clima Sazonal</span>
+<span class="font-bold text-on-surface">19°C Sol</span>
+</div>
+</div>
+</div>
+</div>
+<!-- City 2: Paris -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="h-44 w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Charming Paris street boulevard with Haussmannian architecture, green trees, stylish pedestrians walking along the Seine river banks under soft morning Parisian sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6hHx2gKerEr-va6qIDLIrENW8GO-GLD61t9nEaSvbkg5y2VEpoQ-fIreDFWsFOAxwq68yJ2KNYIuhc4p3nWIs6xu-RZ0ia-k6IyskpJIbkKeFdj-jw7btFM76psEl91c6arpIwGGf2bEDcN5SHTJrgsLwzknwy-MkJQR0URCZcEfJEC_ZNYjObZ3T56ujleses7LZAGybp7nTRGY5CypKHQDl8aiBBZqXoe5-od_y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full font-label-data-sm text-label-data-sm font-bold text-on-surface">
+              WalkScore 98
+            </span>
+</div>
+<div class="p-space-base">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Paris, França</h3>
+<span class="text-primary font-label-data-sm text-label-data-sm font-semibold">Navigo Easy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-base">Rede RER + Metrô cobrindo cada ponto em raio máximo de 400 metros de caminhada.</p>
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low p-space-sm rounded-xl text-center font-label-data-sm text-label-data-sm">
+<div>
+<span class="text-on-surface-variant block text-[10px]">Custo Médio/Dia</span>
+<span class="font-bold text-on-surface">€ 8,60 (~R$ 51)</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">Ciclovias</span>
+<span class="font-bold text-secondary">1.040 km</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">Clima Sazonal</span>
+<span class="font-bold text-on-surface">16°C Nublado</span>
+</div>
+</div>
+</div>
+</div>
+<!-- City 3: New York -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+<div class="h-44 w-full relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="New York City subway entrance in Lower Manhattan with modern commuters tapping contactless cards, illuminated skyscrapers and vibrant urban energy in clear daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK1JMteANL2-p4cJ0iBeVMdzLFcU_eZARbUPhjkil3T2wTPHn8nboM2uokFlxLBowAHFCbDaJ8XIPwZfr5DijS5D-U72icl0-g_w0omE1skN25JpIUahI2y4UUhq9GFd4M3BauJVIp6duUxCxNMse7r5V5MneoGGNABmxPOM5VTLeR0pcmVpfgkXBTMsjxoqhV_4faBWAQgMNAO6kMYc-q97wO4Wq89-HtmkolYqjZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-2.5 py-1 rounded-full font-label-data-sm text-label-data-sm font-bold text-on-surface">
+              WalkScore 91
+            </span>
+</div>
+<div class="p-space-base">
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Nova York, EUA</h3>
+<span class="text-secondary font-label-data-sm text-label-data-sm font-semibold">Subway 24/7</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-base">OMNY Contactless Pay-As-You-Go com limite semanal de tarifa em 12 viagens.</p>
+<div class="grid grid-cols-3 gap-2 bg-surface-container-low p-space-sm rounded-xl text-center font-label-data-sm text-label-data-sm">
+<div>
+<span class="text-on-surface-variant block text-[10px]">Custo Médio/Dia</span>
+<span class="font-bold text-on-surface">$ 5,80 (~R$ 33)</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">Frequência</span>
+<span class="font-bold text-primary">3-6 min</span>
+</div>
+<div>
+<span class="text-on-surface-variant block text-[10px]">Clima Sazonal</span>
+<span class="font-bold text-on-surface">22°C Agradável</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Testimonials & Proof Banner -->
+<section class="w-full py-space-2xl">
+<div class="w-full max-w-6xl mx-auto px-gutter">
+<div class="bg-surface-container-highest p-space-xl rounded-2xl flex flex-col lg:flex-row items-center justify-between gap-space-xl">
+<div class="max-w-xl">
+<span class="font-label-data-sm text-label-data-sm uppercase tracking-widest text-primary font-bold">Feedback de Viajantes Autônomos</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">“Nunca mais perdi uma baldeação ou peguei trem no sentido errado.”</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-sm">
+            “O Travecto me avisou em Tóquio exatamente qual vagão descer para sair direto na escada rolante da linha Ginza. Economizou mais de 40 minutos em um único dia.”
+          </p>
+<div class="flex items-center gap-space-sm mt-space-base">
+<span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-headline-sm flex items-center justify-center font-bold">ML</span>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Mariana Lacerda</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Product Designer • 14 países explorados</span>
+</div>
+</div>
+</div>
+<!-- Quick Form Call-to-action Card -->
+<div class="w-full lg:w-96 bg-surface-container-lowest p-space-lg rounded-xl shadow-md">
+<span class="font-headline-sm text-headline-sm text-on-surface block mb-1">Experimente a IA do Travecto</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-base">Gere um plano de mobilidade de 24h instantâneo para qualquer cidade.</p>
+<form class="space-y-space-sm" id="quick-plan-form" onsubmit="event.preventDefault(); alert('Roteiro experimental gerado com sucesso! Redirecionando...');">
+<div>
+<label class="block font-label-data-sm text-label-data-sm text-on-surface-variant mb-1">Cidade Destino</label>
+<div class="flex items-center bg-surface-container-low px-space-sm py-2 rounded-lg">
+<span class="material-symbols-outlined text-sm text-primary mr-2">location_on</span>
+<input class="bg-transparent text-body-md text-on-surface focus:outline-none w-full" placeholder="Ex: Berlim, Londres, Seul..." required="" type="text" value="Berlim, Alemanha"/>
+</div>
+</div>
+<div>
+<label class="block font-label-data-sm text-label-data-sm text-on-surface-variant mb-1">Perfil de Deslocamento</label>
+<select class="w-full bg-surface-container-low text-body-md text-on-surface px-space-sm py-2 rounded-lg focus:outline-none">
+<option>Metrô + Caminhadas Curtas</option>
+<option>Rotas 100% Pedestres &amp; Parques</option>
+<option>Mobilidade Veloz (Trens Expressos)</option>
+</select>
+</div>
+<button class="w-full mt-space-sm bg-primary-container text-on-primary-container py-2.5 rounded-lg font-headline-sm text-headline-sm hover:opacity-90 transition-opacity" type="submit">
+              Gerar Itinerário Inteligente
+            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Modal Trigger Script for Demo -->
+<script>
+    document.getElementById('open-video-trigger')?.addEventListener('click', function() {
+      const demoElement = document.getElementById('demo-preview');
+      if (demoElement) {
+        demoElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-xl"><div class="w-full px-gutter max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-space-base"><div class="flex items-center gap-space-sm"><img alt="Travecto Logo" class="h-6 w-auto object-contain opacity-80" src="https://lh3.googleusercontent.com/aida/ALJJyrCGTLOodCeh1BybTeAYb1nwGPCKnWavgzwLucKMh91XxnFP6SMDpwUkDK_tzCgQ8hhFNFh_b6OY6oT8Cbv507VC-Zo9RnePyxiubNeP6F60_GwUppNqgEF1bDf1UqLtven4gaNoDSIR8TpBh-1EPx6zZRjDN9LEYq9OTiHqiqgq9yVIWKW_9BEjD104oBvJrTGyGbZEtEVqfrfY8ieTBQrzh5JfOHPgGY2dQus8VtMK5A"/><span class="font-headline-sm text-headline-sm text-on-surface-variant">Travecto Transit Mobility</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Travecto Technologies. Orquestração inteligente de viagens urbanas e multimodais.</p><div class="flex items-center gap-space-base font-body-sm text-body-sm text-on-surface-variant"><span class="flex items-center gap-space-xxs"><span class="material-symbols-outlined text-sm text-secondary">check_circle</span> Sistemas operacionais</span></div></div></footer></body></html>

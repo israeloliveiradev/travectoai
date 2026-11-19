@@ -14,7 +14,7 @@
     "build:backend": "npm run build --workspace=@travecto/backend",
     "build:frontend": "npm run build --workspace=@travecto/frontend",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test --workspaces"
+    "test": "npm run test --workspaces --if-present"
   },
   "keywords": [
     "travecto",

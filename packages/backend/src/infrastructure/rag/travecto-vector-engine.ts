@@ -150,36 +150,43 @@ export class TravectoVectorEngine implements IVectorStoreRepository {
         continue;
       }
 
-      const paragraphs = cleanSection.split(/\n\s*\n/);
-      let currentChunk = '';
-
-      for (const paragraph of paragraphs) {
-        if ((currentChunk + '\n\n' + paragraph).length <= this.chunkSize) {
-          currentChunk = currentChunk ? `${currentChunk}\n\n${paragraph}` : paragraph;
-        } else {
-          if (currentChunk) {
-            chunks.push(currentChunk.trim());
-          }
-          if (paragraph.length > this.chunkSize) {
-            let start = 0;
-            while (start < paragraph.length) {
-              const slice = paragraph.slice(start, start + this.chunkSize);
-              chunks.push(slice.trim());
-              start += this.chunkSize - this.chunkOverlap;
-            }
-            currentChunk = '';
-          } else {
-            currentChunk = paragraph;
-          }
-        }
-      }
-
-      if (currentChunk.trim()) {
-        chunks.push(currentChunk.trim());
-      }
+      chunks.push(...this.packPieces(cleanSection.split(/\n\s*\n/), '\n\n', (paragraph) =>
+        this.packPieces(paragraph.split('\n'), '\n', (line) => this.slideWindow(line))
+      ));
     }
 
     return chunks.length > 0 ? chunks : [text.slice(0, this.chunkSize)];
+  }
+
+  private packPieces(pieces: string[], separator: string, splitOversized: (piece: string) => string[]): string[] {
+    const packed: string[] = [];
+    let current = '';
+
+    for (const piece of pieces.map((candidate) => candidate.trim()).filter(Boolean)) {
+      if (piece.length > this.chunkSize) {
+        if (current) packed.push(current);
+        packed.push(...splitOversized(piece));
+        current = '';
+      } else if (!current) {
+        current = piece;
+      } else if (current.length + separator.length + piece.length <= this.chunkSize) {
+        current = `${current}${separator}${piece}`;
+      } else {
+        packed.push(current);
+        current = piece;
+      }
+    }
+
+    if (current) packed.push(current);
+    return packed;
+  }
+
+  private slideWindow(text: string): string[] {
+    const windows: string[] = [];
+    for (let start = 0; start < text.length; start += this.chunkSize - this.chunkOverlap) {
+      windows.push(text.slice(start, start + this.chunkSize).trim());
+    }
+    return windows;
   }
 
   private tokenize(text: string): string[] {

@@ -67,31 +67,42 @@ travecto/
 │   ├── backend/
 │   │   ├── src/
 │   │   │   ├── domain/
-│   │   │   │   ├── entities/          # Itinerary, DayPlan, Activity, DestinationPreference
-│   │   │   │   ├── value-objects/     # Budget, DateRange, TravelStyle
-│   │   │   │   └── repositories/      # Interfaces abstratas (VectorStore, MCP, Orchestrator)
+│   │   │   │   ├── entities/          # Itinerary, DayPlan, Activity, TransitLeg, DestinationPreference
+│   │   │   │   ├── value-objects/     # Budget, DateRange, TravelStyle, GeoCoordinates
+│   │   │   │   └── repositories/      # Portas: VectorStore, MCP, Orchestrator, DestinationAtlas, MobilityPlanner
 │   │   │   ├── application/
-│   │   │   │   └── use-cases/         # GenerateItinerary, IndexDocument, QueryContext, ExecuteMcp
+│   │   │   │   ├── contracts/         # ItinerarySchema (Zod) + mapeamento da entidade para o contrato
+│   │   │   │   └── use-cases/         # GenerateItinerary, IndexDocument, QueryContext, ExecuteMcp, ListCuratedDestinations
 │   │   │   ├── infrastructure/
-│   │   │   │   ├── langgraph/         # StateGraph, TravectoState, 4 nós do grafo
+│   │   │   │   ├── langgraph/         # StateGraph, TravectoState, 4 nós do grafo, agenda do dia (refeições e horários)
+│   │   │   │   ├── geo/               # Atlas de destinos, perfis curados, catálogo de destinos e rotas pré-calculadas
+│   │   │   │   ├── mobility/          # Planejador de trechos: transporte público, carro por app, a pé
 │   │   │   │   ├── mcp/               # Servidor MCP, weather_forecast_tool, currency_exchange_tool
-│   │   │   │   └── rag/               # TravectoVectorEngine, Splitter, Guias Locais (Tóquio, Paris, Rio, Roma)
+│   │   │   │   └── rag/               # TravectoVectorEngine, Splitter, extrator de dicas, guias locais
 │   │   │   └── presentation/
-│   │   │       ├── controllers/       # ItineraryController, RagController, McpController, HealthController
+│   │   │       ├── controllers/       # Itinerary, Rag, Mcp, Health e Destinations
 │   │   │       ├── dtos/              # Schemas Zod de validação
 │   │   │       ├── routes.ts          # Definição de endpoints
 │   │   │       └── server.ts          # Inicialização e Bootstrap
+│   │   ├── scripts/                   # precompute-curated-routes.ts: rotas, linhas, paradas e fotos (gera o arquivo em geo/curated/generated)
 │   │   ├── test/                      # Testes automatizados com Node.js Test Runner
 │   │   ├── tsconfig.json              # TypeScript strict: true
 │   │   └── package.json
 │   │
 │   └── frontend/
 │       ├── src/
-│       │   ├── components/            # Header, GraphVisualizer, Form, ItineraryViewer, RagDashboard, McpConsole
-│       │   ├── hooks/                 # useItineraryPlanner, useRagEngine, useMcpTools
+│       │   ├── app/                   # Rotas, layout logado, sessão de demonstração, viagens salvas e dados do inspetor
+│       │   ├── pages/                 # Landing, Entrar, Minhas viagens, Nova viagem, Viagem, Conta
+│       │   ├── components/
+│       │   │   ├── landing/           # Cabeçalho público, prévia interativa do produto e dia de exemplo real
+│       │   │   ├── trip/              # Cabeçalho da viagem, pílulas de dias, timeline, cards de parada, trechos passo a passo
+│       │   │   ├── map/               # Mapa react-leaflet: pinos numerados, rotas pelas ruas, linhas e paradas
+│       │   │   ├── planner/           # Formulário de nova viagem, sugestões e progresso
+│       │   │   ├── inspector/         # Inspetor técnico (Modo Banca): grafo, SSE, RAG, MCP, arquitetura
+│       │   │   ├── workspace/ · ui/   # Sobreposições do mapa e primitivas visuais
+│       │   ├── hooks/                 # useItineraryPlanner, useDestinations, useRagEngine, useMcpTools, useTheme…
 │       │   ├── services/              # Cliente HTTP com suporte a SSE Streaming
-│       │   ├── types/                 # Tipagem estrita espelho do backend
-│       │   ├── App.tsx
+│       │   ├── types/                 # Tipagem estrita espelho do contrato ItinerarySchema
 │       │   └── main.tsx
 │       ├── tsconfig.json
 │       └── package.json
@@ -128,7 +139,7 @@ travecto/
 
 3. **Executar a Suíte de Testes Automatizados**:
    ```bash
-   npx tsx --test packages/backend/test/travecto.test.ts
+   npm test
    ```
 
 ### Execução via Docker Compose (Opcional)
@@ -140,34 +151,57 @@ docker-compose up --build
 
 ---
 
-## 5. Guia de Testes do RAG e MCP
+## 5. Guia de Uso e de Testes do RAG e MCP
 
-O Travecto já inicia com uma base vetorial pré-populada com guias completos para **Tóquio**, **Paris**, **Rio de Janeiro** e **Roma**, prontos para testes pela banca avaliadora.
+Para o usuário final, o Travecto é um SaaS de planejamento de viagens: a IA trabalha nos bastidores.
 
-### 5.1 Testando o Grafo e o Roteiro pelo Frontend
-1. Na aba **Planejador**, clique em um dos botões de preset rápido (ex: `🇯🇵 Tóquio Cultural & Futuro` ou `🇫🇷 Paris Arte & Bistrôs`).
-2. Clique em **"Gerar Roteiro Travecto"**.
-3. Acompanhe no **GraphStateVisualizer** as transições de estado em tempo real:
-   - `collect_preferences` (Validação do orçamento de R$ 12.000 e dias)
-   - `retrieve_context` (Busca nos guias locais e recuperação de citações)
-   - `call_mcp_tools` (Consulta de previsão meteorológica e conversão de moeda)
-   - `synthesize_itinerary` (Montagem dos turnos e injeção das citações)
-4. No resultado, clique em qualquer citação documental (ex: `[Guia Oficial: Tóquio (Seção 1)]`) para inspecionar o fragmento exato e seu score de relevância semântica.
+| Rota | Tela |
+| --- | --- |
+| `/` | Página inicial com prévia interativa de um dia real em Tóquio, "Como funciona", destinos com rotas verificadas e preço (grátis durante o beta) |
+| `/entrar` | Entrar ou criar conta. É uma conta de demonstração: `ana@travecto.app` / `viajar2026` ou qualquer e-mail com senha de 6+ caracteres |
+| `/app` | Minhas viagens: roteiros salvos, apagar com "Desfazer" e ideias de destino |
+| `/app/nova` | Formulário de nova viagem com mapa de sugestões e progresso da geração |
+| `/app/viagens/:id` | A viagem: roteiro à esquerda (pílulas `Dia 1…N` e `Visão geral`) e mapa à direita |
+| `/app/conta` | Perfil, plano (Beta gratuito), dados salvos e sair |
 
-### 5.2 Testando a Recuperação Vetorial (RAG)
-1. Acesse a aba **Base RAG**.
-2. No campo **Testador Interativo de Recuperação Vetorial**, pesquise:
-   - `"bagagem shinkansen"`
-   - `"horario missa vaticano"`
-   - `"pagamento pix e cartao na praia"`
-3. Observe os chunks recuperados com seus respectivos scores de similaridade calculados via cosseno.
-4. Clique no botão **"Indexar Novo Guia"** para adicionar um novo documento em Markdown e testar o fatiamento e indexação instantânea.
+Não existe servidor de contas: a sessão e as viagens ficam no `localStorage` do navegador, separadas por usuário.
 
-### 5.3 Testando as Ferramentas MCP
-1. Acesse a aba **Console MCP**.
-2. Selecione a ferramenta `weather_forecast_tool` ou `currency_exchange_tool`.
-3. Ajuste os parâmetros de destino e valor e clique em **"Disparar Chamada MCP"**.
-4. Inspecione o payload estruturado em JSON retornado conforme o protocolo MCP.
+A base vetorial já inicia com guias de **Austin**, **San Antonio**, **Tóquio**, **Paris**, **Rio de Janeiro** e **Roma**.
+
+### 5.1 Criando um roteiro
+1. Em **Nova viagem**, escolha uma sugestão (ex.: **Tóquio · 4 dias**), no formulário ou no mapa, e clique em **Criar roteiro**. O roteiro é salvo em Minhas viagens.
+2. Cada dia tem visitas e **almoço e jantar em restaurantes reais** perto do roteiro, com horário de chegada e saída, custo estimado, foto da Wikipedia (com crédito) e, quando a dica vem dos guias indexados, o selo **Dica local**.
+3. Entre duas paradas aparece o **trecho passo a passo**. No transporte público: caminhada até a parada ou estação (com instruções rua a rua), espera estimada pela frequência da linha, linha com a cor oficial e o sentido, número de paradas, estações intermediárias, onde descer, caminhada final, tarifa e como pagar. Também há carro por app (tempo, distância e faixa de preço) e a pé. Os botões do trecho alternam entre as opções e a timeline avisa o tempo livre ou o atraso até a próxima parada.
+4. **Ver no mapa** destaca o trecho: caminhada pontilhada pelas ruas, carro tracejado e o percurso real da linha na sua cor, com as paradas de embarque e desembarque. Clique em um pino para ver o resumo e voltar ao card com **Ver no roteiro**.
+
+### 5.2 Rotas, linhas e fotos pré-calculadas
+Os seis destinos curados usam dados reais gerados uma vez por `scripts/precompute-curated-routes.ts` e gravados em `src/infrastructure/geo/curated/generated/curated-routes.generated.ts`:
+- caminhada e carro pelas ruas: Valhalla (servidor público da FOSSGIS), com instruções em português;
+- percurso e paradas das linhas: relações de rota do OpenStreetMap (Overpass) e nomes das paradas pela API do OpenStreetMap;
+- fotos: imagem principal do artigo da Wikipedia indicado em cada lugar (campo `wikipedia` do perfil curado).
+
+Para regenerar (as respostas ficam em cache em `scripts/.cache/`):
+```bash
+npm run precompute:routes --workspace=@travecto/backend
+```
+Limites conhecidos: horários de embarque são estimados pela frequência média da linha (não há horário em tempo real); hoje há trechos de ônibus ou metrô em Austin, Tóquio e Paris, e San Antonio, Rio e Roma têm trajetos a pé e de carro pelas ruas; as cores de algumas linhas (CapMetro, VIA e o bonde 8 de Roma) são aproximadas.
+
+Destinos fora do catálogo curado são resolvidos por um gazetteer offline de ~110 cidades e, em seguida, pelo geocodificador OpenStreetMap Nominatim (desative com `TRAVECTO_OFFLINE=1`). Nesses casos as atividades são genéricas e marcadas como **local aproximado**.
+
+**Mapa base:** sem configuração, o frontend usa Stadia Maps "Alidade Smooth", que dispensa chave em `localhost`. Para Positron/Dark Matter da CARTO, ou para publicar em produção, veja `packages/frontend/.env.example`.
+
+### 5.3 Inspetor técnico (Modo Banca)
+Dentro do app, abra pelo ícone de terminal no canto inferior esquerdo, pelo menu do usuário ou com **Ctrl/⌘ + K**. Ao abrir uma viagem salva, o inspetor mostra os eventos da execução que a gerou.
+- **Execução:** os 4 nós do `StateGraph` com status e latência medida, o log de eventos SSE, cópia do JSON do roteiro e o roteiro extremo de teste (break-ui), que não é salvo em Minhas viagens.
+- **RAG:** busca semântica com score de cosseno (ex.: `bagagem shinkansen`, `horario missa vaticano`), fragmentos usados no roteiro atual, indexação e remoção de guias.
+- **MCP:** execução direta de `weather_forecast_tool` e `currency_exchange_tool` e os payloads usados no roteiro atual.
+- **Arquitetura:** saúde do backend, estatísticas do contrato `ItinerarySchema` e as quatro camadas.
+
+### 5.4 Testes automatizados
+```bash
+npm test --workspace=@travecto/backend
+```
+A suíte cobre value objects, `TransitLeg`, o atlas de destinos, o planejador de mobilidade com as rotas pré-calculadas, a legibilidade dos nomes de linhas, paradas e instruções, o catálogo de destinos com fotos, a extração de dicas dos guias, as ferramentas MCP e o grafo completo validado contra o `ItinerarySchema` (Zod).
 
 ---
 

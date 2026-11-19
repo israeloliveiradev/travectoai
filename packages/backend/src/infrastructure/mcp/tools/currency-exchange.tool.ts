@@ -1,23 +1,13 @@
 import { MCPToolDefinition, MCPToolResult } from '../../../domain/repositories/mcp-client.interface.js';
+import type { CurrencyToolOutput } from '../../../domain/types/mcp-tool-outputs.types.js';
+
+export type { CurrencyToolOutput };
 
 export interface CurrencyToolInput {
   baseCurrency?: string;
   targetCurrency?: string;
   destination?: string;
   amount?: number;
-}
-
-export interface CurrencyToolOutput {
-  baseCurrency: string;
-  targetCurrency: string;
-  currencySymbol: string;
-  exchangeRate: number;
-  originalAmount: number;
-  convertedAmount: number;
-  formattedConversion: string;
-  purchasingPowerContext: string;
-  paymentMethodAdvice: string;
-  atmTips: string;
 }
 
 export const currencyExchangeToolDefinition: MCPToolDefinition = {

@@ -19,6 +19,17 @@ export type CurrencyCode =
 
 export type CurrencyPair = `${CurrencyCode}/${CurrencyCode}`;
 
+export interface MoneyAmount {
+  readonly amount: number;
+  readonly currency: CurrencyCode;
+}
+
+export interface PriceRange {
+  readonly min: number;
+  readonly max: number;
+  readonly currency: CurrencyCode;
+}
+
 export type Result<T, E = string> =
   | { readonly success: true; readonly data: T }
   | { readonly success: false; readonly error: E };
@@ -38,4 +49,3 @@ export function isSuccess<T, E>(result: Result<T, E>): result is { success: true
 export function isFailure<T, E>(result: Result<T, E>): result is { success: false; error: E } {
   return result.success === false;
 }
-

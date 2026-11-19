@@ -1,7 +1,6 @@
 import { IMCPClient } from '../../../domain/repositories/mcp-client.interface.js';
+import { CurrencyToolOutput, WeatherToolOutput } from '../../../domain/types/mcp-tool-outputs.types.js';
 import { TravectoStateType } from '../travecto-graph-state.js';
-import { WeatherToolOutput } from '../../mcp/tools/weather-forecast.tool.js';
-import { CurrencyToolOutput } from '../../mcp/tools/currency-exchange.tool.js';
 
 export function createCallMcpToolsNode(mcpClient: IMCPClient) {
   return async function callMcpToolsNode(
@@ -12,35 +11,43 @@ export function createCallMcpToolsNode(mcpClient: IMCPClient) {
       throw new Error('Preferências ausentes no nó call_mcp_tools.');
     }
 
-    const month = (prefs.dateRange.startDate ? prefs.dateRange.startDate.getMonth() : new Date().getMonth()) + 1;
+    const month = prefs.dateRange.startDate.getUTCMonth() + 1;
+    const localCurrencies = [...new Set(state.destinationProfile?.cities.map((city) => city.currency) ?? [])];
+    const currencyRequests = localCurrencies.length > 0 ? localCurrencies : [undefined];
 
-    const [weatherResult, currencyResult] = await Promise.all([
+    const [weatherResult, ...currencyResults] = await Promise.all([
       mcpClient.callTool<WeatherToolOutput>('weather_forecast_tool', {
         destination: prefs.destination,
         month,
         durationDays: prefs.days,
       }),
-      mcpClient.callTool<CurrencyToolOutput>('currency_exchange_tool', {
-        destination: prefs.destination,
-        baseCurrency: prefs.budget.currency,
-        amount: prefs.budget.amount,
-      }),
+      ...currencyRequests.map((targetCurrency) =>
+        mcpClient.callTool<CurrencyToolOutput>('currency_exchange_tool', {
+          destination: prefs.destination,
+          baseCurrency: prefs.budget.currency,
+          targetCurrency,
+          amount: prefs.budget.amount,
+        })
+      ),
     ]);
 
-    const weatherData = weatherResult.data;
-    const currencyData = currencyResult.data;
+    const weatherData = weatherResult.success ? weatherResult.data : null;
+    const currencyOutputs = currencyResults.filter((result) => result.success).map((result) => result.data);
+    const exchangeRates = Object.fromEntries(
+      currencyOutputs.map((output) => [output.targetCurrency, output.exchangeRate])
+    );
 
     const logs: string[] = [
-      `[call_mcp_tools] weather_forecast_tool -> ${weatherData?.season || 'Clima OK'} (${weatherData?.temperatureAverage || 'N/A'}, UV: ${weatherData?.uvIndex || 'Normal'})`,
-      `[call_mcp_tools] currency_exchange_tool -> ${currencyData?.formattedConversion || 'Câmbio calculado'}`,
+      `[call_mcp_tools] weather_forecast_tool -> ${weatherData?.season ?? 'indisponível'} (${weatherData?.temperatureAverage ?? 'N/A'}, UV: ${weatherData?.uvIndex ?? 'N/A'})`,
+      ...currencyOutputs.map((output) => `[call_mcp_tools] currency_exchange_tool -> ${output.formattedConversion}`),
     ];
 
     return {
       currentStep: 'call_mcp_tools',
       mcpWeather: weatherData,
-      mcpCurrency: currencyData,
+      mcpCurrency: currencyOutputs[0] ?? null,
+      exchangeRates,
       stepLogs: logs,
     };
   };
 }
-

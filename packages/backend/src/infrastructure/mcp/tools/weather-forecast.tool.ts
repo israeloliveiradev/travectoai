@@ -1,22 +1,12 @@
 import { MCPToolDefinition, MCPToolResult } from '../../../domain/repositories/mcp-client.interface.js';
+import type { WeatherToolOutput } from '../../../domain/types/mcp-tool-outputs.types.js';
+
+export type { WeatherToolOutput };
 
 export interface WeatherToolInput {
   destination: string;
   month?: number;
   durationDays?: number;
-}
-
-export interface WeatherToolOutput {
-  destination: string;
-  season: string;
-  temperatureAverage: string;
-  temperatureMin: number;
-  temperatureMax: number;
-  rainyDaysProbability: string;
-  climateSummary: string;
-  bestClothing: string;
-  seasonalAlert?: string;
-  uvIndex: string;
 }
 
 export const weatherForecastToolDefinition: MCPToolDefinition = {

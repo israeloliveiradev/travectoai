@@ -1,51 +1,56 @@
 import { Request, Response } from 'express';
+import { ZodError } from 'zod';
+import { toItineraryDto } from '../../application/contracts/itinerary.contract.js';
 import { GenerateItineraryUseCase } from '../../application/use-cases/generate-itinerary.use-case.js';
 import { DestinationPreference } from '../../domain/entities/destination-preference.entity.js';
+import { DestinationNotFoundError } from '../../domain/repositories/destination-atlas.interface.js';
+import { OrchestrationStepEvent } from '../../domain/repositories/travel-orchestrator.interface.js';
 import { Budget } from '../../domain/value-objects/budget.vo.js';
 import { TravelStyle } from '../../domain/value-objects/travel-style.vo.js';
-import { GenerateItinerarySchema } from '../dtos/generate-itinerary.dto.js';
+import { GenerateItineraryInput, GenerateItinerarySchema } from '../dtos/generate-itinerary.dto.js';
+
+function startOfTodayUtc(): Date {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+function toPreferences(input: GenerateItineraryInput): DestinationPreference {
+  return new DestinationPreference({
+    destination: input.destination,
+    days: input.days,
+    budget: Budget.create(input.budget.amount, input.budget.currency, input.budget.tier),
+    style: TravelStyle.create(input.style.type, input.style.pace),
+    travelersCount: input.travelersCount,
+    specialInterests: input.specialInterests,
+    departureDate: input.departureDate ? new Date(`${input.departureDate}T00:00:00.000Z`) : startOfTodayUtc(),
+  });
+}
+
+function describeError(error: unknown): { status: number; message: string } {
+  if (error instanceof ZodError) {
+    return { status: 400, message: error.issues[0]?.message ?? 'Dados de viagem inválidos.' };
+  }
+  if (error instanceof DestinationNotFoundError) {
+    return { status: 422, message: error.message };
+  }
+  return { status: 400, message: error instanceof Error ? error.message : 'Não foi possível criar o roteiro.' };
+}
+
+function withoutItineraryPayload(event: OrchestrationStepEvent): OrchestrationStepEvent {
+  return event.step === 'synthesize_itinerary' ? { ...event, data: undefined } : event;
+}
 
 export class ItineraryController {
   constructor(private readonly generateUseCase: GenerateItineraryUseCase) {}
 
   async generate(req: Request, res: Response): Promise<void> {
     try {
-      const parsed = GenerateItinerarySchema.parse(req.body);
-
-      const budget = Budget.create(
-        parsed.budget.amount,
-        parsed.budget.currency,
-        parsed.budget.tier
-      );
-
-      const style = TravelStyle.create(parsed.style.type, parsed.style.pace);
-
-      const departureDate = parsed.departureDate
-        ? new Date(parsed.departureDate)
-        : new Date();
-
-      const preferences = new DestinationPreference({
-        destination: parsed.destination,
-        days: parsed.days,
-        budget,
-        style,
-        travelersCount: parsed.travelersCount,
-        specialInterests: parsed.specialInterests,
-        departureDate,
-      });
-
+      const preferences = toPreferences(GenerateItinerarySchema.parse(req.body));
       const itinerary = await this.generateUseCase.execute({ preferences });
-
-      res.status(200).json({
-        success: true,
-        data: itinerary,
-      });
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Erro interno do servidor';
-      res.status(400).json({
-        success: false,
-        error: message,
-      });
+      res.status(200).json({ success: true, data: toItineraryDto(itinerary) });
+    } catch (error: unknown) {
+      const { status, message } = describeError(error);
+      res.status(status).json({ success: false, error: message });
     }
   }
 
@@ -60,53 +65,20 @@ export class ItineraryController {
     };
 
     try {
-      const parsed = GenerateItinerarySchema.parse(req.body);
+      const preferences = toPreferences(GenerateItinerarySchema.parse(req.body));
 
-      const budget = Budget.create(
-        parsed.budget.amount,
-        parsed.budget.currency,
-        parsed.budget.tier
-      );
-
-      const style = TravelStyle.create(parsed.style.type, parsed.style.pace);
-
-      const departureDate = parsed.departureDate
-        ? new Date(parsed.departureDate)
-        : new Date();
-
-      const preferences = new DestinationPreference({
-        destination: parsed.destination,
-        days: parsed.days,
-        budget,
-        style,
-        travelersCount: parsed.travelersCount,
-        specialInterests: parsed.specialInterests,
-        departureDate,
-      });
-
-      sendEvent('status', {
-        step: 'init',
-        message: 'Iniciando pipeline de geração do Travecto...',
-      });
+      sendEvent('status', { step: 'init', message: 'Iniciando o planejamento da viagem.' });
 
       const itinerary = await this.generateUseCase.execute({
         preferences,
-        onStep: (event) => {
-          sendEvent('node_step', event);
-        },
+        onStep: (event) => sendEvent('node_step', withoutItineraryPayload(event)),
       });
 
-      sendEvent('completed', {
-        itinerary,
-        message: 'Planejamento de viagem concluído!',
-      });
-
-      res.end();
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Erro na orquestração';
-      sendEvent('error', { error: message });
+      sendEvent('completed', { itinerary: toItineraryDto(itinerary), message: 'Roteiro pronto.' });
+    } catch (error: unknown) {
+      sendEvent('error', { error: describeError(error).message });
+    } finally {
       res.end();
     }
   }
 }
-

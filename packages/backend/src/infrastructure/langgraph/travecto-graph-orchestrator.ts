@@ -1,19 +1,20 @@
 import { END, START, StateGraph } from '@langchain/langgraph';
 import { DestinationPreference } from '../../domain/entities/destination-preference.entity.js';
 import { Itinerary } from '../../domain/entities/itinerary.entity.js';
+import { IDestinationAtlas } from '../../domain/repositories/destination-atlas.interface.js';
 import { IMCPClient } from '../../domain/repositories/mcp-client.interface.js';
+import { IMobilityPlanner } from '../../domain/repositories/mobility-planner.interface.js';
 import {
   ITravelOrchestrator,
   OrchestrationStepEvent,
   OrchestrationStepName,
   StepCallback,
-  StepStatus,
 } from '../../domain/repositories/travel-orchestrator.interface.js';
 import { IVectorStoreRepository } from '../../domain/repositories/vector-store.interface.js';
-import { collectPreferencesNode } from './nodes/collect-preferences.node.js';
+import { createCollectPreferencesNode } from './nodes/collect-preferences.node.js';
 import { createRetrieveContextNode } from './nodes/retrieve-context.node.js';
 import { createCallMcpToolsNode } from './nodes/call-mcp-tools.node.js';
-import { synthesizeItineraryNode } from './nodes/synthesize-itinerary.node.js';
+import { createSynthesizeItineraryNode } from './nodes/synthesize-itinerary.node.js';
 import {
   TravectoGraphAnnotation,
   TravectoStateType,
@@ -24,17 +25,19 @@ export class TravectoGraphOrchestrator implements ITravelOrchestrator {
 
   constructor(
     private readonly vectorStore: IVectorStoreRepository,
-    private readonly mcpClient: IMCPClient
+    private readonly mcpClient: IMCPClient,
+    private readonly destinationAtlas: IDestinationAtlas,
+    private readonly mobilityPlanner: IMobilityPlanner
   ) {
     this.compiledWorkflow = this.buildGraph();
   }
 
   private buildGraph() {
     const workflow = new StateGraph(TravectoGraphAnnotation)
-      .addNode('collect_preferences', collectPreferencesNode)
+      .addNode('collect_preferences', createCollectPreferencesNode(this.destinationAtlas))
       .addNode('retrieve_context', createRetrieveContextNode(this.vectorStore))
       .addNode('call_mcp_tools', createCallMcpToolsNode(this.mcpClient))
-      .addNode('synthesize_itinerary', synthesizeItineraryNode)
+      .addNode('synthesize_itinerary', createSynthesizeItineraryNode(this.mobilityPlanner))
       .addEdge(START, 'collect_preferences')
       .addEdge('collect_preferences', 'retrieve_context')
       .addEdge('retrieve_context', 'call_mcp_tools')
@@ -94,12 +97,13 @@ export class TravectoGraphOrchestrator implements ITravelOrchestrator {
         const stepKey = nodeName as OrchestrationStepName;
 
         if (stepKey === 'collect_preferences') {
+          const resolvedCities = finalState.destinationProfile?.cities.map((city) => city.name).join(', ');
           emit({
             step: 'collect_preferences',
             status: 'completed',
-            message: `Preferências validadas para ${preferences.destination}.`,
+            message: `Preferências validadas. Destino localizado: ${resolvedCities ?? preferences.destination}.`,
             timestamp: new Date().toISOString(),
-            data: { preferences },
+            data: { preferences, destination: finalState.destinationProfile ?? undefined },
           });
           emit({
             step: 'retrieve_context',

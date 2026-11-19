@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test"
+    "test": "tsx --test test/travecto.test.ts",
+    "precompute:routes": "tsx scripts/precompute-curated-routes.ts"
   },
   "dependencies": {
     "@langchain/core": "^0.3.37",
