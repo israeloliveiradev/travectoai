@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../../hooks/useTheme.js';
+import { useSession } from '../../app/session.js';
+import { TravectoLogo } from '../common/TravectoLogo.js';
 
 interface PublicHeaderProps {
   activePath?: 'landing' | 'trips' | 'new-trip' | 'itinerary';
@@ -11,6 +13,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ activePath = 'landin
   const [selectedCurrency, setSelectedCurrency] = useState<'BRL' | 'USD' | 'EUR' | 'JPY'>('BRL');
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const location = useLocation();
+  const { user } = useSession();
 
   const isCurrent = (path: string) => {
     if (activePath === 'landing' && location.pathname === '/') return true;
@@ -20,41 +23,41 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ activePath = 'landin
     return false;
   };
 
+  const homeDestination = user ? '/app' : '/';
+
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       <div className="h-16 w-full px-gutter flex items-center justify-between gap-space-base">
         {/* Brand & Main Nav */}
         <div className="flex items-center gap-space-lg">
-          <Link to="/" className="flex items-center gap-space-sm group">
-            <img
-              alt="Travecto Logo"
-              className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
-              src="https://lh3.googleusercontent.com/aida/ALJJyrCGTLOodCeh1BybTeAYb1nwGPCKnWavgzwLucKMh91XxnFP6SMDpwUkDK_tzCgQ8hhFNFh_b6OY6oT8Cbv507VC-Zo9RnePyxiubNeP6F60_GwUppNqgEF1bDf1UqLtven4gaNoDSIR8TpBh-1EPx6zZRjDN9LEYq9OTiHqiqgq9yVIWKW_9BEjD104oBvJrTGyGbZEtEVqfrfY8ieTBQrzh5JfOHPgGY2dQus8VtMK5A"
-            />
+          <Link to={homeDestination} className="flex items-center gap-space-sm group">
+            <TravectoLogo className="h-8 w-8 transition-transform group-hover:scale-105" />
             <span className="font-headline-sm text-headline-sm text-on-surface tracking-tight">Travecto</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-space-xs">
             <Link
-              to="/"
+              to={homeDestination}
               className={`px-space-md py-space-xs rounded transition-colors ${
-                isCurrent('/') || activePath === 'landing'
+                (user && location.pathname === '/app') || (!user && location.pathname === '/')
                   ? 'bg-primary-container text-on-primary-container font-headline-sm'
                   : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-md text-body-md'
               }`}
             >
-              Início
+              {user ? 'Minhas Viagens' : 'Início'}
             </Link>
-            <Link
-              to="/app"
-              className={`px-space-md py-space-xs rounded transition-colors ${
-                activePath === 'trips'
-                  ? 'bg-primary-container text-on-primary-container font-headline-sm'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-md text-body-md'
-              }`}
-            >
-              Minhas Viagens
-            </Link>
+            {!user && (
+              <Link
+                to="/app"
+                className={`px-space-md py-space-xs rounded transition-colors ${
+                  activePath === 'trips'
+                    ? 'bg-primary-container text-on-primary-container font-headline-sm'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-body-md text-body-md'
+                }`}
+              >
+                Minhas Viagens
+              </Link>
+            )}
             <Link
               to="/app/nova"
               className={`px-space-md py-space-xs rounded transition-colors ${
