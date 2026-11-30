@@ -6,6 +6,7 @@ import { DashboardSidebar } from '../components/layout/DashboardSidebar.js';
 import { DashboardHeader } from '../components/layout/DashboardHeader.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { TILE_LAYERS } from '../components/map/map-styles.js';
+import { Itinerary } from '../types/index.js';
 
 // Custom Map Controller to smoothly pan & fit bounds on city or zoom changes
 function MapController({
@@ -575,8 +576,88 @@ export const NewTripPage: React.FC = () => {
 
   // Form states
   const [destinationInput, setDestinationInput] = useState(currentPreset.name);
+  const [startDate, setStartDate] = useState('2026-11-15');
+  const [endDate, setEndDate] = useState('2026-11-21');
   const [days, setDays] = useState(7);
   const [currency, setCurrency] = useState<'BRL' | 'USD' | 'EUR' | 'JPY'>('BRL');
+
+  // Helper to add days to a date string YYYY-MM-DD
+  const addDaysToDate = (dateStr: string, numDays: number) => {
+    const d = new Date(dateStr + 'T00:00:00');
+    d.setDate(d.getDate() + numDays);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
+  // Helper to format date range label
+  const formatDateRangeLabel = (start: string, end: string) => {
+    try {
+      const s = new Date(start + 'T00:00:00');
+      const e = new Date(end + 'T00:00:00');
+      if (isNaN(s.getTime()) || isNaN(e.getTime())) return `${days} Dias`;
+      const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+      if (s.getMonth() === e.getMonth()) {
+        return `${s.getDate()} a ${e.getDate()} de ${months[s.getMonth()]}`;
+      }
+      return `${s.getDate()} ${months[s.getMonth()]} a ${e.getDate()} ${months[e.getMonth()]}`;
+    } catch {
+      return `${days} Dias`;
+    }
+  };
+
+  const getLuxurySubtitle = (key: string) => {
+    switch (key) {
+      case 'tokyo':
+        return 'Ryokan 5★ & Omakase';
+      case 'barcelona':
+        return 'Hotéis 5★ & Tapas de Autor';
+      case 'paris':
+        return 'Hotéis 5★ & Alta Gastronomia';
+      case 'rome':
+        return 'Hotéis 5★ & Trattorias Gourmet';
+      case 'nyc':
+        return 'Hotéis 5★ & Michelin Dining';
+      default:
+        return 'Hotéis 5★ & Alta Gastronomia';
+    }
+  };
+
+  const handleStartDateChange = (newStart: string) => {
+    setStartDate(newStart);
+    if (!newStart) return;
+    const s = new Date(newStart + 'T00:00:00');
+    const e = new Date(endDate + 'T00:00:00');
+    if (isNaN(e.getTime()) || e < s) {
+      const updatedEnd = addDaysToDate(newStart, Math.max(0, days - 1));
+      setEndDate(updatedEnd);
+    } else {
+      const diffTime = e.getTime() - s.getTime();
+      const diffDays = Math.max(1, Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1);
+      setDays(diffDays);
+    }
+  };
+
+  const handleEndDateChange = (newEnd: string) => {
+    setEndDate(newEnd);
+    if (!newEnd) return;
+    const s = new Date(startDate + 'T00:00:00');
+    const e = new Date(newEnd + 'T00:00:00');
+    if (!isNaN(s.getTime()) && !isNaN(e.getTime()) && e >= s) {
+      const diffTime = e.getTime() - s.getTime();
+      const diffDays = Math.max(1, Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1);
+      setDays(diffDays);
+    }
+  };
+
+  const handleDaysStepper = (newDays: number) => {
+    const validDays = Math.max(1, newDays);
+    setDays(validDays);
+    if (startDate) {
+      setEndDate(addDaysToDate(startDate, validDays - 1));
+    }
+  };
   const [budgetProfile, setBudgetProfile] = useState<'budget' | 'comfort' | 'luxury'>('comfort');
   const [adults, setAdults] = useState(2);
   const [childrenCount, setChildrenCount] = useState(0);
@@ -642,36 +723,174 @@ export const NewTripPage: React.FC = () => {
     }
   };
 
-  // Live Agent Simulation Run
-  const handleFormSubmit = (e: React.FormEvent) => {
+  // Live Agent Simulation Run & Backend Generation
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
     setAgentStep(1);
     setAgentElapsed(0.2);
 
-    // Sequence through the 4 AI agent nodes with live feedback
-    setTimeout(() => {
-      setAgentStep(2);
-      setAgentElapsed(0.6);
-    }, 500);
+    const startTime = Date.now();
+    const timer = setInterval(() => {
+      setAgentElapsed(Number(((Date.now() - startTime) / 1000).toFixed(1)));
+    }, 100);
+
+    const step2Timer = setTimeout(() => setAgentStep(2), 350);
+    const step3Timer = setTimeout(() => setAgentStep(3), 750);
+
+    // Map style type
+    const styleType = interests.some((i) => i.toLowerCase().includes('gastronomia'))
+      ? 'gastronomic'
+      : interests.some((i) => i.toLowerCase().includes('caminhada'))
+      ? 'adventure'
+      : interests.some((i) => i.toLowerCase().includes('parques'))
+      ? 'relax'
+      : 'cultural';
+
+    // Map pace
+    const stylePace = pace === 'tranquilo' ? 'slow' : pace === 'intenso' ? 'fast' : 'balanced';
+
+    // Map budget tier
+    const budgetTier = budgetProfile === 'budget' ? 'backpacker' : budgetProfile === 'luxury' ? 'luxury' : 'moderate';
+
+    const payload = {
+      destination: destinationInput.trim() || currentPreset.name,
+      days: days,
+      budget: {
+        amount: totalCost,
+        currency: currency,
+        tier: budgetTier,
+      },
+      style: {
+        type: styleType,
+        pace: stylePace,
+      },
+      travelersCount: Math.max(1, adults + childrenCount),
+      specialInterests: interests,
+      departureDate: startDate || undefined,
+    };
+
+    let generatedItinerary: Itinerary | null = null;
+
+    try {
+      const response = await fetch('/api/itinerary/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        const json = await response.json();
+        if (json.success && json.data) {
+          generatedItinerary = json.data;
+        }
+      }
+    } catch (err) {
+      console.warn('Orquestrador backend offline ou demorado, acionando fallback inteligente:', err);
+    }
+
+    clearTimeout(step2Timer);
+    clearTimeout(step3Timer);
+    setAgentStep(4);
+
+    let targetTripId: string;
+    if (generatedItinerary) {
+      targetTripId = generatedItinerary.id;
+      try {
+        const rawSaved = localStorage.getItem('travecto_saved_itineraries');
+        const savedMap = rawSaved ? JSON.parse(rawSaved) : {};
+        savedMap[generatedItinerary.id] = generatedItinerary;
+        localStorage.setItem('travecto_saved_itineraries', JSON.stringify(savedMap));
+
+        const rawTrips = localStorage.getItem('travecto_dashboard_trips');
+        const existingTrips = rawTrips ? JSON.parse(rawTrips) : [];
+        const stopsCount = generatedItinerary.days.reduce(
+          (acc, d) => acc + d.morning.length + d.afternoon.length + d.evening.length,
+          0
+        );
+        const foodSpotsCount = generatedItinerary.days.reduce(
+          (acc, d) =>
+            acc +
+            [...d.morning, ...d.afternoon, ...d.evening].filter((a) => a.kind === 'meal').length,
+          0
+        );
+
+        const newDashboardTrip = {
+          id: generatedItinerary.id,
+          title: generatedItinerary.title || `${destinationInput} - Roteiro Completo`,
+          dateBadge: 'Novo Roteiro',
+          isDateBadgePulse: true,
+          airportCode: currentPreset.airportCode || 'TRIP',
+          dateRange: formatDateRangeLabel(startDate, endDate),
+          imageUrl: currentPreset.imageUrl,
+          imageAlt: destinationInput,
+          status: 'upcoming' as const,
+          days: generatedItinerary.days.length,
+          stops: stopsCount || days * 4,
+          foodSpots: foodSpotsCount || Math.round(days * 2),
+          passes: [
+            {
+              name: currentPreset.detectedNetwork.split('+')[0].trim() || 'Transporte Urbano',
+              dotColor: 'bg-secondary',
+            },
+          ],
+          budgetLabel: 'Orçamento Estimado',
+          budgetValue: formatCost(totalCost),
+          budgetSub: `${formatCost(dailyCost)} / dia por pessoa`,
+          budgetHighlightClass: 'text-primary',
+          primaryActionLabel: 'Abrir Roteiro',
+          primaryActionIcon: 'explore',
+          primaryActionClass: 'bg-primary hover:bg-primary/90 text-on-primary',
+        };
+
+        localStorage.setItem(
+          'travecto_dashboard_trips',
+          JSON.stringify([newDashboardTrip, ...existingTrips.filter((t: any) => t.id !== newDashboardTrip.id)])
+        );
+      } catch (saveErr) {
+        console.error('Erro ao persistir itinerário gerado:', saveErr);
+      }
+    } else {
+      targetTripId = `trip-${cityKey}-${Date.now()}`;
+      try {
+        const rawTrips = localStorage.getItem('travecto_dashboard_trips');
+        const existingTrips = rawTrips ? JSON.parse(rawTrips) : [];
+        const fallbackTrip = {
+          id: targetTripId,
+          title: `${destinationInput} - Roteiro Completo`,
+          dateBadge: 'Novo Roteiro',
+          isDateBadgePulse: true,
+          airportCode: currentPreset.airportCode,
+          dateRange: formatDateRangeLabel(startDate, endDate),
+          imageUrl: currentPreset.imageUrl,
+          imageAlt: destinationInput,
+          status: 'upcoming' as const,
+          days: days,
+          stops: currentPreset.pins.length * 3,
+          foodSpots: Math.round(days * 2.5),
+          passes: [{ name: currentPreset.detectedNetwork.split('+')[0].trim(), dotColor: 'bg-secondary' }],
+          budgetLabel: 'Orçamento Estimado',
+          budgetValue: formatCost(totalCost),
+          budgetSub: `${formatCost(dailyCost)} / dia por pessoa`,
+          budgetHighlightClass: 'text-primary',
+          primaryActionLabel: 'Abrir Roteiro',
+          primaryActionIcon: 'explore',
+          primaryActionClass: 'bg-primary hover:bg-primary/90 text-on-primary',
+        };
+        localStorage.setItem('travecto_dashboard_trips', JSON.stringify([fallbackTrip, ...existingTrips]));
+      } catch (err) {
+        console.error('Falha ao salvar fallback no localStorage:', err);
+      }
+    }
+
+    clearInterval(timer);
+    setIsSubmitting(false);
+    setSubmitSuccess(true);
 
     setTimeout(() => {
-      setAgentStep(3);
-      setAgentElapsed(1.1);
+      navigate(`/app/viagens/${targetTripId}`);
     }, 1000);
-
-    setTimeout(() => {
-      setAgentStep(4);
-      setAgentElapsed(1.4);
-    }, 1500);
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setTimeout(() => {
-        navigate('/app/viagens/tokyo-day-01');
-      }, 1200);
-    }, 2000);
   };
 
   return (
@@ -807,59 +1026,86 @@ export const NewTripPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* DATES & DAYS STEPPER */}
+                    {/* DATES & DURATION AUTOMATIC CALCULATION */}
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-space-md">
-                      {/* Visual Range Field */}
-                      <div className="md:col-span-7 bg-surface-container-lowest p-space-base rounded-xl shadow-sm flex flex-col justify-between border border-surface-container">
-                        <label className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs mb-space-xs">
-                          <span className="material-symbols-outlined text-primary text-xl">calendar_month</span>
-                          Janela de Viagem
-                        </label>
-                        <div className="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between border border-surface-container">
-                          <div className="flex items-center gap-space-sm">
-                            <div className="w-10 h-10 rounded-lg bg-surface-container flex flex-col items-center justify-center font-label-data-sm leading-none text-on-surface">
-                              <span className="text-[10px] font-bold text-primary uppercase">NOV</span>
-                              <span className="font-headline-sm text-headline-sm font-bold">15</span>
-                            </div>
-                            <div className="flex flex-col">
-                              <span className="font-headline-sm text-headline-sm text-on-surface">
-                                15 a {14 + days} de Novembro
-                              </span>
-                              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                                {currentPreset.seasonContext}
-                              </span>
-                            </div>
-                          </div>
-                          <span className="font-label-data-sm text-label-data-sm bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-full font-bold">
-                            {days} Dias
+                      {/* Date Selectors: Ida e Volta */}
+                      <div className="md:col-span-8 bg-surface-container-lowest p-space-base rounded-xl shadow-sm flex flex-col justify-between border border-surface-container gap-space-sm">
+                        <div className="flex items-center justify-between">
+                          <label className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+                            <span className="material-symbols-outlined text-primary text-xl">date_range</span>
+                            Período da Viagem
+                          </label>
+                          <span className="font-label-data-sm text-label-data-sm text-primary font-bold bg-primary-fixed text-on-primary-fixed px-2.5 py-0.5 rounded-full">
+                            {formatDateRangeLabel(startDate, endDate)}
                           </span>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+                          {/* Data de Ida */}
+                          <div className="flex flex-col gap-1">
+                            <span className="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+                              <span className="material-symbols-outlined text-sm text-secondary">flight_takeoff</span>
+                              Data de Ida (Partida)
+                            </span>
+                            <input
+                              type="date"
+                              value={startDate}
+                              onChange={(e) => handleStartDateChange(e.target.value)}
+                              className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-headline-sm text-headline-sm focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+                            />
+                          </div>
+
+                          {/* Data de Volta */}
+                          <div className="flex flex-col gap-1">
+                            <span className="text-xs font-semibold text-on-surface-variant flex items-center gap-1">
+                              <span className="material-symbols-outlined text-sm text-primary">flight_land</span>
+                              Data de Retorno (Volta)
+                            </span>
+                            <input
+                              type="date"
+                              value={endDate}
+                              min={startDate}
+                              onChange={(e) => handleEndDateChange(e.target.value)}
+                              className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-headline-sm text-headline-sm focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between text-xs text-on-surface-variant pt-1 border-t border-surface-container/50">
+                          <span>{currentPreset.seasonContext}</span>
+                          <span className="text-secondary font-medium">Duração calculada automaticamente</span>
                         </div>
                       </div>
 
                       {/* Fast Days Stepper */}
-                      <div className="md:col-span-5 bg-surface-container-lowest p-space-base rounded-xl shadow-sm flex flex-col justify-between border border-surface-container">
+                      <div className="md:col-span-4 bg-surface-container-lowest p-space-base rounded-xl shadow-sm flex flex-col justify-between border border-surface-container">
                         <div className="flex items-center justify-between mb-space-xs">
-                          <label className="font-headline-sm text-headline-sm text-on-surface">Duração</label>
-                          <span className="font-label-data-sm text-label-data-sm text-outline">Dias úteis</span>
+                          <label className="font-headline-sm text-headline-sm text-on-surface flex items-center gap-1">
+                            <span className="material-symbols-outlined text-base text-tertiary">timelapse</span>
+                            Duração
+                          </label>
+                          <span className="font-label-data-sm text-label-data-sm text-outline">Total de dias</span>
                         </div>
-                        <div className="flex items-center justify-between bg-surface-container-low p-1.5 rounded-lg border border-surface-container">
+                        <div className="flex items-center justify-between bg-surface-container-low p-2 rounded-lg border border-surface-container">
                           <button
                             type="button"
-                            onClick={() => setDays(Math.max(1, days - 1))}
+                            onClick={() => handleDaysStepper(days - 1)}
                             className="w-9 h-9 rounded-md bg-surface-container-lowest hover:bg-surface-container-high text-on-surface flex items-center justify-center transition shadow-sm font-headline-md leading-none select-none cursor-pointer"
+                            title="Diminuir 1 dia"
                           >
                             -
                           </button>
                           <div className="flex flex-col items-center">
                             <span className="font-headline-md text-headline-md text-primary font-bold">{days}</span>
-                            <span className="font-badge-transit text-badge-transit text-on-surface-variant uppercase tracking-wider">
-                              Diárias
+                            <span className="font-badge-transit text-badge-transit text-on-surface-variant uppercase tracking-wider font-semibold">
+                              {days === 1 ? 'Diária' : 'Diárias'}
                             </span>
                           </div>
                           <button
                             type="button"
-                            onClick={() => setDays(days + 1)}
+                            onClick={() => handleDaysStepper(days + 1)}
                             className="w-9 h-9 rounded-md bg-surface-container-lowest hover:bg-surface-container-high text-on-surface flex items-center justify-center transition shadow-sm font-headline-md leading-none select-none cursor-pointer"
+                            title="Aumentar 1 dia"
                           >
                             +
                           </button>
@@ -942,7 +1188,9 @@ export const NewTripPage: React.FC = () => {
                           }`}
                         >
                           <span className="font-body-md text-body-md font-semibold text-on-surface">Luxo / Exclusivo</span>
-                          <span className="font-label-data-sm text-label-data-sm text-on-surface-variant">Ryokan 5★ &amp; Omakase</span>
+                          <span className="font-label-data-sm text-label-data-sm text-on-surface-variant">
+                            {getLuxurySubtitle(cityKey)}
+                          </span>
                           <span className="font-label-data-md text-label-data-md text-outline mt-1">
                             ~{formatCost(currInfo.daily.luxury)}/dia
                           </span>

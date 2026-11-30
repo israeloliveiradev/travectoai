@@ -1,10 +1,13 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { useParams } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import L, { LatLngBoundsExpression } from 'leaflet';
 import { DashboardSidebar } from '../components/layout/DashboardSidebar.js';
 import { DashboardHeader } from '../components/layout/DashboardHeader.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { TILE_LAYERS } from '../components/map/map-styles.js';
+import { Itinerary } from '../types/index.js';
+import { cachedDecode } from '../lib/polyline.js';
 
 // Custom Map Controller to handle smooth flyTo, zoom, and auto-resize
 function MapController({
@@ -615,6 +618,7 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
 
 export const TripPage: React.FC = () => {
   const { theme } = useTheme();
+  const { tripId } = useParams<{ tripId: string }>();
   const [activeDay, setActiveDay] = useState<number>(1);
   const [selectedModalPerSegment, setSelectedModalPerSegment] = useState<Record<string, 'transit' | 'car' | 'walk'>>({
     'seg-1': 'transit',
@@ -633,7 +637,223 @@ export const TripPage: React.FC = () => {
   const [isReExecutingMcp, setIsReExecutingMcp] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
 
-  const dayData = TOKYO_DAYS[activeDay] || TOKYO_DAYS[1];
+  const [itinerary, setItinerary] = useState<Itinerary | null>(() => {
+    if (!tripId || tripId === 'tokyo-day-01') return null;
+    try {
+      const raw = localStorage.getItem('travecto_saved_itineraries');
+      if (raw) {
+        const map = JSON.parse(raw);
+        return map[tripId] || null;
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    if (!tripId || tripId === 'tokyo-day-01') {
+      setItinerary(null);
+      return;
+    }
+    try {
+      const raw = localStorage.getItem('travecto_saved_itineraries');
+      if (raw) {
+        const map = JSON.parse(raw);
+        if (map[tripId]) {
+          setItinerary(map[tripId]);
+          setActiveDay(1);
+          return;
+        }
+      }
+    } catch {
+      // fallback
+    }
+    setItinerary(null);
+  }, [tripId]);
+
+  const daysData = useMemo(() => {
+    if (!itinerary || !itinerary.days || itinerary.days.length === 0) {
+      return TOKYO_DAYS;
+    }
+
+    const result: Record<number, ItineraryDayData> = {};
+
+    itinerary.days.forEach((dayPlan) => {
+      const dayNum = dayPlan.dayNumber;
+      const dayActivities = [...dayPlan.morning, ...dayPlan.afternoon, ...dayPlan.evening];
+
+      const stops = dayActivities.map((act, idx) => {
+        const isMeal = act.kind === 'meal';
+        const costStr =
+          act.estimatedCostPerPerson.amount === 0
+            ? 'Grátis'
+            : `${act.estimatedCostPerPerson.currency} ${act.estimatedCostPerPerson.amount}`;
+
+        return {
+          id: act.id || `stop-${dayNum}-${idx}`,
+          order: idx + 1,
+          time: `${act.startTime} — ${act.endTime}`,
+          category: act.category,
+          cost: costStr,
+          title: act.title,
+          address: act.location,
+          imageUrl:
+            act.image?.url ||
+            (isMeal
+              ? 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80'
+              : 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80'),
+          imageCredit: act.image?.credit || 'Guia Curado Travecto',
+          description: act.description,
+          localTipTitle: 'Dica Local do Travecto',
+          localTipText: act.localTip || 'Reserve ou chegue cedo para aproveitar ao máximo a visita.',
+          mustTry: act.meal?.mustTry
+            ? {
+                title: `⭐ Must Try: ${act.meal.mustTry}`,
+                price: `${act.meal.priceRange.currency} ${act.meal.priceRange.min} - ${act.meal.priceRange.max}`,
+              }
+            : undefined,
+          coordinates: [act.coordinates.lat, act.coordinates.lng] as [number, number],
+          isMeal,
+          nextStopHint:
+            idx < dayActivities.length - 1 ? `Próxima parada: ${dayActivities[idx + 1].title}` : undefined,
+        };
+      });
+
+      const transitSegments = [];
+      for (let idx = 0; idx < dayActivities.length - 1; idx++) {
+        const cur = dayActivities[idx];
+        const next = dayActivities[idx + 1];
+        const transit = cur.transitToNext;
+        const mode =
+          transit?.recommendedMode === 'walk'
+            ? 'walk'
+            : transit?.recommendedMode === 'uber'
+            ? 'car'
+            : 'transit';
+
+        let poly: [number, number][] = [];
+        if (transit?.walking?.geometry) {
+          try {
+            poly = cachedDecode(transit.walking.geometry);
+          } catch {}
+        } else if (transit?.rideHailing?.geometry) {
+          try {
+            poly = cachedDecode(transit.rideHailing.geometry);
+          } catch {}
+        } else if (transit?.publicTransit?.rideGeometry) {
+          try {
+            poly = cachedDecode(transit.publicTransit.rideGeometry);
+          } catch {}
+        }
+
+        if (!poly || poly.length === 0) {
+          poly = [
+            [cur.coordinates.lat, cur.coordinates.lng],
+            [next.coordinates.lat, next.coordinates.lng],
+          ];
+        }
+
+        transitSegments.push({
+          id: `seg-d${dayNum}-${idx}`,
+          recommendedMode: mode as 'transit' | 'car' | 'walk',
+          lineName:
+            transit?.publicTransit?.lineName ||
+            (mode === 'walk' ? 'Caminhada Recomendada' : 'Deslocamento Inteligente'),
+          lineCode: transit?.publicTransit?.lineCode || (mode === 'walk' ? 'WALK' : 'UBER'),
+          lineColor:
+            transit?.publicTransit?.lineColor || (mode === 'walk' ? '#2563eb' : '#004ac6'),
+          direction: `Sentido ${next.title}`,
+          headway: transit?.publicTransit?.headwayMinutes
+            ? `A cada ${transit.publicTransit.headwayMinutes} min`
+            : 'Partida imediata',
+          origin: { name: cur.location || cur.title, detail: `Partida às ${cur.endTime}` },
+          destination: { name: next.location || next.title, detail: `Chegada às ${next.startTime}` },
+          transitMetrics: {
+            stopsText: transit?.publicTransit
+              ? `${transit.publicTransit.stopCount || 2} paradas (~${transit.publicTransit.durationMinutes} min)`
+              : `${transit?.durationMinutes || 12} min de trajeto`,
+            fare: transit?.publicTransit?.fareEstimate
+              ? `${transit.publicTransit.fareEstimate.currency} ${transit.publicTransit.fareEstimate.amount}`
+              : 'Tarifa padrão de transporte público',
+            paymentMethod: transit?.publicTransit?.paymentTip || 'Cartão contactless ou bilhete local',
+          },
+          carMetrics: {
+            serviceName: transit?.rideHailing?.serviceName || 'Uber / Táxi Local',
+            duration: `${transit?.rideHailing?.durationMinutes || Math.max(4, Math.round((transit?.durationMinutes || 12) * 0.7))} min`,
+            fare: transit?.rideHailing?.estimatedPriceRange
+              ? `${transit.rideHailing.estimatedPriceRange.currency} ${transit.rideHailing.estimatedPriceRange.min} - ${transit.rideHailing.estimatedPriceRange.max}`
+              : `${itinerary.budget.currency} 25 - 40`,
+            note: 'Trajeto de carro sujeito ao tráfego nos horários de pico.',
+          },
+          walkMetrics: {
+            duration: `${transit?.walking?.durationMinutes || transit?.durationMinutes || 14} min de caminhada`,
+            distance: `${((transit?.walking?.distanceMeters || (transit?.distanceKm || 1.0) * 1000) / 1000).toFixed(1)} km`,
+            description: 'Caminhada agradável passando por vias comerciais e de fácil acesso.',
+            calories: `Queima ~${Math.round((transit?.distanceKm || 1.0) * 45)} kcal`,
+          },
+          polyline: poly,
+        });
+      }
+
+      let center: [number, number] = [40.7128, -74.006];
+      let bounds: LatLngBoundsExpression = [
+        [40.7, -74.02],
+        [40.73, -73.98],
+      ];
+
+      if (dayActivities.length > 0) {
+        const lats = dayActivities.map((a) => a.coordinates.lat);
+        const lngs = dayActivities.map((a) => a.coordinates.lng);
+        const minLat = Math.min(...lats);
+        const maxLat = Math.max(...lats);
+        const minLng = Math.min(...lngs);
+        const maxLng = Math.max(...lngs);
+        center = [(minLat + maxLat) / 2, (minLng + maxLng) / 2];
+        const padLat = Math.max((maxLat - minLat) * 0.25, 0.008);
+        const padLng = Math.max((maxLng - minLng) * 0.25, 0.008);
+        bounds = [
+          [minLat - padLat, minLng - padLng],
+          [maxLat + padLat, maxLng + padLng],
+        ];
+      } else if (itinerary.cities?.[0]?.center) {
+        center = [itinerary.cities[0].center.lat, itinerary.cities[0].center.lng];
+      }
+
+      const totalDist = dayActivities.reduce((acc, a) => acc + (a.transitToNext?.distanceKm || 0), 0);
+
+      result[dayNum] = {
+        dayNumber: dayNum,
+        tabLabel: `Dia ${dayNum}: ${(dayPlan.city || dayPlan.theme || 'Exploração').split(' ')[0]}`,
+        badge: dayNum === 1 ? 'INÍCIO' : undefined,
+        heroBadge: 'Roteiro Otimizado',
+        distance: totalDist > 0 ? `${totalDist.toFixed(1)} km` : '4.2 km',
+        connections: `${Math.max(1, dayActivities.length - 1)} Conexões`,
+        title: dayPlan.theme ? `Dia ${dayNum}: ${dayPlan.theme}` : `Dia ${dayNum}: Exploração em ${dayPlan.city || itinerary.destination}`,
+        description: `Roteiro dinâmico otimizando conexões e tempo em ${dayPlan.city || itinerary.destination}.`,
+        timeRange: dayActivities.length > 0 ? `${dayActivities[0].startTime} — ${dayActivities[dayActivities.length - 1].endTime}` : '09:00 — 18:00',
+        freeTime: '2h 30m',
+        center,
+        bounds,
+        stops,
+        transitSegments,
+      };
+    });
+
+    return result;
+  }, [itinerary]);
+
+  const availableDays = useMemo(() => {
+    return Object.keys(daysData).map(Number).sort((a, b) => a - b);
+  }, [daysData]);
+
+  const dayData = daysData[activeDay] || daysData[availableDays[0]] || TOKYO_DAYS[1];
+
+  useEffect(() => {
+    if (dayData?.stops?.[0]) {
+      setSelectedStopId(dayData.stops[0].id);
+    }
+  }, [activeDay, itinerary]);
 
   // Global Keyboard shortcuts
   useEffect(() => {
@@ -661,7 +881,21 @@ export const TripPage: React.FC = () => {
   };
 
   const handleCopyJson = () => {
-    const jsonPayload = `{
+    const jsonPayload = itinerary
+      ? JSON.stringify(
+          {
+            tool: 'travecto_planner',
+            destination: itinerary.destination,
+            itineraryId: itinerary.id,
+            daysCount: itinerary.days.length,
+            currentDay: activeDay,
+            weather: itinerary.weatherInfo,
+            currency: itinerary.currencyConversion,
+          },
+          null,
+          2
+        )
+      : `{
   "tool": "travecto_mobility_gtfs",
   "method": "compute_intermodal_journey",
   "params": {
@@ -729,7 +963,9 @@ export const TripPage: React.FC = () => {
                     <div className="min-w-0">
                       <div className="flex items-center gap-space-xs">
                         <span className="font-label-data-sm text-label-data-sm text-primary uppercase font-bold">
-                          Roteiro Ativo #TK-2024
+                          {itinerary
+                            ? `Roteiro Ativo #${(itinerary.cities?.[0]?.name || itinerary.destination).slice(0, 3).toUpperCase()}-${new Date().getFullYear()}`
+                            : 'Roteiro Ativo #TK-2024'}
                         </span>
                         <span className="h-1 w-1 rounded-full bg-outline-variant"></span>
                         <span className="font-label-data-sm text-label-data-sm text-secondary flex items-center gap-space-xxs">
@@ -738,7 +974,7 @@ export const TripPage: React.FC = () => {
                         </span>
                       </div>
                       <h1 className="font-headline-lg text-headline-lg text-on-surface truncate">
-                        Tóquio Essencial: Tradição &amp; Futurismo
+                        {itinerary ? itinerary.title : 'Tóquio Essencial: Tradição & Futurismo'}
                       </h1>
                     </div>
                   </div>
@@ -772,37 +1008,62 @@ export const TripPage: React.FC = () => {
                   {/* Clima */}
                   <div className="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm shadow-sm border border-surface-container">
                     <span>☀️</span>
-                    <span className="font-headline-sm text-headline-sm text-on-surface">19°C</span>
-                    <span className="text-on-surface-variant">• Outono Ameno (Casaco leve recomendado)</span>
+                    <span className="font-headline-sm text-headline-sm text-on-surface">
+                      {itinerary?.weatherInfo ? `${itinerary.weatherInfo.temperatureMaxC}°C` : '19°C'}
+                    </span>
+                    <span className="text-on-surface-variant">
+                      • {itinerary?.weatherInfo ? `${itinerary.weatherInfo.season} (${itinerary.weatherInfo.advice})` : 'Outono Ameno (Casaco leve recomendado)'}
+                    </span>
                   </div>
                   {/* Orçamento Consumido */}
                   <div className="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm shadow-sm border border-surface-container">
                     <span className="material-symbols-outlined text-sm text-tertiary">payments</span>
-                    <span className="font-label-data-sm text-label-data-sm text-on-surface">¥ 14.800</span>
-                    <span className="text-on-surface-variant">de ¥ 22.000 / dia</span>
-                    <div className="w-14 h-2 rounded-full bg-surface-container-highest overflow-hidden inline-flex mx-space-xxs">
-                      <div className="h-full bg-primary rounded-full" style={{ width: '67%' }}></div>
-                    </div>
-                    <span className="font-label-data-sm text-label-data-sm text-primary font-semibold">67%</span>
-                    <span className="text-on-surface-variant">• ~R$ 495 / dia</span>
+                    <span className="font-label-data-sm text-label-data-sm text-on-surface">
+                      {itinerary
+                        ? `${itinerary.budget.currency} ${Math.round(itinerary.budget.amount / (itinerary.days.length || 1)).toLocaleString('pt-BR')}`
+                        : '¥ 14.800'}
+                    </span>
+                    <span className="text-on-surface-variant">
+                      {itinerary
+                        ? `/ dia (Total ${itinerary.budget.currency} ${itinerary.budget.amount.toLocaleString('pt-BR')})`
+                        : 'de ¥ 22.000 / dia'}
+                    </span>
+                    {!itinerary && (
+                      <>
+                        <div className="w-14 h-2 rounded-full bg-surface-container-highest overflow-hidden inline-flex mx-space-xxs">
+                          <div className="h-full bg-primary rounded-full" style={{ width: '67%' }}></div>
+                        </div>
+                        <span className="font-label-data-sm text-label-data-sm text-primary font-semibold">67%</span>
+                        <span className="text-on-surface-variant">• ~R$ 495 / dia</span>
+                      </>
+                    )}
                   </div>
                   {/* Viajantes & Datas */}
                   <div className="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-surface-container text-on-surface font-body-sm text-body-sm shadow-sm border border-surface-container">
                     <span className="material-symbols-outlined text-sm text-on-surface-variant">group</span>
-                    <span className="font-body-md text-body-md font-semibold text-on-surface">2 Pessoas</span>
-                    <span className="text-on-surface-variant">• 15 a 21 de Novembro</span>
+                    <span className="font-body-md text-body-md font-semibold text-on-surface">
+                      {itinerary ? `${itinerary.travelersCount} ${itinerary.travelersCount > 1 ? 'Viajantes' : 'Viajante'}` : '2 Pessoas'}
+                    </span>
+                    <span className="text-on-surface-variant">
+                      • {itinerary?.dateRange ? `${itinerary.dateRange.startDate} a ${itinerary.dateRange.endDate}` : '15 a 21 de Novembro'}
+                    </span>
                   </div>
                   {/* Moeda Live Tag */}
                   <div className="flex items-center gap-space-xs px-space-sm py-space-xxs rounded-full bg-secondary-fixed/30 text-on-secondary-fixed font-label-data-sm text-label-data-sm ml-auto border border-secondary-fixed/50">
                     <span className="material-symbols-outlined text-xs">currency_exchange</span>
-                    <span>1 BRL = 30.12 JPY</span>
+                    <span>
+                      {itinerary?.currencyConversion
+                        ? `1 ${itinerary.budget.currency} = ${itinerary.currencyConversion.exchangeRate} ${itinerary.currencyConversion.targetCurrency}`
+                        : '1 BRL = 30.12 JPY'}
+                    </span>
                   </div>
                 </div>
 
                 {/* Sticky Day Tabs Navigation */}
                 <nav className="flex items-center gap-space-xs pt-space-xs overflow-x-auto no-scrollbar">
-                  {[1, 2, 3, 4].map((d) => {
-                    const info = TOKYO_DAYS[d];
+                  {availableDays.map((d) => {
+                    const info = daysData[d];
+                    if (!info) return null;
                     const isActive = activeDay === d;
                     return (
                       <button
@@ -810,7 +1071,9 @@ export const TripPage: React.FC = () => {
                         type="button"
                         onClick={() => {
                           setActiveDay(d);
-                          setSelectedStopId(info.stops[0].id);
+                          if (info.stops[0]) {
+                            setSelectedStopId(info.stops[0].id);
+                          }
                         }}
                         className={`px-space-md py-space-xs rounded-lg font-headline-sm text-headline-sm flex items-center gap-space-xs shadow-sm shrink-0 cursor-pointer transition-all ${
                           isActive
@@ -845,10 +1108,10 @@ export const TripPage: React.FC = () => {
             {isOverviewOpen && (
               <>
                 <div
-                  className="fixed inset-0 bg-black/40 backdrop-blur-xs z-40 transition-opacity cursor-pointer"
+                  className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[1000] transition-opacity cursor-pointer"
                   onClick={() => setIsOverviewOpen(false)}
                 />
-                <aside className="fixed inset-x-0 top-24 mx-auto w-11/12 max-w-5xl z-50 bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-2xl p-space-lg transition-all duration-300 border border-surface-container animate-in fade-in zoom-in-95">
+                <aside className="fixed inset-x-0 top-16 sm:top-20 mx-auto w-11/12 max-w-5xl z-[1050] bg-surface-container-lowest/95 backdrop-blur-2xl rounded-2xl shadow-2xl p-space-base sm:p-space-lg transition-all duration-300 border border-surface-container animate-in fade-in zoom-in-95 max-h-[85vh] overflow-y-auto">
                   <div className="flex items-center justify-between pb-space-sm mb-space-base border-b border-surface-container">
                     <div className="flex items-center gap-space-sm">
                       <span className="material-symbols-outlined text-primary text-2xl">analytics</span>
@@ -877,7 +1140,9 @@ export const TripPage: React.FC = () => {
                         <div>
                           <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
                             <span>Hospedagem</span>
-                            <span>42% (¥ 120.000)</span>
+                            <span>
+                              42% ({itinerary ? `${itinerary.budget.currency} ${Math.round(itinerary.budget.amount * 0.42).toLocaleString('pt-BR')}` : '¥ 120.000'})
+                            </span>
                           </div>
                           <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                             <div className="h-full bg-primary rounded-full" style={{ width: '42%' }}></div>
@@ -886,7 +1151,9 @@ export const TripPage: React.FC = () => {
                         <div>
                           <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
                             <span>Alimentação &amp; Gastronomia</span>
-                            <span>28% (¥ 80.000)</span>
+                            <span>
+                              28% ({itinerary ? `${itinerary.budget.currency} ${Math.round(itinerary.budget.amount * 0.28).toLocaleString('pt-BR')}` : '¥ 80.000'})
+                            </span>
                           </div>
                           <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                             <div className="h-full bg-tertiary-container rounded-full" style={{ width: '28%' }}></div>
@@ -895,7 +1162,9 @@ export const TripPage: React.FC = () => {
                         <div>
                           <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
                             <span>Atrações &amp; Museus</span>
-                            <span>18% (¥ 51.400)</span>
+                            <span>
+                              18% ({itinerary ? `${itinerary.budget.currency} ${Math.round(itinerary.budget.amount * 0.18).toLocaleString('pt-BR')}` : '¥ 51.400'})
+                            </span>
                           </div>
                           <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                             <div className="h-full bg-primary-fixed-dim rounded-full" style={{ width: '18%' }}></div>
@@ -904,7 +1173,9 @@ export const TripPage: React.FC = () => {
                         <div>
                           <div className="flex justify-between font-label-data-sm text-label-data-sm text-on-surface mb-space-xxs">
                             <span>Transporte Multimodal</span>
-                            <span>12% (¥ 34.200)</span>
+                            <span>
+                              12% ({itinerary ? `${itinerary.budget.currency} ${Math.round(itinerary.budget.amount * 0.12).toLocaleString('pt-BR')}` : '¥ 34.200'})
+                            </span>
                           </div>
                           <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
                             <div className="h-full bg-secondary rounded-full" style={{ width: '12%' }}></div>
@@ -919,17 +1190,29 @@ export const TripPage: React.FC = () => {
                         <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Cotação Live (Bacen &amp; Wise API)</span>
                         <div className="flex flex-col gap-space-sm pt-space-base">
                           <div className="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container">
-                            <span className="font-headline-sm text-headline-sm text-on-surface">1 BRL</span>
-                            <span className="font-label-data-md text-label-data-md text-secondary font-bold">30.12 JPY</span>
+                            <span className="font-headline-sm text-headline-sm text-on-surface">1 {itinerary ? itinerary.budget.currency : 'BRL'}</span>
+                            <span className="font-label-data-md text-label-data-md text-secondary font-bold">
+                              {itinerary?.currencyConversion
+                                ? `${itinerary.currencyConversion.exchangeRate} ${itinerary.currencyConversion.targetCurrency}`
+                                : '30.12 JPY'}
+                            </span>
                           </div>
                           <div className="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-lowest border border-surface-container">
                             <span className="font-headline-sm text-headline-sm text-on-surface">1 USD</span>
-                            <span className="font-label-data-md text-label-data-md text-primary font-bold">154.20 JPY</span>
+                            <span className="font-label-data-md text-label-data-md text-primary font-bold">
+                              {itinerary?.currencyConversion?.targetCurrency === 'USD'
+                                ? '1.00 USD'
+                                : itinerary?.currencyConversion
+                                ? `${(itinerary.currencyConversion.exchangeRate * 1.08).toFixed(2)} ${itinerary.currencyConversion.targetCurrency}`
+                                : '154.20 JPY'}
+                            </span>
                           </div>
                         </div>
                       </div>
                       <div className="pt-space-sm">
-                        <span className="font-label-data-sm text-label-data-sm text-outline">Spread médio cartão IOF: 1.1% estimado</span>
+                        <span className="font-label-data-sm text-label-data-sm text-outline">
+                          {itinerary?.currencyConversion?.practicalTip || 'Spread médio cartão IOF: 1.1% estimado'}
+                        </span>
                       </div>
                     </div>
 
@@ -937,12 +1220,20 @@ export const TripPage: React.FC = () => {
                     <div className="p-space-base rounded-xl bg-surface-container-low flex flex-col gap-space-xs border border-surface-container">
                       <span className="font-headline-sm text-headline-sm text-on-surface font-bold">Checklist de Vestimenta &amp; Equipamento</span>
                       <ul className="flex flex-col gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface">
-                        {[
-                          'Tênis de caminhada com suporte plantar (14k passos/dia)',
-                          'Casaco corta-vento leve (vento nas pontes de Roppongi)',
-                          'Adaptador de tomada tipo A (2 pinos paralelos planos)',
-                          'Cartão Suica/Pasmo salvo na Apple Wallet',
-                        ].map((item, idx) => (
+                        {(itinerary
+                          ? [
+                              'Tênis confortável para caminhadas urbanas',
+                              itinerary.weatherInfo.bestClothing,
+                              `Preparado para: ${itinerary.weatherInfo.condition}`,
+                              'Cartão por aproximação ou passe local',
+                            ]
+                          : [
+                              'Tênis de caminhada com suporte plantar (14k passos/dia)',
+                              'Casaco corta-vento leve (vento nas pontes de Roppongi)',
+                              'Adaptador de tomada tipo A (2 pinos paralelos planos)',
+                              'Cartão Suica/Pasmo salvo na Apple Wallet',
+                            ]
+                        ).map((item, idx) => (
                           <li key={idx} className="flex items-center gap-space-xs">
                             <span className="material-symbols-outlined text-secondary text-base">check_circle</span>
                             <span>{item}</span>
@@ -1069,28 +1360,14 @@ export const TripPage: React.FC = () => {
                               </button>
                             </div>
 
-                            {/* Visual Showcase */}
-                            <div className="relative rounded-xl overflow-hidden mb-space-base aspect-[16/9] shadow-sm">
-                              <img className="w-full h-full object-cover" alt={stop.title} src={stop.imageUrl} />
-                              <div className="absolute bottom-2 right-2 px-space-xs py-space-xxs rounded bg-on-surface/70 text-on-primary font-label-data-sm text-label-data-sm backdrop-blur-sm">
-                                {stop.imageCredit}
-                              </div>
-                              {stop.isMeal && (
-                                <div className="absolute top-2 left-2 px-space-sm py-space-xxs rounded-lg bg-surface-container-lowest/90 text-on-surface font-label-data-sm text-label-data-sm font-bold shadow-md flex items-center gap-space-xxs border border-surface-container">
-                                  <span className="material-symbols-outlined text-tertiary text-sm">stars</span>
-                                  <span>Must-Eat Tokyo 2024</span>
-                                </div>
-                              )}
-                            </div>
-
                             <p className="font-body-md text-body-md text-on-surface mb-space-sm">{stop.description}</p>
 
-                            {/* Must Try gastronômico se houver */}
+                            {/* Must Try gastronômico se houver (Estilo Landing Page) */}
                             {stop.mustTry && (
-                              <div className="p-space-sm rounded-xl bg-surface-container mb-space-sm flex items-center justify-between border border-surface-container">
+                              <div className="p-space-sm rounded-xl bg-tertiary/10 mb-space-sm flex items-center justify-between border border-tertiary/20">
                                 <div className="flex items-center gap-space-xs">
-                                  <span className="material-symbols-outlined text-tertiary text-lg">restaurant_menu</span>
-                                  <span className="font-headline-sm text-headline-sm text-on-surface">
+                                  <span className="material-symbols-outlined text-tertiary text-lg">restaurant</span>
+                                  <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                                     {stop.mustTry.title}
                                   </span>
                                 </div>
@@ -1101,12 +1378,12 @@ export const TripPage: React.FC = () => {
                             )}
 
                             {/* Selo Dica Local */}
-                            <div className="p-space-sm rounded-xl bg-tertiary-fixed/30 flex items-start gap-space-sm border border-tertiary-fixed/50">
-                              <span className="material-symbols-outlined text-tertiary text-lg shrink-0 mt-0.5">
+                            <div className="p-space-sm rounded-xl bg-surface-container-low flex items-start gap-space-sm border border-surface-container">
+                              <span className="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5">
                                 tips_and_updates
                               </span>
                               <div>
-                                <span className="font-headline-sm text-headline-sm text-on-tertiary-fixed">
+                                <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                                   {stop.localTipTitle}
                                 </span>
                                 <p className="font-body-sm text-body-sm text-on-surface-variant">{stop.localTipText}</p>
@@ -1310,12 +1587,14 @@ export const TripPage: React.FC = () => {
               {/* --------------------------------------------------------------------- */}
               {/* RIGHT COLUMN: MAPA REAL INTERATIVO COM LEAFLET (45% = col-span-5)      */}
               {/* --------------------------------------------------------------------- */}
-              <aside className="lg:col-span-5 h-full relative overflow-hidden bg-surface-container-low min-w-0 flex flex-col">
+              <aside className="lg:col-span-5 h-full relative isolate z-0 overflow-hidden bg-surface-container-low min-w-0 flex flex-col">
                 {/* Top Floating Map Control Bar */}
                 <div className="absolute top-4 left-4 right-4 z-[400] flex items-center justify-between gap-space-sm pointer-events-none">
                   <div className="pointer-events-auto flex items-center gap-space-xs bg-surface-container-lowest/90 backdrop-blur-md px-space-md py-space-xs rounded-xl shadow-lg border border-surface-container">
                     <span className="material-symbols-outlined text-primary text-base">layers</span>
-                    <span className="font-headline-sm text-headline-sm text-on-surface">Tóquio Metropolitano GTFS</span>
+                    <span className="font-headline-sm text-headline-sm text-on-surface">
+                      {itinerary ? `${itinerary.cities?.[0]?.name || itinerary.destination} Metropolitano` : 'Tóquio Metropolitano GTFS'}
+                    </span>
                     <span className="h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
                   </div>
                   <div className="pointer-events-auto flex items-center gap-space-xs">
@@ -1575,7 +1854,21 @@ export const TripPage: React.FC = () => {
                     </button>
                   </div>
                   <pre className="p-space-sm rounded-xl bg-on-surface font-label-data-sm text-label-data-sm text-secondary-fixed overflow-x-auto leading-relaxed shadow-inner border border-inverse-on-surface/10">
-                    <code>{`{
+                    <code>{itinerary
+                      ? JSON.stringify(
+                          {
+                            tool: 'travecto_planner',
+                            destination: itinerary.destination,
+                            itineraryId: itinerary.id,
+                            daysCount: itinerary.days.length,
+                            currentDay: activeDay,
+                            weather: itinerary.weatherInfo,
+                            currency: itinerary.currencyConversion,
+                          },
+                          null,
+                          2
+                        )
+                      : `{
   "tool": "travecto_mobility_gtfs",
   "method": "compute_intermodal_journey",
   "params": {
@@ -1603,7 +1896,9 @@ export const TripPage: React.FC = () => {
                     Agent Thinking Stream:
                   </span>
                   <p className="font-body-sm text-body-sm text-inverse-on-surface/80 leading-normal">
-                    "O viajante indicou preferência por gastronomia com alta avaliação sem estourar o orçamento diário de ¥ 22.000. Selecionei Afuri Ramen (Yuzu Shio clássico) por estar estrategicamente situado na rota de descida entre Harajuku e a caminhada para Omotesando."
+                    {itinerary
+                      ? `Roteiro orquestrado para ${itinerary.destination} (${itinerary.days.length} dias). Otimizamos sequenciamento de paradas no estilo ${itinerary.style.type} com ritmo ${itinerary.style.pace}, integrando atrações e gastronomia local.`
+                      : '"O viajante indicou preferência por gastronomia com alta avaliação sem estourar o orçamento diário de ¥ 22.000. Selecionei Afuri Ramen (Yuzu Shio clássico) por estar estrategicamente situado na rota de descida entre Harajuku e a caminhada para Omotesando."'}
                   </p>
                 </div>
               </div>
