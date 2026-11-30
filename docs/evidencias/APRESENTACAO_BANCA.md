@@ -1,10 +1,15 @@
 # Relatório de Evidências e Demonstração para Banca Avaliadora
 
 > **Projeto**: Travecto — Assistente Inteligente de Planejamento de Viagens Personalizadas  
+> **Curso**: Pós-Graduação em Inteligência Artificial  
+> **Disciplina**: Construção De Assistentes Virtuais Inteligentes  
+> **Docente / Orientador**: Prof. Me./Dr. Alexandre Moraes de Souza Lima  
+> **Integrantes**: Mateus Oliveira, Israel Oliveira, Marcus Vinicius de Lima, Almir Carlos de Araujo  
 > **Arquitetura**: Clean Architecture (4 Camadas) + LangGraph StateGraph + Vector RAG + Model Context Protocol (MCP)  
 > **Tempo de Apresentação Estimado**: 25 minutos  
 > **Endpoints Ativos**: Backend em `http://localhost:3002` (Health: `/api/health`) | Frontend em `http://localhost:5173`  
-> **Artigo Acadêmico Completo**: [docs/artigo-travecto-abnt.md](../artigo-travecto-abnt.md) (Normas ABNT)  
+> **Artigo Acadêmico em PDF**: [docs/artigo-travecto-abnt.pdf](../artigo-travecto-abnt.pdf) (Normas ABNT completas com KaTeX)  
+> **Fonte Markdown do Artigo**: [docs/artigo-travecto-abnt.md](../artigo-travecto-abnt.md)  
 
 ---
 

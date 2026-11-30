@@ -212,7 +212,7 @@ A suíte cobre value objects, `TransitLeg`, o atlas de destinos, o planejador de
 
 Para a banca avaliadora, disponibilizamos os documentos formais com todo o embasamento teórico, métricas consolidadas e roteiro de apresentação:
 
-- 📄 **[Artigo Científico Completo (Normas ABNT)](docs/artigo-travecto-abnt.md)**: Artigo acadêmico de 6 a 10 páginas estruturado segundo a ABNT NBR 6022/6023/10520, contendo contextualização do problema, fundamentação teórica, método e arquitetura detalhada em 4 camadas, resultados experimentais com 14 testes, análise de limitações e guia de reprodução gratuita.
+- 📕 **[Artigo Científico Completo em PDF (Normas ABNT)](docs/artigo-travecto-abnt.pdf)** / **[Versão Markdown](docs/artigo-travecto-abnt.md)**: Artigo acadêmico estruturado segundo a ABNT NBR 14724/6022/6023/10520, contendo Capa oficial, Folha de Rosto, fórmulas matemáticas renderizadas com KaTeX/MathML (Similaridade de Cosseno, TF-IDF, Haversine), contextualização teórica de agentes inteligentes, arquitetura em 4 camadas, resultados experimentais com 14 testes automatizados e guia de reprodução gratuita. Desenvolvido para a disciplina *Construção De Assistentes Virtuais Inteligentes* (Pós-Graduação em Inteligência Artificial).
 - 📁 **[Relatório de Evidências e Apresentação (docs/evidencias/APRESENTACAO_BANCA.md)](docs/evidencias/APRESENTACAO_BANCA.md)**: Roteiro cronometrado de 25 minutos para defesa ao vivo, tabela de latência por nó do LangGraph, exemplos completos de payloads de entrada/saída e template para captura de evidências visuais.
 
 ### Resumo das Métricas de Benchmark

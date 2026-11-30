@@ -28,7 +28,7 @@
   "author": "Travecto Core Team",
   "license": "MIT",
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "katex": "^0.19.1"
   }
 }
-

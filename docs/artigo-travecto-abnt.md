@@ -1,5 +1,19 @@
 # TRAVECTO: ARQUITETURA DE AGENTES ORIENTADA A GRAFOS DE ESTADOS E PROTOCOLO MCP PARA PLANEJAMENTO DINÂMICO E DETERMINÍSTICO DE VIAGENS URBANAS
 
+---
+
+### PROGRAMA DE PÓS-GRADUAÇÃO EM INTELIGÊNCIA ARTIFICIAL
+**Disciplina**: Construção De Assistentes Virtuais Inteligentes  
+**Docente Responsável / Orientador**: Prof. Me./Dr. Alexandre Moraes de Souza Lima  
+
+**Integrantes / Autores**:
+- Mateus Oliveira
+- Israel Oliveira
+- Marcus Vinicius de Lima
+- Almir Carlos de Araujo
+
+---
+
 **Resumo**  
 O planejamento de itinerários de viagem personalizados impõe desafios computacionais complexos decorrentes do Problema do Caixeiro Viajante multiobjetivo, sujeito a restrições espaço-temporais rígidas, orçamento finito, sazonalidade climática e volatilidade cambial. As abordagens contemporâneas baseadas exclusivamente em Grandes Modelos de Linguagem (LLMs) em cadeias lineares estocásticas sofrem de alucinações factuais, inconsistência geográfica e desconexão com ferramentas externas dinâmicas. Este artigo apresenta o **Travecto**, uma plataforma de software completa orientada pelos princípios de *Clean Architecture*, orquestração de estados determinística com **LangGraph**, motor de busca semântica em memória (*Travecto Vector Engine*) e integração padronizada de ferramentas em tempo real via **Model Context Protocol (MCP)**. O sistema compila um grafo de estados com quatro nós cíclicos e canais fortemente tipados (`collect_preferences`, `retrieve_context`, `call_mcp_tools` e `synthesize_itinerary`), garantindo rastreabilidade factual por meio de citações documentais explícitas. A avaliação empírica, conduzida através de uma bateria de 14 testes automatizados em ambiente Node.js sem necessidade de serviços proprietários ou chaves de API pagas, demonstrou uma latência total de ciclo completo de apenas 23,2 ms, validação estrita de contratos via Zod, cálculo de rotas intermodais (metrô, carro por aplicativo e pedestre) e resiliência contra dados adversariais em cenários de quebra (*break-ui*). Os resultados confirmam que a combinação de grafos de estados com protocolos abertos fornece uma fundação reprodutível, gratuita e robusta para assistentes autônomos de mobilidade urbana.
 
@@ -41,11 +55,11 @@ A primeira geração de aplicações com LLMs estruturava fluxos por meio de cad
 
 A adoção do **LangGraph** introduz o paradigma de Grafos de Estado Cíclicos (*State Graphs*). Um grafo é definido matematicamente como uma tupla:
 
-$$G = (V, E, S)$$
+$$G = (V, E, S) \tag{1}$$
 
 Onde $V$ representa o conjunto de nós computacionais executores, $E \subseteq V \times V$ define as transições condicionais ou dirigidas, e $S$ denota o canal de estado compartilhado imutável. A cada iteração $t$, o estado $S_t$ é atualizado atomicamente através de funções de redução (*reducers*):
 
-$$S_{t+1} = \delta(S_t, \Delta S)$$
+$$S_{t+1} = \delta(S_t, \Delta S) \tag{2}$$
 
 Esse modelo permite pausar a computação, inspecionar a memória de curto prazo do agente, tratar falhas em nós específicos e emitir eventos incrementais para a interface via *Server-Sent Events* (SSE), mitigando a imprevisibilidade de pipelines lineares puras (CHASE, 2024).
 
@@ -55,11 +69,11 @@ O paradigma RAG, introduzido por Lewis et al. (2020), ancora a geração de text
 
 No Travecto, para garantir operação leve e livre de dependências de nuvem paga, implementou-se um motor vetorial determinístico baseado no modelo vetorial clássico ponderado por Frequência do Termo e Inverso da Frequência no Documento (TF-IDF):
 
-$$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{1 + |D|}{1 + |\{d' \in D : t \in d'\}|}\right)$$
+$$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{1 + |D|}{1 + |\{d' \in D : t \in d'\}|}\right) \tag{3}$$
 
 A similaridade semântica entre o vetor da consulta do viajante $\vec{q}$ e o vetor do fragmento documental $\vec{d}$ é calculada pela Similaridade de Cosseno:
 
-$$\text{Sim}(\vec{q}, \vec{d}) = \frac{\vec{q} \cdot \vec{d}}{\|\vec{q}\|_2 \|\vec{d}\|_2} = \frac{\sum_{i=1}^{n} q_i d_i}{\sqrt{\sum_{i=1}^{n} q_i^2} \sqrt{\sum_{i=1}^{n} d_i^2}}$$
+$$\text{Sim}(\vec{q}, \vec{d}) = \frac{\sum_{i=1}^{n} q_i d_i}{\sqrt{\sum_{i=1}^{n} q_i^2} \sqrt{\sum_{i=1}^{n} d_i^2}} \tag{4}$$
 
 Essa formulação garante que cada recomendação turística contenha uma citação documental rastreável com score numérico de relevância, eliminando POIs fictícios.
 
@@ -162,11 +176,7 @@ flowchart LR
 
 A mensuração de distâncias geográficas entre pontos consecutivos $(lat_1, lon_1)$ e $(lat_2, lon_2)$ é computada por meio da fórmula de Haversine implementada no domínio:
 
-$$a = \sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1) \cdot \cos(\phi_2) \cdot \sin^2\left(\frac{\Delta \lambda}{2}\right)$$
-
-$$c = 2 \cdot \text{atan2}\left(\sqrt{a}, \sqrt{1-a}\right)$$
-
-$$d = R \cdot c$$
+$$d = 2 R \arcsin \left( \sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta \lambda}{2}\right)} \right) \tag{5}$$
 
 Onde $\phi$ corresponde à latitude em radianos, $\lambda$ à longitude em radianos, e $R = 6.371\text{ km}$ representa o raio médio da Terra. Para trajetos detalhados nas ruas, o Travecto decodifica polylines de geometria vetorial compactada provenientes do OpenStreetMap e do motor de roteamento Valhalla, permitindo a renderização suave de curvas e trajetórias urbanas na interface.
 
