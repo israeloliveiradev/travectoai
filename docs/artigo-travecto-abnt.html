@@ -284,7 +284,15 @@
       text-decoration: underline;
     }
 
-    
+    /* Equações */
+    .math-eq {
+      text-align: center;
+      margin: 12pt 0;
+      font-family: "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 11pt;
+    }
+  
     /* =========================================================================
        ESTILOS KaTeX E EQUAÇÕES MATEMÁTICAS ABNT
        ========================================================================= */
@@ -292,36 +300,116 @@
 
 
     .math-eq-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       margin: 14pt 0;
       width: 100%;
       page-break-inside: avoid;
       break-inside: avoid;
     }
 
-    .math-eq {
-      margin: 0 auto;
-      font-size: 11pt;
-    }
-
-    .math-num {
-      font-family: Arial, "Helvetica Neue", sans-serif;
-      font-size: 11pt;
-      font-weight: normal;
-      color: #222222;
-      padding-left: 12pt;
-    }
-
     .katex {
-      font-size: 1.05em !important;
+      font-size: 1.08em !important;
     }
 
     .katex-display {
       margin: 0 !important;
+      width: 100% !important;
     }
 
+    .katex-display > .katex {
+      text-align: center;
+      position: relative;
+    }
+
+    .katex-display > .katex > .katex-html > .tag {
+      position: absolute;
+      right: 0;
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      font-size: 11pt;
+      font-weight: normal;
+      color: #222222;
+    }
+
+    .cover-page {
+      min-height: 235mm;
+      height: 235mm;
+      max-height: 235mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sumario-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5pt;
+      line-height: 1.75;
+    }
+
+    .sumario-title {
+      white-space: nowrap;
+      padding-right: 6px;
+    }
+
+    .sumario-dots {
+      width: 100%;
+      border-bottom: 1px dotted #888888;
+      height: 1.25em;
+    }
+
+    .sumario-page {
+      text-align: right;
+      white-space: nowrap;
+      padding-left: 6px;
+    }
+
+    .sumario-link {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .sumario-link:hover {
+      text-decoration: underline;
+      color: #0284c7;
+    }
+
+    .article-header {
+      text-align: center;
+      margin-bottom: 24pt;
+      page-break-inside: avoid;
+    }
+
+    .article-header-title {
+      font-size: 13pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-bottom: 10pt;
+    }
+
+    .article-header-authors {
+      font-size: 11pt;
+      font-weight: bold;
+      margin-bottom: 4pt;
+    }
+
+    .article-header-advisor {
+      font-size: 10.5pt;
+      font-style: italic;
+      margin-bottom: 6pt;
+    }
+
+    .article-header-affil {
+      font-size: 9.5pt;
+      color: #333333;
+      line-height: 1.35;
+    }
+  
   </style>
 </head>
 <body>
@@ -375,7 +463,6 @@
 
       <div class="nature-box">
         Artigo científico apresentado ao Programa de Pós-Graduação em Inteligência Artificial, na disciplina de Construção De Assistentes Virtuais Inteligentes, sob orientação do Prof. Me./Dr. Alexandre Moraes de Souza Lima, como requisito avaliativo do Projeto Integrador de Sistemas Autônomos e Multiagentes.<br><br>
-        <strong>Área de Concentração:</strong> Inteligência Artificial Aplicada e Assistentes Virtuais Inteligentes.<br>
         <strong>Docente Responsável:</strong> Prof. Me./Dr. Alexandre Moraes de Souza Lima.
       </div>
     </div>
@@ -418,102 +505,199 @@
   <!-- ========================================================================= -->
   <div class="page-break">
     <h1 class="abnt-section" style="text-align: center; margin-top: 10pt;">SUMÁRIO</h1>
-    <table style="width: 100%; border-collapse: collapse; font-size: 11pt; line-height: 1.8;">
+    <table class="sumario-table">
       <tr>
-        <td style="font-weight: bold;">1 INTRODUÇÃO</td>
-        <td style="text-align: right; font-weight: bold;">5</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">1.1 Delimitação do Problema e Motivação</td>
-        <td style="text-align: right;">5</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">1.2 Objetivos do Trabalho</td>
-        <td style="text-align: right;">6</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">1.3 Escopo e Justificativa Tecnológica</td>
-        <td style="text-align: right;">6</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">6</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">2.1 Orquestração Baseada em Grafos de Estados (LangGraph)</td>
-        <td style="text-align: right;">6</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">2.2 RAG e Grounding Semântico com Vetores em Memória</td>
-        <td style="text-align: right;">7</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">2.3 Model Context Protocol (MCP)</td>
-        <td style="text-align: right;">7</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">2.4 Clean Architecture em Sistemas com Agentes de IA</td>
-        <td style="text-align: right;">8</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">2.5 Comparativo com Trabalhos Correlatos</td>
-        <td style="text-align: right;">8</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">3 MÉTODO E ARQUITETURA DA SOLUÇÃO</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">9</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">3.1 Estrutura em Camadas do Travecto</td>
-        <td style="text-align: right;">9</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">3.2 O Grafo de Decisão em Quatro Nós</td>
-        <td style="text-align: right;">10</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">3.3 Modelagem Espacial, Rotas e Intermodalidade</td>
-        <td style="text-align: right;">10</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">3.4 Protocolo de Execução com Custo Zero e Reprodutibilidade</td>
-        <td style="text-align: right;">11</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">11</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">4.1 Bateria de Testes Automatizados</td>
-        <td style="text-align: right;">11</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">4.2 Métricas de Latência e Desempenho</td>
-        <td style="text-align: right;">12</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">4.3 Casos Principais: Tóquio, Nova York e Barcelona</td>
-        <td style="text-align: right;">12</td>
-      </tr>
-      <tr>
-        <td style="padding-left: 20px;">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</td>
-        <td style="text-align: right;">13</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">5 DISCUSSÃO E LIMITAÇÕES</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">13</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">14</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">REFERÊNCIAS</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">15</td>
-      </tr>
-      <tr>
-        <td style="font-weight: bold; padding-top: 6px;">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</td>
-        <td style="text-align: right; font-weight: bold; padding-top: 6px;">16</td>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-1" class="sumario-link">1 INTRODUÇÃO</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-1" class="sumario-link">6</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-1-1" class="sumario-link">1.1 Delimitação do Problema e Motivação</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-1-1" class="sumario-link">6</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-1-2" class="sumario-link">1.2 Objetivos do Trabalho</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-1-2" class="sumario-link">7</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-1-3" class="sumario-link">1.3 Escopo e Justificativa Tecnológica</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-1-3" class="sumario-link">7</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-2" class="sumario-link">2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-2" class="sumario-link">8</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-2-1" class="sumario-link">2.1 Orquestração Baseada em Grafos de Estados (LangGraph)</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-2-1" class="sumario-link">8</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-2-2" class="sumario-link">2.2 RAG e Grounding Semântico com Vetores em Memória</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-2-2" class="sumario-link">8</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-2-3" class="sumario-link">2.3 Model Context Protocol (MCP)</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-2-3" class="sumario-link">9</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-2-4" class="sumario-link">2.4 Clean Architecture em Sistemas com Agentes de IA</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-2-4" class="sumario-link">9</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-2-5" class="sumario-link">2.5 Comparativo com Trabalhos Correlatos</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-2-5" class="sumario-link">10</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-3" class="sumario-link">3 MÉTODO E ARQUITETURA DA SOLUÇÃO</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-3" class="sumario-link">11</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-3-1" class="sumario-link">3.1 Estrutura em Camadas do Travecto</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-3-1" class="sumario-link">11</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-3-2" class="sumario-link">3.2 O Grafo de Decisão em Quatro Nós</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-3-2" class="sumario-link">11</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-3-3" class="sumario-link">3.3 Modelagem Espacial, Rotas e Intermodalidade</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-3-3" class="sumario-link">12</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-3-4" class="sumario-link">3.4 Protocolo de Execução com Custo Zero e Reprodutibilidade</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-3-4" class="sumario-link">12</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-4" class="sumario-link">4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-4" class="sumario-link">14</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-4-1" class="sumario-link">4.1 Bateria de Testes Automatizados</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-4-1" class="sumario-link">14</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-4-2" class="sumario-link">4.2 Métricas de Latência e Desempenho</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-4-2" class="sumario-link">15</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-4-3" class="sumario-link">4.3 Casos Principais: Tóquio, Nova York e Barcelona</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-4-3" class="sumario-link">16</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 22px; padding-top: 3px; font-weight: normal;">
+          <a href="#secao-4-4" class="sumario-link">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 3px;"></td>
+        <td class="sumario-page" style="padding-top: 3px; ">
+          <a href="#secao-4-4" class="sumario-link">16</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-5" class="sumario-link">5 DISCUSSÃO E LIMITAÇÕES</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-5" class="sumario-link">17</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-6" class="sumario-link">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-6" class="sumario-link">17</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-referencias" class="sumario-link">REFERÊNCIAS</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-referencias" class="sumario-link">19</a>
+        </td>
+      </tr><tr>
+        <td class="sumario-title" style="padding-left: 0; padding-top: 7px; font-weight: bold; text-transform: uppercase;">
+          <a href="#secao-apendice" class="sumario-link">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</a>
+        </td>
+        <td class="sumario-dots" style="padding-top: 7px;"></td>
+        <td class="sumario-page" style="padding-top: 7px; font-weight: bold;">
+          <a href="#secao-apendice" class="sumario-link">19</a>
+        </td>
       </tr>
     </table>
   </div>
@@ -538,10 +722,10 @@
       ²Docente do Programa de Pós-Graduação em Inteligência Artificial
     </div>
   </div>
+  
+    <h1 class="abnt-section" id="secao-1">1 INTRODUÇÃO</h1>
 
-    <h1 class="abnt-section">1 INTRODUÇÃO</h1>
-
-    <h2 class="abnt-section">1.1 Delimitação do Problema e Motivação</h2>
+    <h2 class="abnt-section" id="secao-1-1">1.1 Delimitação do Problema e Motivação</h2>
     <p>
       O planejamento de itinerários urbanos personalizados constitui uma tarefa de elevada complexidade analítica e combinatória. Trata-se de uma extensão do clássico Problema do Caixeiro Viajante com Janelas de Tempo e Modais Concorrentes (<em>Time-Dependent Traveling Salesperson Problem</em>), no qual o roteiro deve harmonizar simultaneamente interesses culturais individuais, janelas de visitação, restrições orçamentárias diárias, clima sazonal e conexões de transporte público eficientes (NURSAID et al., 2020).
     </p>
@@ -561,7 +745,7 @@
       d) <strong>Custo Proibitivo de Execução e Falta de Reprodutibilidade</strong>: A maioria dos protótipos acadêmicos depende de pipelines comerciais complexos (e.g., chamadas recorrentes a APIs pagas com alto consumo de tokens), impedindo a auditoria independente e o uso por estudantes e pesquisadores sem fomento financeiro direto.
     </p>
 
-    <h2 class="abnt-section">1.2 Objetivos do Trabalho</h2>
+    <h2 class="abnt-section" id="secao-1-2">1.2 Objetivos do Trabalho</h2>
     <p>
       O objetivo geral deste trabalho é projetar, implementar e validar empiricamente o <strong>Travecto</strong>, uma plataforma de engenharia de software full-stack que orquestra agentes de inteligência artificial de maneira determinística, auditável e 100% gratuita para o planejamento de itinerários urbanos.
     </p>
@@ -584,7 +768,7 @@
       5. Assegurar fidelidade espacial com cálculos de distâncias geodésicas reais e rotas intermodais pelas vias urbanas, suportando qualquer destino global com custo zero de execução.
     </p>
 
-    <h2 class="abnt-section">1.3 Escopo e Justificativa Tecnológica</h2>
+    <h2 class="abnt-section" id="secao-1-3">1.3 Escopo e Justificativa Tecnológica</h2>
     <p>
       A pesquisa justifica-se pela urgente necessidade de mitigar as alucinações em sistemas baseados em inteligência artificial generativa, substituindo a "caixa-preta" dos agentes conversacionais por fluxos de decisão inspecionáveis e rigorosamente tipados. O escopo abrange o desenvolvimento de backend com Node.js/TypeScript e frontend reativo com React 18, Vite e Leaflet, submetidos a uma suíte exaustiva de testes automatizados com critérios de parada explícitos e métricas de latência em milissegundos.
     </p>
@@ -592,26 +776,174 @@
     <!-- ========================================================================= -->
     <!-- 6. FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS                         -->
     <!-- ========================================================================= -->
-    <h1 class="abnt-section">2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS</h1>
+    <h1 class="abnt-section" id="secao-2">2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS</h1>
 
-    <h2 class="abnt-section">2.1 Orquestração Baseada em Grafos de Estados (LangGraph)</h2>
+    <h2 class="abnt-section" id="secao-2-1">2.1 Orquestração Baseada em Grafos de Estados (LangGraph)</h2>
     <p>
       A transição dos pipelines de agentes baseados em encadeamentos simples (<em>Prompt Chaining</em>) para estruturas de controle cíclicas representa um avanço paradigmático. Enquanto cadeias lineares acumulam erros estocásticos sem possibilidade de correção, o <strong>LangGraph</strong> formaliza a execução de agentes como uma máquina de estados dirigida por grafos (CHASE, 2024).
     </p>
     <p>
       Formalmente, o grafo de estados do Travecto é expresso por uma tupla:
     </p>
-    <div class="math-eq-container" id="equation-1">
-      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo separator="true">,</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(1)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">G = (V, E, S) \tag{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span></span><span class="katex-tag"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">1</span></span><span class="mord">)</span></span></span></span></span></span>
-    </div>
+    <div class="math-eq-container" id="equation-1"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo separator="true">,</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(1)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">G = (V, E, S) \tag{1}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span></span><span class="katex-tag"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">1</span></span><span class="mord">)</span></span></span></span></span></span></div>
+    <p>
+      Onde <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">{</mo><msub><mi>v</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>v</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>v</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>v</mi><mn>4</mn></msub><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">V = \{v_1, v_2, v_3, v_4\}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span> representa o conjunto de nós computacionais executores, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>⊆</mo><mi>V</mi><mo>×</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">E \subseteq V \times V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊆</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span> define as arestas direcionadas com transições determinísticas, e <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span></span></span></span> denota o canal de estado compartilhado imutável. A evolução do estado a cada transição temporal <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span> é dada por:
+    </p>
+    <div class="math-eq-container" id="equation-2"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><msub><mi>S</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>t</mi></msub><mo separator="true">,</mo><mi mathvariant="normal">Δ</mi><mi>S</mi><mo stretchy="false">)</mo></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(2)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">S_{t+1} = \delta(S_t, \Delta S) \tag{2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mclose">)</span></span><span class="katex-tag"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">2</span></span><span class="mord">)</span></span></span></span></span></span></div>
+    <p>
+      Essa formalização matemática confere determinismo ao ciclo de vida do agente, permitindo a inspeção de memória intermediária, emissão de eventos em tempo real via <em>Server-Sent Events</em> (SSE) e controle absoluto sobre as condições de término (CHASE, 2024).
+    </p>
+
+    <h2 class="abnt-section" id="secao-2-2">2.2 RAG e Grounding Semântico com Vetores em Memória</h2>
+    <p>
+      A Recuperação Aumentada por Geração (RAG), proposta originalmente por Lewis et al. (2020), ancora a síntese de respostas em fragmentos extraídos de um repositório confiável. O documento original <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span></span> é fatiado recursivamente em pedaços discretos (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mtext>Chunk</mtext><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\text{Chunk}_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord text"><span class="mord">Chunk</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>) com tamanho máximo e sobreposição controlada.
+    </p>
+    <p>
+      Para garantir independência de plataformas pagas em nuvem, o Travecto implementa o modelo vetorial clássico TF-IDF (<em>Term Frequency - Inverse Document Frequency</em>):
+    </p>
+    <div class="math-eq-container" id="equation-3"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mtext>TF-IDF</mtext><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>d</mi><mo separator="true">,</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>TF</mtext><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>×</mo><mi>log</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">∣</mi><mi>D</mi><mi mathvariant="normal">∣</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">∣</mi><mo stretchy="false">{</mo><msup><mi>d</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>∈</mo><mi>D</mi><mo>:</mo><mi>t</mi><mo>∈</mo><msup><mi>d</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">}</mo><mi mathvariant="normal">∣</mi></mrow></mfrac><mo fence="true">)</mo></mrow></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(3)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{1 + |D|}{1 + |\{d&#x27; \in D : t \in d&#x27;\}|}\right) \tag{3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">TF-IDF</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">TF</span></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∣</span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6779em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6779em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">}</span><span class="mord">∣</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mord">∣</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:2.4em;vertical-align:-0.95em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">3</span></span><span class="mord">)</span></span></span></span></span></span></div>
+    <p>
+      A aderência entre a consulta do usuário <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>q</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec{q}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9084em;vertical-align:-0.1944em;"></span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span> e o fragmento indexado <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>d</mi><mo>⃗</mo></mover></mrow><annotation encoding="application/x-tex">\vec{d}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9774em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9774em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0688em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span></span></span></span> é computada pela Similaridade de Cosseno no espaço vetorial <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="double-struck">R</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">\mathbb{R}^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord"><span class="mord mathbb">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span>:
+    </p>
+    <div class="math-eq-container" id="equation-4"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mtext>Sim</mtext><mo stretchy="false">(</mo><mover accent="true"><mi>q</mi><mo>⃗</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>d</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>q</mi><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>q</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(4)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">\text{Sim}(\vec{q}, \vec{d}) = \frac{\sum_{i=1}^{n} q_i d_i}{\sqrt{\sum_{i=1}^{n} q_i^2} \sqrt{\sum_{i=1}^{n} d_i^2}} \tag{4}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2274em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Sim</span></span><span class="mopen">(</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9774em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">d</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0688em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
+3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
+10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
+-1.333 1.333-3.167 3.5-5.5 6.5s-4 4.833-5 5.5c-1 .667-2.5 1.333-4.5 2s-4.333 1
+-7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
+H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
+c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.624em;vertical-align:-1.13em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.494em;"><span style="top:-2.1727em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9373em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8973em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3027em;"><span></span></span></span></span></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9373em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8973em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"><path d="M263,681c0.7,0,18,39.7,52,119
+c34,79.3,68.167,158.7,102.5,238c34.3,79.3,51.8,119.3,52.5,120
+c340,-704.7,510.7,-1060.3,512,-1067
+l0 -0
+c4.7,-7.3,11,-11,19,-11
+H40000v40H1012.3
+s-271.3,567,-271.3,567c-38.7,80.7,-84,175,-136,283c-52,108,-89.167,185.3,-111.5,232
+c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
+s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
+c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3027em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.6897em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.13em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:2.624em;vertical-align:-1.13em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">4</span></span><span class="mord">)</span></span></span></span></span></span></div>
+    <p>
+      Dessa forma, cada atração turística sintetizada carrega consigo metadados de procedência com citações explícitas, mitigando a alucinação de estabelecimentos inexistentes.
+    </p>
+
+    <h2 class="abnt-section" id="secao-2-3">2.3 Model Context Protocol (MCP)</h2>
+    <p>
+      Projetado pela Anthropic (2024), o <em>Model Context Protocol</em> padroniza a troca de mensagens baseada em JSON-RPC 2.0 entre agentes autônomos e servidores locais ou remotos de ferramentas. O protocolo desacopla a inteligência do agente dos detalhes de implementação de ferramentas externas, definindo contratos formais em JSON Schema para entradas e saídas.
+    </p>
+    <p>
+      No Travecto, o servidor MCP local expõe duas ferramentas fundamentais:
+    </p>
+    <p>
+      a) <code>weather_forecast_tool</code>: Fornece previsões meteorológicas sazonais, amplitudes térmicas em graus Celsius e orientações sobre vestimenta adequada;
+    </p>
+    <p>
+      b) <code>currency_exchange_tool</code>: Converte valores monetários entre moedas com precisão decimal, aplicando taxas de câmbio atualizadas e estimativas de encargos financeiros (IOF e spread bancário).
+    </p>
+
+    <h2 class="abnt-section" id="secao-2-4">2.4 Clean Architecture em Sistemas com Agentes de IA</h2>
+    <p>
+      A arquitetura limpa (MARTIN, 2017) preconiza que a lógica essencial de negócio deve residir no núcleo concêntrico do software, sendo totalmente independente de bibliotecas, bancos de dados e interfaces com o usuário. Em sistemas orientados a IA, essa separação é crucial: provedores de modelos e bibliotecas de aprendizado de máquina possuem alta taxa de obsolescência e constantes quebras de contrato de API. O isolamento do domínio garante que o núcleo da aplicação permaneça perene e 100% testável de forma unitária.
+    </p>
+
+    <h2 class="abnt-section" id="secao-2-5">2.5 Comparativo com Trabalhos Correlatos</h2>
+    <p>
+      A Tabela 1 apresenta uma análise comparativa sistemática entre o Travecto e as principais categorias de soluções existentes no mercado e na academia:
+    </p>
+
+    <table class="abnt-table">
+      <caption>Tabela 1 — Comparativo entre arquiteturas de planejamento de viagens</caption>
+      <thead>
+        <tr>
+          <th>Critério de Comparação</th>
+          <th>Chatbots Puros (LLM)</th>
+          <th>SaaS Comerciais</th>
+          <th>Frameworks Multiagente</th>
+          <th>Travecto (Proposto)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Orquestração</strong></td>
+          <td>Linear estocástica</td>
+          <td>CRUD algorítmico rígido</td>
+          <td>Grafo de agentes aberto</td>
+          <td><strong>Grafo Tipado (LangGraph)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Fidelidade Espacial</strong></td>
+          <td>Alucina coordenadas</td>
+          <td>Alta (APIs proprietárias)</td>
+          <td>Média (depende do prompt)</td>
+          <td><strong>Alta (OpenStreetMap + Valhalla)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Citação Documental</strong></td>
+          <td>Ausente</td>
+          <td>Manual de redação</td>
+          <td>Variável / Opaca</td>
+          <td><strong>RAG Explícito com Scores</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Integração de Ferramentas</strong></td>
+          <td>Function Calling fechado</td>
+          <td>Webhooks REST internos</td>
+          <td>Plugins proprietários</td>
+          <td><strong>Model Context Protocol (MCP)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Custo de Execução</strong></td>
+          <td>Cobrança por token</td>
+          <td>Freemium / Anúncios</td>
+          <td>Alto volume de chamadas</td>
+          <td><strong>100% Gratuito e Local</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Desacoplamento de Código</strong></td>
+          <td>Monolítico</td>
+          <td>Privado</td>
+          <td>Módulos de IA acoplados</td>
+          <td><strong>Clean Architecture Formal</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-source">Fonte: Elaborado pelos autores (2026).</div>
+  </div>
 
   <!-- ========================================================================= -->
   <!-- 7. MÉTODO E ARQUITETURA DA SOLUÇÃO                                        -->
   <!-- ========================================================================= -->
   <div class="page-break">
-    <h1 class="abnt-section">3 MÉTODO E ARQUITETURA DA SOLUÇÃO</h1>
+    <h1 class="abnt-section" id="secao-3">3 MÉTODO E ARQUITETURA DA SOLUÇÃO</h1>
 
-    <h2 class="abnt-section">3.1 Estrutura em Camadas do Travecto</h2>
+    <h2 class="abnt-section" id="secao-3-1">3.1 Estrutura em Camadas do Travecto</h2>
     <p>
       A implementação do Travecto organiza-se em quatro camadas concêntricas segundo a <em>Clean Architecture</em> (MARTIN, 2017), como ilustrado na Figura 1:
     </p>
@@ -687,7 +1019,7 @@
       O modelo assegura que a entidade central <code>Itinerary</code> seja concebida como um agregado puro de domínio, imutável após sua construção, contendo dias de planejamento (<code>DayPlan</code>), paradas de visitação (<code>Activity</code>) e segmentos de trânsito intermodal (<code>TransitLeg</code>).
     </p>
 
-    <h2 class="abnt-section">3.2 O Grafo de Decisão em Quatro Nós</h2>
+    <h2 class="abnt-section" id="secao-3-2">3.2 O Grafo de Decisão em Quatro Nós</h2>
     <p>
       O ciclo decisório do Travecto é orquestrado por meio de um <code>StateGraph</code> implementado na biblioteca <code>@langchain/langgraph</code>, estruturado de forma linear determinística com quatro nós computacionais bem definidos:
     </p>
@@ -721,25 +1053,23 @@
       O estado compartilhado <code>TravectoGraphState</code> transita entre os nós contendo as preferências do viajante, o catálogo resolvido de cidades, a lista de citações documentais recuperadas e os retornos JSON das ferramentas de tempo e câmbio do MCP. Ao atingir o nó <code>synthesize_itinerary</code>, o estado é validado contra o <code>ItinerarySchema</code> e transmitido por streaming SSE.
     </p>
 
-    <h2 class="abnt-section">3.3 Modelagem Espacial, Rotas e Intermodalidade</h2>
+    <h2 class="abnt-section" id="secao-3-3">3.3 Modelagem Espacial, Rotas e Intermodalidade</h2>
     <p>
       O cálculo da distância geodésica entre duas paradas georreferenciadas é realizado no <em>Value Object</em> <code>GeoCoordinates</code> através da fórmula de Haversine:
     </p>
-    <div class="math-eq-container" id="equation-5">
-      <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>R</mi><mi>arcsin</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><msqrt><mrow><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>ϕ</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ϕ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ϕ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt><mo fence="true">)</mo></mrow></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">d = 2 R \arcsin \left( \sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta \lambda}{2}\right)} \right) \tag{5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1339em;vertical-align:-1.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">arcsin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8839em;"><span class="svg-align" style="top:-5em;"><span class="pstrut" style="height:5em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">ϕ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">λ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span><span style="top:-3.8439em;"><span class="pstrut" style="height:5em;"></span><span class="hide-tail" style="min-width:1.02em;height:3.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="3.08em" viewBox="0 0 400000 3240" preserveAspectRatio="xMinYMin slice"><path d="M473,2793
+    <div class="math-eq-container" id="equation-5"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable width="100%"><mtr><mtd width="50%"></mtd><mtd><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>R</mi><mi>arcsin</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><msqrt><mrow><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>ϕ</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ϕ</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ϕ</mi><mn>2</mn></msub><mo stretchy="false">)</mo><msup><mrow><mi>sin</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt><mo fence="true">)</mo></mrow></mrow></mtd><mtd width="50%"></mtd><mtd><mtext>(5)</mtext></mtd></mtr></mtable><annotation encoding="application/x-tex">d = 2 R \arcsin \left( \sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta \lambda}{2}\right)} \right) \tag{5}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3.1339em;vertical-align:-1.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">arcsin</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">(</span></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8839em;"><span class="svg-align" style="top:-5em;"><span class="pstrut" style="height:5em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">ϕ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">ϕ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop">sin</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8719em;"><span style="top:-3.1208em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">Δ</span><span class="mord mathnormal">λ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span><span style="top:-3.8439em;"><span class="pstrut" style="height:5em;"></span><span class="hide-tail" style="min-width:1.02em;height:3.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="3.08em" viewBox="0 0 400000 3240" preserveAspectRatio="xMinYMin slice"><path d="M473,2793
 c339.3,-1799.3,509.3,-2700,510,-2702 l0 -0
 c3.3,-7.3,9.3,-11,18,-11 H400000v40H1017.7
 s-90.5,478,-276.2,1466c-185.7,988,-279.5,1483,-281.5,1485c-2,6,-10,9,-24,9
 c-8,0,-12,-0.7,-12,-2c0,-1.3,-5.3,-32,-16,-92c-50.7,-293.3,-119.7,-693.3,-207,-1200
 c0,-1.3,-5.3,8.7,-16,30c-10.7,21.3,-21.3,42.7,-32,64s-16,33,-16,33s-26,-26,-26,-26
 s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,104,
-606zM1001 80h400000v40H1017.7z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1561em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:3.1339em;vertical-align:-1.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">5</span></span><span class="mord">)</span></span></span></span></span></span>
-    </div>
+606zM1001 80h400000v40H1017.7z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1561em;"><span></span></span></span></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size4">)</span></span></span></span><span class="katex-tag"><span class="katex-strut" style="height:3.1339em;vertical-align:-1.25em;"></span><span class="mord text"><span class="mord">(</span><span class="mord"><span class="mord">5</span></span><span class="mord">)</span></span></span></span></span></span></div>
     <p>
       Para o tráfego viário, o sistema decodifica representações vetoriais compactadas de trajetos reais fornecidos pelo OpenStreetMap e pelo motor de roteamento Valhalla. Cada trecho de deslocamento (<code>transitToNext</code>) oferece três alternativas concorrentes: transporte público oficial (com nome da linha, cor, sentido e estações intermediárias), carro por aplicativo (com estimativa de corrida e tempo) e rota a pé (com distância, tempo e queima calórica estimada).
     </p>
 
-    <h2 class="abnt-section">3.4 Protocolo de Execução com Custo Zero e Reprodutibilidade</h2>
+    <h2 class="abnt-section" id="secao-3-4">3.4 Protocolo de Execução com Custo Zero e Reprodutibilidade</h2>
     <p>
       Em conformidade com a exigência de gratuidade e ampla reprodutibilidade técnica:
     </p>
@@ -758,9 +1088,9 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
   <!-- 8. RESULTADOS E AVALIAÇÃO EXPERIMENTAL                                    -->
   <!-- ========================================================================= -->
   <div class="page-break">
-    <h1 class="abnt-section">4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL</h1>
+    <h1 class="abnt-section" id="secao-4">4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL</h1>
 
-    <h2 class="abnt-section">4.1 Bateria de Testes Automatizados</h2>
+    <h2 class="abnt-section" id="secao-4-1">4.1 Bateria de Testes Automatizados</h2>
     <p>
       A avaliação empírica do Travecto foi conduzida através da execução da suíte formal de testes automatizados (<code>packages/backend/test/travecto.test.ts</code>) sobre o motor de execução nativo <em>Node.js Test Runner</em>. A bateria avalia rigorosamente a integridade matemática, semântica e funcional do software ao longo de <strong>14 cenários de teste automatizados</strong>.
     </p>
@@ -867,12 +1197,12 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
     </table>
     <div class="table-source">Fonte: Execução da suíte de testes em Node.js v22.10.2 (2026).</div>
 
-    <h2 class="abnt-section">4.2 Métricas de Latência e Desempenho</h2>
+    <h2 class="abnt-section" id="secao-4-2">4.2 Métricas de Latência e Desempenho</h2>
     <p>
       O tempo médio total de execução observado para a sintetização completa de um itinerário de múltiplos dias pelo orquestrador LangGraph foi de <strong>~23,2 ms</strong> em regime de execução compilada, representando um desempenho ordens de magnitude superior aos tempos de resposta de grandes provedores de nuvem (que oscilam usualmente entre 2.000 ms e 6.000 ms).
     </p>
 
-    <h2 class="abnt-section">4.3 Casos Principais: Tóquio, Nova York e Barcelona</h2>
+    <h2 class="abnt-section" id="secao-4-3">4.3 Casos Principais: Tóquio, Nova York e Barcelona</h2>
     <p>
       A generalização do modelo foi avaliada em metrópoles com características de transporte radicalmente distintas:
     </p>
@@ -886,7 +1216,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
       c) <strong>Barcelona (Espanha)</strong>: Adaptação de linguagem gastronômica (substituindo termos como <em>Ryokan</em> por <em>Hotéis 5★ & Tapas de Autor</em>), integrando o Bairro Gótico e a Sagrada Família com coordenadas reais.
     </p>
 
-    <h2 class="abnt-section">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</h2>
+    <h2 class="abnt-section" id="secao-4-4">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</h2>
     <p>
       O teste 14 submeteu a arquitetura a dados propositalmente corrompidos:
     </p>
@@ -906,7 +1236,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
     <!-- ========================================================================= -->
     <!-- 9. DISCUSSÃO E LIMITAÇÕES                                                 -->
     <!-- ========================================================================= -->
-    <h1 class="abnt-section">5 DISCUSSÃO E LIMITAÇÕES</h1>
+    <h1 class="abnt-section" id="secao-5">5 DISCUSSÃO E LIMITAÇÕES</h1>
 
     <h2 class="abnt-section">5.1 Análise Crítica dos Resultados</h2>
     <p>
@@ -930,7 +1260,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
     <!-- ========================================================================= -->
     <!-- 10. CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS                              -->
     <!-- ========================================================================= -->
-    <h1 class="abnt-section">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</h1>
+    <h1 class="abnt-section" id="secao-6">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</h1>
     <p>
       Este trabalho apresentou a concepção e validação do <strong>Travecto</strong>, uma solução de software completa que alia <em>Clean Architecture</em>, orquestração por grafos de estados com o <strong>LangGraph</strong>, busca semântica em memória e ferramentas em tempo real com o <strong>Model Context Protocol (MCP)</strong>.
     </p>
@@ -946,7 +1276,7 @@ s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,1
   <!-- 11. REFERÊNCIAS ABNT NBR 6023                                             -->
   <!-- ========================================================================= -->
   <div class="page-break">
-    <h1 class="abnt-section">REFERÊNCIAS</h1>
+    <div class="page-break"><h1 class="abnt-section" id="secao-referencias">REFERÊNCIAS</h1>
 
     <div class="reference-item">
       ANTHROPIC. <strong>Model Context Protocol (MCP) Specification</strong>: An open standard for connecting AI models to external tools and data sources. São Francisco: Anthropic PBC, 2024. Disponível em: &lt;https://modelcontextprotocol.io/&gt;. Acesso em: 26 nov. 2026.

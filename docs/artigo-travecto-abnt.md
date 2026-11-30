@@ -28,6 +28,37 @@ Personalized travel itinerary planning presents intricate computational challeng
 
 ---
 
+### SUMÁRIO
+
+| Seção | Página |
+| :--- | :---: |
+| [**1 INTRODUÇÃO**](#1-introdução) | **6** |
+| [1.1 Delimitação do Problema e Motivação](#11-delimitação-do-problema-e-motivação) | 6 |
+| [1.2 Objetivos do Trabalho](#12-objetivos-do-trabalho) | 7 |
+| [1.3 Escopo e Justificativa Tecnológica](#13-escopo-e-justificativa-tecnológica) | 7 |
+| [**2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS**](#2-fundamentação-teórica-e-trabalhos-relacionados) | **8** |
+| [2.1 Orquestração Baseada em Grafos de Estado vs. Cadeias Lineares](#21-orquestração-baseada-em-grafos-de-estado-vs-cadeias-lineares) | 8 |
+| [2.2 Recuperação Aumentada por Geração (RAG) e Grounding Semântico](#22-recuperação-aumentada-por-geração-rag-e-grounding-semântico) | 8 |
+| [2.3 Model Context Protocol (MCP)](#23-model-context-protocol-mcp) | 9 |
+| [2.4 Clean Architecture em Sistemas com Agentes de IA](#24-clean-architecture-aplicada-a-sistemas-agênticos) | 9 |
+| [2.5 Comparativo com Trabalhos Correlatos](#25-análise-comparativa-com-trabalhos-correlatos) | 10 |
+| [**3 MÉTODO E ARQUITETURA DA SOLUÇÃO**](#3-método-e-arquitetura-da-solução) | **11** |
+| [3.1 Estrutura em Camadas do Travecto](#31-estrutura-em-camadas-do-travecto) | 11 |
+| [3.2 O Grafo de Decisão em Quatro Nós](#32-o-grafo-de-decisão-em-quatro-nós) | 11 |
+| [3.3 Modelagem Espacial e Cálculo de Distâncias](#33-modelagem-espacial-e-cálculo-de-distâncias) | 12 |
+| [3.4 Protocolo de Execução 100% Gratuita e Reprodutível](#34-protocolo-de-execução-100-gratuita-e-reprodutível) | 12 |
+| [**4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL**](#4-resultados-e-avaliação-experimental) | **14** |
+| [4.1 Bateria de Testes Automatizados](#41-bateria-de-testes-automatizados) | 14 |
+| [4.2 Métricas de Latência e Desempenho](#42-métricas-de-latência-e-desempenho) | 15 |
+| [4.3 Casos Principais: Tóquio, Nova York e Barcelona](#43-casos-principais-tóquio-nova-york-e-barcelona) | 16 |
+| [4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)](#44-cenário-adversarial-de-quebra-break-ui--hardening) | 16 |
+| [**5 DISCUSSÃO E LIMITAÇÕES**](#5-discussão-e-limitações) | **17** |
+| [**6 CONCLUSÃO E TRABALHOS FUTUROS**](#6-conclusão-e-trabalhos-futuros) | **17** |
+| [**REFERÊNCIAS**](#referências) | **19** |
+| [**APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA**](#apêndice-a--guia-de-reprodução-experimental-gratuita) | **19** |
+
+---
+
 ## 1 INTRODUÇÃO
 
 O planejamento de itinerários de turismo urbano constitui um problema combinatório clássico que transcende a mera recomendação de pontos de interesse (POIs). Trata-se de uma extensão do Problema do Caixeiro Viajante com Janelas de Tempo e Múltiplos Modais de Transporte (*Multi-Objective Time-Dependent Traveling Salesperson Problem*), no qual se busca maximizar o valor cultural e a satisfação do viajante enquanto se minimizam custos monetários, tempos de transbordo e esforço físico de caminhada (NURSAID et al., 2020).

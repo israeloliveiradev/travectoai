@@ -29,6 +29,7 @@
   "license": "MIT",
   "devDependencies": {
     "concurrently": "^9.1.0",
-    "katex": "^0.19.1"
+    "katex": "^0.19.1",
+    "pdf-parse": "^2.4.5"
   }
 }
