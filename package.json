@@ -30,6 +30,7 @@
   "devDependencies": {
     "concurrently": "^9.1.0",
     "katex": "^0.19.1",
+    "marked": "^18.4.0",
     "pdf-parse": "^2.4.5"
   }
 }

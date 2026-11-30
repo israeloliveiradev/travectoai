@@ -309,12 +309,6 @@ Como trabalhos futuros, propõe-se a integração de modelos neurais de embeddin
 
 ANTHROPIC. **Model Context Protocol (MCP) Specification**: An open standard for connecting AI models to external tools and data sources. São Francisco: Anthropic PBC, 2024. Disponível em: <https://modelcontextprotocol.io/>. Acesso em: 26 nov. 2026.
 
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 6022**: Informação e documentação — Artigo em publicação periódica técnica e/ou científica — Apresentação. Rio de Janeiro: ABNT, 2018.
-
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 6023**: Informação e documentação — Referências — Elaboração. Rio de Janeiro: ABNT, 2018.
-
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **NBR 10520**: Informação e documentação — Citações em documentos — Apresentação. Rio de Janeiro: ABNT, 2023.
-
 CHASE, Harrison. **LangGraph: Building Language Agents as Graphs**. São Francisco: LangChain Inc., 2024. Disponível em: <https://github.com/langchain-ai/langgraph>. Acesso em: 26 nov. 2026.
 
 JI, Ziwei et al. Survey of hallucination in natural language generation. **ACM Computing Surveys**, Nova York, v. 55, n. 12, p. 1-38, 2023. DOI: 10.1145/3571730.
