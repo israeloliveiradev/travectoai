@@ -108,14 +108,84 @@ const INITIAL_TRIPS: TripItem[] = [
   },
 ];
 
+const STORAGE_KEY_DASHBOARD_TRIPS = 'travecto_dashboard_trips';
+
+function getStoredTrips(): TripItem[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_DASHBOARD_TRIPS);
+    return raw ? (JSON.parse(raw) as TripItem[]) : INITIAL_TRIPS;
+  } catch {
+    return INITIAL_TRIPS;
+  }
+}
+
+function saveStoredTrips(trips: TripItem[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY_DASHBOARD_TRIPS, JSON.stringify(trips));
+  } catch (err) {
+    console.error('Failed to save trips to localStorage', err);
+  }
+}
+
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'past' | 'drafts'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'date' | 'days' | 'stops'>('date');
-  const [trips, setTrips] = useState<TripItem[]>(INITIAL_TRIPS);
+  const [trips, setTrips] = useState<TripItem[]>(getStoredTrips);
   const [deleteTarget, setDeleteTarget] = useState<TripItem | null>(null);
+  const [editTarget, setEditTarget] = useState<TripItem | null>(null);
+  const [editForm, setEditForm] = useState<{
+    title: string;
+    status: 'upcoming' | 'past' | 'drafts';
+    dateRange: string;
+    days: number;
+    budgetValue: string;
+  }>({
+    title: '',
+    status: 'upcoming',
+    dateRange: '',
+    days: 7,
+    budgetValue: '',
+  });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const handleOpenEdit = (trip: TripItem) => {
+    setEditTarget(trip);
+    setEditForm({
+      title: trip.title,
+      status: trip.status,
+      dateRange: trip.dateRange,
+      days: trip.days,
+      budgetValue: trip.budgetValue,
+    });
+  };
+
+  const handleSaveEdit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editTarget) return;
+
+    setTrips((prev) => {
+      const updated = prev.map((t) => {
+        if (t.id === editTarget.id) {
+          return {
+            ...t,
+            title: editForm.title.trim() || t.title,
+            status: editForm.status,
+            dateRange: editForm.dateRange.trim() || t.dateRange,
+            days: editForm.days > 0 ? editForm.days : t.days,
+            budgetValue: editForm.budgetValue.trim() || t.budgetValue,
+          };
+        }
+        return t;
+      });
+      saveStoredTrips(updated);
+      return updated;
+    });
+
+    showToast(`Roteiro "${editForm.title || editTarget.title}" atualizado com sucesso!`);
+    setEditTarget(null);
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -171,7 +241,11 @@ export const DashboardPage: React.FC = () => {
       isDateBadgePulse: false,
       status: 'upcoming',
     };
-    setTrips((prev) => [newTrip, ...prev]);
+    setTrips((prev) => {
+      const updated = [newTrip, ...prev];
+      saveStoredTrips(updated);
+      return updated;
+    });
     showToast(`Roteiro "${targetTrip.title}" duplicado com sucesso!`);
   };
 
@@ -187,10 +261,21 @@ export const DashboardPage: React.FC = () => {
   // Confirm delete
   const handleDeleteConfirm = () => {
     if (deleteTarget) {
-      setTrips((prev) => prev.filter((t) => t.id !== deleteTarget.id));
+      setTrips((prev) => {
+        const updated = prev.filter((t) => t.id !== deleteTarget.id);
+        saveStoredTrips(updated);
+        return updated;
+      });
       showToast(`Roteiro "${deleteTarget.title}" excluído.`);
       setDeleteTarget(null);
     }
+  };
+
+  // Restore initial demo trips
+  const handleResetToDemoTrips = () => {
+    saveStoredTrips(INITIAL_TRIPS);
+    setTrips(INITIAL_TRIPS);
+    showToast('Roteiros de demonstração restaurados.');
   };
 
   return (
@@ -415,9 +500,16 @@ export const DashboardPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate('/app/nova')}
-                      className="mt-4 bg-primary text-on-primary px-4 py-2 rounded-lg font-headline-sm text-headline-sm shadow-sm"
+                      className="mt-4 bg-primary text-on-primary px-4 py-2 rounded-lg font-headline-sm text-headline-sm shadow-sm hover:bg-primary/90 transition-colors"
                     >
                       Planejar Nova Viagem
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleResetToDemoTrips}
+                      className="mt-2 text-primary hover:underline text-sm font-headline-sm cursor-pointer"
+                    >
+                      Restaurar roteiros de demonstração
                     </button>
                   </div>
                 ) : (
@@ -523,7 +615,7 @@ export const DashboardPage: React.FC = () => {
                           <div className="pt-space-xs flex items-center justify-between gap-space-xs border-t border-surface-container">
                             <button
                               type="button"
-                              onClick={() => navigate('/app/viagens/tokyo-day-01')}
+                              onClick={() => navigate(trip.id === 'tokyo-kyoto' ? '/app/viagens/tokyo-day-01' : `/app/viagens/${trip.id}`)}
                               className={`flex-1 font-headline-sm text-headline-sm py-2 px-space-base rounded-md flex items-center justify-center gap-space-xs shadow-sm transition-colors cursor-pointer ${
                                 trip.primaryActionClass || 'bg-primary text-on-primary hover:bg-primary/90'
                               }`}
@@ -534,6 +626,14 @@ export const DashboardPage: React.FC = () => {
                               </span>
                             </button>
                             <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenEdit(trip)}
+                                className="p-2 rounded-md hover:bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+                                title="Editar Roteiro"
+                              >
+                                <span className="material-symbols-outlined text-lg">edit</span>
+                              </button>
                               <button
                                 type="button"
                                 onClick={() => handleDuplicateTrip(trip)}
@@ -691,6 +791,110 @@ export const DashboardPage: React.FC = () => {
         <div className="fixed bottom-6 right-6 z-[100] bg-inverse-surface text-inverse-on-surface px-space-md py-space-sm rounded-xl shadow-2xl flex items-center gap-space-sm border border-surface-container animate-in slide-in-from-bottom-5 duration-200">
           <span className="material-symbols-outlined text-secondary text-xl">check_circle</span>
           <span className="font-body-md text-body-md font-medium">{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Modal de Edição de Roteiro */}
+      {editTarget && (
+        <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm flex items-center justify-center p-space-base">
+          <div className="bg-surface-container-lowest p-space-lg rounded-2xl shadow-2xl max-w-lg w-full flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-200 border border-surface-container">
+            <div className="flex items-center justify-between pb-space-xs border-b border-surface-container">
+              <div className="flex items-center gap-space-xs text-primary">
+                <span className="material-symbols-outlined text-2xl">edit_note</span>
+                <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
+                  Editar Roteiro
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditTarget(null)}
+                className="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-lg">close</span>
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEdit} className="flex flex-col gap-space-md">
+              <div className="flex flex-col gap-1">
+                <label className="text-xs font-semibold text-on-surface-variant">Título do Roteiro</label>
+                <input
+                  type="text"
+                  value={editForm.title}
+                  onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
+                  className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs font-semibold text-on-surface-variant">Status</label>
+                  <select
+                    value={editForm.status}
+                    onChange={(e) => setEditForm({ ...editForm, status: e.target.value as any })}
+                    className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+                  >
+                    <option value="upcoming">Próxima Viagem</option>
+                    <option value="past">Concluída</option>
+                    <option value="drafts">Rascunho</option>
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs font-semibold text-on-surface-variant">Duração (Diárias)</label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="60"
+                    value={editForm.days}
+                    onChange={(e) => setEditForm({ ...editForm, days: parseInt(e.target.value, 10) || 1 })}
+                    className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs font-semibold text-on-surface-variant">Período / Datas</label>
+                  <input
+                    type="text"
+                    value={editForm.dateRange}
+                    onChange={(e) => setEditForm({ ...editForm, dateRange: e.target.value })}
+                    placeholder="Ex: 15 a 21 de Novembro"
+                    className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs font-semibold text-on-surface-variant">Orçamento Estimado</label>
+                  <input
+                    type="text"
+                    value={editForm.budgetValue}
+                    onChange={(e) => setEditForm({ ...editForm, budgetValue: e.target.value })}
+                    placeholder="Ex: R$ 5.950"
+                    className="w-full bg-surface-container-low border border-surface-container rounded-lg px-space-sm py-2 text-on-surface font-body-md focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-space-sm pt-space-sm border-t border-surface-container">
+                <button
+                  type="button"
+                  onClick={() => setEditTarget(null)}
+                  className="px-space-base py-2 rounded-lg text-on-surface-variant hover:bg-surface-container font-body-md text-body-md transition-colors cursor-pointer"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="px-space-lg py-2 rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm hover:bg-primary/90 transition-colors cursor-pointer shadow-sm flex items-center gap-1"
+                >
+                  <span className="material-symbols-outlined text-base">save</span>
+                  <span>Salvar Alterações</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
 
