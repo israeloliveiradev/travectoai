@@ -171,6 +171,18 @@ export function AppLayout() {
             </nav>
           </div>
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setInspector({ isOpen: true, source: 'pointer' })}
+              className="pressable flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent transition-colors hover:border-accent hover:bg-accent/20"
+              title="Abrir Inspetor Técnico Dev / Modo Banca (Ctrl + K)"
+            >
+              <SquareTerminal className="h-3.5 w-3.5" aria-hidden />
+              <span>Inspetor Técnico</span>
+              <span className="hidden md:inline rounded bg-accent/20 px-1 font-mono text-[10px] uppercase">
+                {SHORTCUT_LABEL}
+              </span>
+            </button>
             {showsNewTripButton && (
               <Button size="sm" variant="primary" onClick={() => navigate('/app/nova')}>
                 <Plus className="h-3.5 w-3.5" aria-hidden />

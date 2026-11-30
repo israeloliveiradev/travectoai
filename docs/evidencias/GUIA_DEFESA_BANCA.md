@@ -123,9 +123,9 @@ A apresentação do projeto foi estruturada para pontuar na nota máxima em cada
 ````carousel
 ![Aba Execução: Latência dos 4 Nós do LangGraph](img/06_inspector_execucao.png)
 <!-- slide -->
-![Aba RAG: Busca Semântica Vetorial e Citações](img/07_inspector_rag.png)
+![Aba RAG: Busca Semântica Vetorial, Citações e Atualização Dinâmica](img/10_inspector_rag_novo.png)
 <!-- slide -->
-![Aba MCP: Ferramentas de Clima e Câmbio JSON-RPC](img/08_inspector_mcp.png)
+![Aba MCP: Padrão Anthropic, Previsão Climática e Câmbio JSON-RPC](img/11_inspector_mcp_novo.png)
 <!-- slide -->
 ![Aba Arquitetura: Clean Architecture e Contratos Zod](img/09_inspector_arquitetura.png)
 ````
@@ -134,15 +134,17 @@ A apresentação do projeto foi estruturada para pontuar na nota máxima em cada
 1. **Aba Execução (LangGraph StateGraph)**:
    - Exibir a tabela de latências: `collect_preferences` (1,8 ms) $\to$ `retrieve_context` (3,4 ms) $\to$ `call_mcp_tools` (11,2 ms) $\to$ `synthesize_itinerary` (6,8 ms) $\to$ **Ciclo completo em ~23,2 ms**;
 2. **Aba RAG (Travecto Vector Engine)**:
-   - Fatiamento em memória de 6 guias locais em 37 chunks;
-   - Realizar uma busca de teste (ex.: *"mercado de peixes e comida de rua"*);
-   - Demonstrar a Similaridade de Cosseno computada via fórmula matemática:
+   - **Onde estão os arquivos**: `packages/backend/src/infrastructure/rag/default-travel-guides.ts` e `travecto-vector-engine.ts`;
+   - **Como demonstrar**: Clicar no atalho de 1 clique `[🚅 Tóquio: Bagagem Shinkansen]`;
+   - **Explicar a matemática**: Fatiamento recursivo em 37 chunks (600 caracteres, 120 de overlap) e cálculo da Similaridade de Cosseno:
      $$\text{Sim}(\vec{q}, \vec{d}) = \frac{\sum_{i=1}^n q_i d_i}{\sqrt{\sum_{i=1}^n q_i^2}\sqrt{\sum_{i=1}^n d_i^2}}$$
-   - Exibir a pontuação numérica (ex.: `score: 0.84`) e o selo **Dica Local** gerado;
-3. **Aba MCP (Model Context Protocol)**:
-   - Demonstrar as ferramentas ativas: `weather_forecast_tool` e `currency_exchange_tool`;
-   - Executar uma conversão ao vivo (ex.: R$ 12.000 para JPY com IOF de 1,1% e spread bancário);
-   - Exibir o payload JSON-RPC de retorno garantido pelo esquema formal.
+   - **Exibir o selo gerado**: Mostrar como o fragmento recuperado alimenta a parada do roteiro com o selo dourado **"Dica Local"**;
+   - **Demonstrar atualização ao vivo**: Clicar no botão `[⚡ + Florianópolis ao vivo]` para provar que a base é dinâmica — a banca verá os guias subirem de 6 para 7 e os chunks de 37 para 40 em tempo real!
+3. **Aba MCP (Model Context Protocol — Padrão Anthropic)**:
+   - **Onde estão os arquivos**: `packages/backend/src/infrastructure/mcp/mcp-server.ts`, `weather-forecast.tool.ts` e `currency-exchange.tool.ts`;
+   - **Por que usamos**: LLMs alucinam taxas de câmbio e não possuem dados climáticos sazonais precisos. O MCP delega essas tarefas para ferramentas determinísticas;
+   - **Como demonstrar**: Clicar no atalho `[💴 Câmbio R$ 10.000 → Ienes (JPY)]` ou `[🇯🇵 Clima em Tóquio (Outono)]`;
+   - **Exibir o resultado**: Mostrar o card visual formatado para o usuário e abrir a opção *"Ver payload JSON-RPC oficial"* para provar conformidade com a especificação da Anthropic.
 
 ---
 

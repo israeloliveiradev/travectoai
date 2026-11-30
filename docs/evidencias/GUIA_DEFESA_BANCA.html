@@ -359,11 +359,11 @@
             <img src="img/06_inspector_execucao.png" alt="Aba Execução: Latência dos 4 Nós do LangGraph">
             <div class="gallery-caption">Aba Execução: Latência dos 4 Nós do LangGraph</div>
           </div><div class="gallery-item">
-            <img src="img/07_inspector_rag.png" alt="Aba RAG: Busca Semântica Vetorial e Citações">
-            <div class="gallery-caption">Aba RAG: Busca Semântica Vetorial e Citações</div>
+            <img src="img/10_inspector_rag_novo.png" alt="Aba RAG: Busca Semântica Vetorial, Citações e Atualização Dinâmica">
+            <div class="gallery-caption">Aba RAG: Busca Semântica Vetorial, Citações e Atualização Dinâmica</div>
           </div><div class="gallery-item">
-            <img src="img/08_inspector_mcp.png" alt="Aba MCP: Ferramentas de Clima e Câmbio JSON-RPC">
-            <div class="gallery-caption">Aba MCP: Ferramentas de Clima e Câmbio JSON-RPC</div>
+            <img src="img/11_inspector_mcp_novo.png" alt="Aba MCP: Padrão Anthropic, Previsão Climática e Câmbio JSON-RPC">
+            <div class="gallery-caption">Aba MCP: Padrão Anthropic, Previsão Climática e Câmbio JSON-RPC</div>
           </div><div class="gallery-item">
             <img src="img/09_inspector_arquitetura.png" alt="Aba Arquitetura: Clean Architecture e Contratos Zod">
             <div class="gallery-caption">Aba Arquitetura: Clean Architecture e Contratos Zod</div>
@@ -375,9 +375,9 @@
 </ul>
 </li>
 <li><strong>Aba RAG (Travecto Vector Engine)</strong>:<ul>
-<li>Fatiamento em memória de 6 guias locais em 37 chunks;</li>
-<li>Realizar uma busca de teste (ex.: <em>&quot;mercado de peixes e comida de rua&quot;</em>);</li>
-<li>Demonstrar a Similaridade de Cosseno computada via fórmula matemática:
+<li><strong>Onde estão os arquivos</strong>: <code>packages/backend/src/infrastructure/rag/default-travel-guides.ts</code> e <code>travecto-vector-engine.ts</code>;</li>
+<li><strong>Como demonstrar</strong>: Clicar no atalho de 1 clique <code>[🚅 Tóquio: Bagagem Shinkansen]</code>;</li>
+<li><strong>Explicar a matemática</strong>: Fatiamento recursivo em 37 chunks (600 caracteres, 120 de overlap) e cálculo da Similaridade de Cosseno:
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Sim</mtext><mo stretchy="false">(</mo><mover accent="true"><mi>q</mi><mo>⃗</mo></mover><mo separator="true">,</mo><mover accent="true"><mi>d</mi><mo>⃗</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>q</mi><mi>i</mi></msub><msub><mi>d</mi><mi>i</mi></msub></mrow><mrow><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>q</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Sim}(\vec{q}, \vec{d}) = \frac{\sum_{i=1}^n q_i d_i}{\sqrt{\sum_{i=1}^n q_i^2}\sqrt{\sum_{i=1}^n d_i^2}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.2274em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Sim</span></span><span class="mopen">(</span><span class="mord katex-accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.714em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1522em;"><span class="katex-overlay" style="height:0.714em;width:0.471em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.471em" height="0.714em" style="width:0.471em" viewBox="0 0 471 714" preserveAspectRatio="xMinYMin"><path d="M377 20c0-5.333 1.833-10 5.5-14S391 0 397 0c4.667 0 8.667 1.667 12 5
 3.333 2.667 6.667 9 10 19 6.667 24.667 20.333 43.667 41 57 7.333 4.667 11
 10.667 11 18 0 6-1 10-3 12s-6.667 5-14 9c-28.667 14.667-53.667 35.667-75 63
@@ -411,13 +411,15 @@ c-22.3,46.7,-33.8,70.3,-34.5,71c-4.7,4.7,-12.3,7,-23,7s-12,-1,-12,-1
 s-109,-253,-109,-253c-72.7,-168,-109.3,-252,-110,-252c-10.7,8,-22,16.7,-34,26
 c-22,17.3,-33.3,26,-34,26s-26,-26,-26,-26s76,-59,76,-59s76,-60,76,-60z
 M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3027em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.6897em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.13em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></li>
-<li>Exibir a pontuação numérica (ex.: <code>score: 0.84</code>) e o selo <strong>Dica Local</strong> gerado;</li>
+<li><strong>Exibir o selo gerado</strong>: Mostrar como o fragmento recuperado alimenta a parada do roteiro com o selo dourado <strong>&quot;Dica Local&quot;</strong>;</li>
+<li><strong>Demonstrar atualização ao vivo</strong>: Clicar no botão <code>[⚡ + Florianópolis ao vivo]</code> para provar que a base é dinâmica — a banca verá os guias subirem de 6 para 7 e os chunks de 37 para 40 em tempo real!</li>
 </ul>
 </li>
-<li><strong>Aba MCP (Model Context Protocol)</strong>:<ul>
-<li>Demonstrar as ferramentas ativas: <code>weather_forecast_tool</code> e <code>currency_exchange_tool</code>;</li>
-<li>Executar uma conversão ao vivo (ex.: R$ 12.000 para JPY com IOF de 1,1% e spread bancário);</li>
-<li>Exibir o payload JSON-RPC de retorno garantido pelo esquema formal.</li>
+<li><strong>Aba MCP (Model Context Protocol — Padrão Anthropic)</strong>:<ul>
+<li><strong>Onde estão os arquivos</strong>: <code>packages/backend/src/infrastructure/mcp/mcp-server.ts</code>, <code>weather-forecast.tool.ts</code> e <code>currency-exchange.tool.ts</code>;</li>
+<li><strong>Por que usamos</strong>: LLMs alucinam taxas de câmbio e não possuem dados climáticos sazonais precisos. O MCP delega essas tarefas para ferramentas determinísticas;</li>
+<li><strong>Como demonstrar</strong>: Clicar no atalho <code>[💴 Câmbio R$ 10.000 → Ienes (JPY)]</code> ou <code>[🇯🇵 Clima em Tóquio (Outono)]</code>;</li>
+<li><strong>Exibir o resultado</strong>: Mostrar o card visual formatado para o usuário e abrir a opção <em>&quot;Ver payload JSON-RPC oficial&quot;</em> para provar conformidade com a especificação da Anthropic.</li>
 </ul>
 </li>
 </ol>

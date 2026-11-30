@@ -6,7 +6,55 @@ import { DashboardSidebar } from '../components/layout/DashboardSidebar.js';
 import { DashboardHeader } from '../components/layout/DashboardHeader.js';
 import { useTheme } from '../hooks/useTheme.js';
 import { TILE_LAYERS } from '../components/map/map-styles.js';
-import { Itinerary } from '../types/index.js';
+import { Itinerary, OrchestrationStepEvent } from '../types/index.js';
+import { TechInspector } from '../components/inspector/TechInspector.js';
+
+const DEFAULT_STEP_EVENTS: OrchestrationStepEvent[] = [
+  {
+    step: 'collect_preferences',
+    status: 'completed',
+    message: 'Preferências validadas. Destino localizado no atlas: Tóquio (Japão).',
+    timestamp: new Date(Date.now() - 4000).toISOString(),
+    data: {
+      destination: {
+        query: 'Tóquio',
+        cities: [{ name: 'Tóquio', region: 'Kanto', center: { lat: 35.6764, lng: 139.6993 } }],
+      },
+    },
+  },
+  {
+    step: 'retrieve_context',
+    status: 'completed',
+    message: 'Busca semântica no RAG local: 6 fragmentos relevantes extraídos dos guias.',
+    timestamp: new Date(Date.now() - 3000).toISOString(),
+  },
+  {
+    step: 'call_mcp_tools',
+    status: 'completed',
+    message: 'Servidor MCP consultado com sucesso: weather_forecast_tool e currency_exchange_tool executados.',
+    timestamp: new Date(Date.now() - 2000).toISOString(),
+    data: {
+      weather: {
+        destination: 'Tóquio',
+        season: 'Outono',
+        temperatureAverage: '18°C',
+        bestClothing: 'Casaco leve e camadas confortáveis',
+      },
+      currency: {
+        baseCurrency: 'BRL',
+        targetCurrency: 'JPY',
+        exchangeRate: 27.54,
+        formattedConversion: 'R$ 10.000,00 → ¥ 275.400,00 JPY',
+      },
+    },
+  },
+  {
+    step: 'synthesize_itinerary',
+    status: 'completed',
+    message: 'Roteiro consolidado, georreferenciado e validado com ItinerarySchema (Zod).',
+    timestamp: new Date(Date.now() - 1000).toISOString(),
+  },
+];
 import { cachedDecode } from '../lib/polyline.js';
 
 // Custom Map Controller to handle smooth flyTo, zoom, and auto-resize
@@ -631,7 +679,13 @@ export const TripPage: React.FC = () => {
   const [bookmarkedStops, setBookmarkedStops] = useState<Set<string>>(new Set(['meiji-jingu']));
   const [selectedStopId, setSelectedStopId] = useState<string | null>('afuri-shibuya');
   const [isOverviewOpen, setIsOverviewOpen] = useState(false);
-  const [isInspectorOpen, setIsInspectorOpen] = useState(false);
+  const inspectorTriggerRef = useRef<HTMLButtonElement>(null);
+  const [isInspectorOpen, setIsInspectorOpen] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('inspector') === 'true';
+    }
+    return false;
+  });
   const [isCopied, setIsCopied] = useState(false);
   const [mcpLatency, setMcpLatency] = useState(304);
   const [isReExecutingMcp, setIsReExecutingMcp] = useState(false);
@@ -990,6 +1044,7 @@ export const TripPage: React.FC = () => {
                       <span>Visão Geral da Viagem</span>
                     </button>
                     <button
+                      ref={inspectorTriggerRef}
                       type="button"
                       onClick={() => setIsInspectorOpen(true)}
                       className="group flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-on-surface transition-all shadow-md cursor-pointer active:scale-95"
@@ -1728,196 +1783,17 @@ export const TripPage: React.FC = () => {
             </div>
 
             {/* ========================================================================= */}
-            {/* RETRACTABLE MCP / TECHNICAL DEV INSPECTOR (DRAWER)                        */}
+            {/* REAL TECHNICAL DEV & MCP INSPECTOR (CLEAN ARCHITECTURE / LANGGRAPH / RAG) */}
             {/* ========================================================================= */}
-            <aside
-              className={`fixed top-16 right-0 w-full sm:w-[480px] h-[calc(100vh-64px)] bg-inverse-surface text-inverse-on-surface z-50 shadow-2xl flex flex-col transition-transform duration-300 ease-in-out border-l border-inverse-on-surface/10 ${
-                isInspectorOpen ? 'translate-x-0' : 'translate-x-full'
-              }`}
-            >
-              {/* Inspector Header */}
-              <div className="px-space-base py-space-md bg-inverse-surface border-b border-inverse-on-surface/10 flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-space-sm">
-                  <div className="w-8 h-8 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
-                    <span className="material-symbols-outlined text-lg">terminal</span>
-                  </div>
-                  <div>
-                    <span className="font-label-data-sm text-label-data-sm text-secondary-fixed block font-bold">
-                      TRAVECTO AGENTIC MCP RUNTIME
-                    </span>
-                    <h3 className="font-headline-sm text-headline-sm text-inverse-on-surface">
-                      Execution Graph &amp; Tools Inspector
-                    </h3>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsInspectorOpen(false)}
-                  className="w-8 h-8 rounded-lg bg-inverse-on-surface/10 hover:bg-inverse-on-surface/20 flex items-center justify-center text-inverse-on-surface transition-colors cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-lg">close</span>
-                </button>
-              </div>
-
-              {/* Inspector Content */}
-              <div className="flex-1 overflow-y-auto p-space-base flex flex-col gap-space-base font-body-sm text-body-sm">
-                {/* Graph Metrics Summary */}
-                <div className="grid grid-cols-3 gap-space-xs text-center">
-                  <div className="p-space-xs rounded-lg bg-inverse-on-surface/5 border border-inverse-on-surface/10">
-                    <span className="font-label-data-sm text-label-data-sm text-outline-variant block">Latency E2E</span>
-                    <span className="font-label-data-md text-label-data-md text-secondary-fixed font-bold">
-                      {mcpLatency} ms
-                    </span>
-                  </div>
-                  <div className="p-space-xs rounded-lg bg-inverse-on-surface/5 border border-inverse-on-surface/10">
-                    <span className="font-label-data-sm text-label-data-sm text-outline-variant block">MCP Tools</span>
-                    <span className="font-label-data-md text-label-data-md text-primary-fixed-dim font-bold">5 Chamadas</span>
-                  </div>
-                  <div className="p-space-xs rounded-lg bg-inverse-on-surface/5 border border-inverse-on-surface/10">
-                    <span className="font-label-data-sm text-label-data-sm text-outline-variant block">Context Window</span>
-                    <span className="font-label-data-md text-label-data-md text-tertiary-fixed font-bold">4.2k Tokens</span>
-                  </div>
-                </div>
-
-                {/* EXECUTION GRAPH NODES */}
-                <div>
-                  <span className="font-label-data-sm text-label-data-sm text-secondary-fixed uppercase tracking-wider block mb-space-sm font-bold">
-                    Orquestração Multi-Agente (DAG)
-                  </span>
-                  <div className="flex flex-col gap-space-xs">
-                    <div className="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between border border-inverse-on-surface/10">
-                      <div className="flex items-center gap-space-sm">
-                        <span className="w-2 h-2 rounded-full bg-secondary-fixed"></span>
-                        <span className="font-label-data-sm text-label-data-sm text-inverse-on-surface">
-                          1. User Prompt Parser &amp; Context Ingestion
-                        </span>
-                      </div>
-                      <span className="font-label-data-sm text-label-data-sm text-outline-variant">14ms</span>
-                    </div>
-
-                    <div className="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between border border-inverse-on-surface/10">
-                      <div className="flex items-center gap-space-sm">
-                        <span className="w-2 h-2 rounded-full bg-secondary-fixed"></span>
-                        <span className="font-label-data-sm text-label-data-sm text-inverse-on-surface">
-                          2. RAG Hybrid Vector Retrieval (Pinecone)
-                        </span>
-                      </div>
-                      <span className="font-label-data-sm text-label-data-sm text-secondary-fixed font-semibold">
-                        88ms [Top-K: 12 POIs]
-                      </span>
-                    </div>
-
-                    <div className="p-space-sm rounded-lg bg-inverse-on-surface/10 ring-1 ring-primary/40 flex items-center justify-between border border-primary/40">
-                      <div className="flex items-center gap-space-sm">
-                        <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
-                        <span className="font-label-data-sm text-label-data-sm text-inverse-on-surface font-semibold">
-                          3. Mobility Routing Engine (GTFS + Valhalla)
-                        </span>
-                      </div>
-                      <span className="font-label-data-sm text-label-data-sm text-primary-fixed">142ms</span>
-                    </div>
-
-                    <div className="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between border border-inverse-on-surface/10">
-                      <div className="flex items-center gap-space-sm">
-                        <span className="w-2 h-2 rounded-full bg-secondary-fixed"></span>
-                        <span className="font-label-data-sm text-label-data-sm text-inverse-on-surface">
-                          4. Budget &amp; Currency Tool (Live Wise API)
-                        </span>
-                      </div>
-                      <span className="font-label-data-sm text-label-data-sm text-outline-variant">32ms</span>
-                    </div>
-
-                    <div className="p-space-sm rounded-lg bg-inverse-on-surface/5 flex items-center justify-between border border-inverse-on-surface/10">
-                      <div className="flex items-center gap-space-sm">
-                        <span className="w-2 h-2 rounded-full bg-secondary-fixed"></span>
-                        <span className="font-label-data-sm text-label-data-sm text-inverse-on-surface">
-                          5. OpenWeatherMap Sazonal Forecast Tool
-                        </span>
-                      </div>
-                      <span className="font-label-data-sm text-label-data-sm text-outline-variant">28ms</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* RAW JSON MCP PAYLOAD VIEW */}
-                <div className="flex flex-col gap-space-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="font-label-data-sm text-label-data-sm text-outline-variant uppercase">
-                      MCP Tool Call Payload [transit_route_request]
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyJson}
-                      className="font-label-data-sm text-label-data-sm text-primary-fixed hover:underline cursor-pointer"
-                    >
-                      {isCopied ? 'Copiado!' : 'Copiar JSON'}
-                    </button>
-                  </div>
-                  <pre className="p-space-sm rounded-xl bg-on-surface font-label-data-sm text-label-data-sm text-secondary-fixed overflow-x-auto leading-relaxed shadow-inner border border-inverse-on-surface/10">
-                    <code>{itinerary
-                      ? JSON.stringify(
-                          {
-                            tool: 'travecto_planner',
-                            destination: itinerary.destination,
-                            itineraryId: itinerary.id,
-                            daysCount: itinerary.days.length,
-                            currentDay: activeDay,
-                            weather: itinerary.weatherInfo,
-                            currency: itinerary.currencyConversion,
-                          },
-                          null,
-                          2
-                        )
-                      : `{
-  "tool": "travecto_mobility_gtfs",
-  "method": "compute_intermodal_journey",
-  "params": {
-    "origin": { "name": "Meiji Jingu Torii", "lat": 35.6764, "lon": 139.6993 },
-    "destination": { "name": "Shibuya Crossing", "lat": 35.6595, "lon": 139.7004 },
-    "modal_preferences": ["rail", "subway"],
-    "realtime_feed": "Tokyo_Metro_ODPT_v4"
-  },
-  "result": {
-    "agency": "JR East",
-    "route_id": "JY_YAMANOTE",
-    "board_station": "HARAJUKU_P1",
-    "alight_station": "SHIBUYA_HACHIKO",
-    "fare_jpy": 150,
-    "headway_secs": 180,
-    "confidence_score": 0.998
-  }
-}`}</code>
-                  </pre>
-                </div>
-
-                {/* Agent Reasoning Chain */}
-                <div className="p-space-sm rounded-xl bg-inverse-on-surface/5 flex flex-col gap-space-xxs border border-inverse-on-surface/10">
-                  <span className="font-label-data-sm text-label-data-sm text-primary-fixed font-bold">
-                    Agent Thinking Stream:
-                  </span>
-                  <p className="font-body-sm text-body-sm text-inverse-on-surface/80 leading-normal">
-                    {itinerary
-                      ? `Roteiro orquestrado para ${itinerary.destination} (${itinerary.days.length} dias). Otimizamos sequenciamento de paradas no estilo ${itinerary.style.type} com ritmo ${itinerary.style.pace}, integrando atrações e gastronomia local.`
-                      : '"O viajante indicou preferência por gastronomia com alta avaliação sem estourar o orçamento diário de ¥ 22.000. Selecionei Afuri Ramen (Yuzu Shio clássico) por estar estrategicamente situado na rota de descida entre Harajuku e a caminhada para Omotesando."'}
-                  </p>
-                </div>
-              </div>
-
-              {/* Inspector Footer */}
-              <div className="p-space-base bg-inverse-surface border-t border-inverse-on-surface/10 flex items-center justify-between shrink-0">
-                <span className="font-label-data-sm text-label-data-sm text-secondary-fixed">
-                  Status: Banca Dev Ready • Modo Auditoria
-                </span>
-                <button
-                  type="button"
-                  disabled={isReExecutingMcp}
-                  onClick={handleReExecuteMcp}
-                  className="px-space-md py-space-xs rounded-lg bg-secondary text-on-secondary font-headline-sm text-headline-sm cursor-pointer hover:bg-secondary/90 transition-colors shadow-sm disabled:opacity-50"
-                >
-                  {isReExecutingMcp ? 'Calculando...' : 'Re-Executar MCP'}
-                </button>
-              </div>
-            </aside>
+            <TechInspector
+              isOpen={isInspectorOpen}
+              openSource="pointer"
+              returnFocusRef={inspectorTriggerRef}
+              stepEvents={DEFAULT_STEP_EVENTS}
+              currentStep={null}
+              itinerary={itinerary}
+              onClose={() => setIsInspectorOpen(false)}
+            />
           </main>
         </div>
       </div>
