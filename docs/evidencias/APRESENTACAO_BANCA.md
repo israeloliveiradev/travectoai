@@ -3,6 +3,8 @@
 > **Projeto**: Travecto — Assistente Inteligente de Planejamento de Viagens Personalizadas  
 > **Arquitetura**: Clean Architecture (4 Camadas) + LangGraph StateGraph + Vector RAG + Model Context Protocol (MCP)  
 > **Tempo de Apresentação Estimado**: 25 minutos  
+> **Endpoints Ativos**: Backend em `http://localhost:3002` (Health: `/api/health`) | Frontend em `http://localhost:5173`  
+> **Artigo Acadêmico Completo**: [docs/artigo-travecto-abnt.md](../artigo-travecto-abnt.md) (Normas ABNT)  
 
 ---
 
@@ -178,10 +180,24 @@ Trecho de uma resposta real, reduzido a uma atividade: o almoço do Dia 1 e o de
 
 ## 4. Checklist de Demonstração ao Vivo (Live Demo - 25 Minutos)
 
-- [ ] **00:00 - 04:00**: Contextualização do Travecto, motivação acadêmica e a página inicial (prévia interativa de um dia real em Tóquio).
-- [ ] **04:00 - 08:00**: Isolamento de camadas (Domain, Application, Infrastructure, Presentation) e o contrato `ItinerarySchema` (Zod).
-- [ ] **08:00 - 14:00**: Entrar com a conta de demonstração (`ana@travecto.app` / `viajar2026`), criar a viagem sugerida para Tóquio e, com Ctrl/⌘ + K, acompanhar os 4 nós do LangGraph e os eventos SSE no inspetor.
-- [ ] **14:00 - 17:00**: Abrir um trecho de metrô: estação de embarque, sentido, paradas, desembarque, tarifa e o percurso real da linha no mapa. Explicar as rotas pré-calculadas (Valhalla e OpenStreetMap) e o limite dos horários estimados pela frequência.
-- [ ] **17:00 - 20:00**: Aba RAG: consulta semântica ao vivo e indexação de um novo guia em Markdown.
-- [ ] **20:00 - 22:00**: Aba MCP: execução manual de `weather_forecast_tool` e `currency_exchange_tool`.
-- [ ] **22:00 - 25:00**: Roteiro extremo (break-ui), testes automatizados, conclusão e arguição da banca.
+- [ ] **00:00 - 04:00**: Contextualização do Travecto, motivação acadêmica e a página inicial com dados reais de transporte e turismo (vetor de marca SVG local e design responsivo).
+- [ ] **04:00 - 07:00**: Arquitetura em 4 Camadas (Domain com Value Objects ricos, Application com Casos de Uso, Infrastructure com LangGraph/MCP/RAG e Presentation com Express e React).
+- [ ] **07:00 - 12:00**: Criação de Roteiro Dinâmico (`/app/nova`):
+  - Demonstrar seleção real de datas de início e fim com cálculo automático e sincronizado de duração em dias;
+  - Testar geração de roteiro para qualquer destino global (e.g., Nova York, Barcelona ou Tóquio);
+  - Exibir os 4 nós do LangGraph (`collect_preferences` → `retrieve_context` → `call_mcp_tools` → `synthesize_itinerary`) e a progressão dos agentes.
+- [ ] **12:00 - 16:00**: Workspace Roteiro & Mapa Interativo (`/app/viagens/:id`):
+  - Linhas de metrô, paradas ordenadas e rotas nas ruas sem sobreposição visual (mapa com isolamento z-index e modais com `z-[1050]`);
+  - Clima sazonal contextual, câmbio ao vivo e checklist de vestimenta;
+  - Alternância de modais (trânsito, carro por app, caminhada a pé) com métricas de tempo e calorias.
+- [ ] **16:00 - 19:00**: Gerenciamento de Roteiros no Dashboard (`/app`):
+  - Persistência em `localStorage` (`travecto_dashboard_trips`);
+  - Ações completas de CRUD: edição de título, orçamentos e dias, duplicação e exclusão com diálogo de confirmação.
+- [ ] **19:00 - 22:00**: Inspetor Técnico (Ctrl/⌘ + K):
+  - **Aba Execução**: Latências individuais de cada nó (~23 ms total), árvore de raciocínio do agente e cópia do JSON completo;
+  - **Aba RAG**: Busca semântica vetorial (TF-IDF + cosseno) e citação de fragmentos de guias locais;
+  - **Aba MCP**: Execução manual e concorrente de `weather_forecast_tool` e `currency_exchange_tool`.
+- [ ] **22:00 - 25:00**: Robustez, Testes e Arguição da Banca:
+  - Demonstração do roteiro extremo de teste (*break-ui*);
+  - Bateria de testes automatizados (`npm test`) com 14/14 testes aprovados;
+  - Respostas fundamentadas às perguntas dos docentes avaliadores.

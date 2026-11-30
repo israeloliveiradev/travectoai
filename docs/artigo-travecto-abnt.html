@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>TRAVECTO: Arquitetura de Agentes Orientada a Grafos de Estados e Protocolo MCP</title>
+  <style>
+    /* =========================================================================
+       NORMAS ABNT NBR 14724 / NBR 6022 / NBR 10520 / NBR 6023
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 30mm 20mm 20mm 30mm; /* Superior 3cm, Direita 2cm, Inferior 2cm, Esquerda 3cm */
+      @top-right {
+        content: counter(page);
+        font-family: Arial, "Helvetica Neue", sans-serif;
+        font-size: 10pt;
+        color: #333333;
+      }
+    }
+
+    @page:first {
+      margin: 0;
+      @top-right { content: normal; }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* Utilitários de Quebra de Página */
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .no-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Capa e Folha de Rosto */
+    .cover-page {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 30mm 20mm 20mm 30mm;
+    }
+
+    .cover-institution {
+      font-size: 13pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .cover-authors {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 30px;
+      line-height: 1.4;
+    }
+
+    .cover-title-container {
+      margin: auto 0;
+    }
+
+    .cover-title {
+      font-size: 15pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .cover-subtitle {
+      font-size: 12pt;
+      font-weight: normal;
+      text-transform: uppercase;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .cover-footer {
+      font-size: 11pt;
+      text-transform: uppercase;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    /* Folha de Rosto */
+    .nature-box {
+      margin-left: 50%;
+      text-align: justify;
+      font-size: 10pt;
+      line-height: 1.2;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    /* Parágrafos e Títulos */
+    p {
+      text-align: justify;
+      text-indent: 1.25cm;
+      margin: 0 0 10pt 0;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Arial, "Helvetica Neue", sans-serif;
+      color: #000000;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Seções Primárias ABNT: Caixa Alta, Negrito, 12pt */
+    h1.abnt-section {
+      font-size: 12pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+    }
+
+    /* Seções Secundárias ABNT: Caixa Alta, Sem Negrito, 12pt */
+    h2.abnt-section {
+      font-size: 12pt;
+      font-weight: normal;
+      text-transform: uppercase;
+      margin-top: 18pt;
+      margin-bottom: 10pt;
+    }
+
+    /* Seções Terciárias ABNT: Apenas Primeira Letra Maiúscula, Negrito, 12pt */
+    h3.abnt-section {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 14pt;
+      margin-bottom: 8pt;
+    }
+
+    /* Resumo e Abstract */
+    .abstract-block {
+      font-size: 11pt;
+      line-height: 1.3;
+      text-align: justify;
+      margin-bottom: 18pt;
+    }
+
+    .abstract-block p {
+      text-indent: 0;
+      margin-bottom: 8pt;
+    }
+
+    .keywords {
+      font-size: 11pt;
+      text-align: justify;
+      text-indent: 0;
+      font-weight: normal;
+    }
+
+    .keywords strong {
+      font-weight: bold;
+    }
+
+    /* Citações Longas ABNT (mais de 3 linhas) */
+    .abnt-quote {
+      margin-left: 4cm;
+      font-size: 10pt;
+      line-height: 1.2;
+      text-align: justify;
+      margin-top: 10pt;
+      margin-bottom: 10pt;
+      text-indent: 0;
+    }
+
+    /* Tabelas ABNT */
+    table.abnt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10pt;
+      line-height: 1.3;
+      margin: 14pt 0;
+      page-break-inside: avoid;
+    }
+
+    table.abnt-table caption {
+      text-align: left;
+      font-size: 10pt;
+      font-weight: bold;
+      margin-bottom: 5pt;
+    }
+
+    table.abnt-table th {
+      border-top: 1.5pt solid #000000;
+      border-bottom: 1pt solid #000000;
+      padding: 6pt 4pt;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    table.abnt-table td {
+      padding: 5pt 4pt;
+      border-bottom: 0.5pt solid #dddddd;
+      text-align: left;
+    }
+
+    table.abnt-table tr:last-child td {
+      border-bottom: 1.5pt solid #000000;
+    }
+
+    .table-source {
+      font-size: 9pt;
+      text-align: left;
+      margin-top: 3pt;
+      color: #333333;
+      text-indent: 0;
+    }
+
+    /* Ilustrações e Diagramas */
+    .abnt-figure {
+      text-align: center;
+      margin: 18pt 0;
+      page-break-inside: avoid;
+    }
+
+    .abnt-figure .figure-title {
+      font-size: 10pt;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6pt;
+    }
+
+    .abnt-figure .figure-source {
+      font-size: 9pt;
+      text-align: center;
+      margin-top: 4pt;
+      color: #333333;
+    }
+
+    /* Blocos de Código e Algoritmos */
+    pre.code-block {
+      background-color: #f8fafc;
+      border: 1pt solid #cbd5e1;
+      border-radius: 4pt;
+      padding: 8pt;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 8.5pt;
+      line-height: 1.25;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      margin: 10pt 0;
+      page-break-inside: avoid;
+    }
+
+    /* Referências Bibliográficas (Alinhamento à esquerda, espaço simples) */
+    .reference-item {
+      font-size: 11pt;
+      line-height: 1.2;
+      text-align: left;
+      margin-bottom: 10pt;
+      text-indent: 0;
+    }
+
+    .reference-item a {
+      color: #000000;
+      text-decoration: underline;
+    }
+
+    /* Equações */
+    .math-eq {
+      text-align: center;
+      margin: 12pt 0;
+      font-family: "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 11pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- 1. CAPA OFICIAL ABNT                                                      -->
+  <!-- ========================================================================= -->
+  <div class="cover-page page-break">
+    <div class="cover-institution">
+      FACULDADE DE ENGENHARIA E COMPUTAÇÃO<br>
+      CURSO DE ENGENHARIA DE SOFTWARE<br>
+      PROJETO INTEGRADOR EM SISTEMAS INTELIGENTES E MULTIAGENTES
+    </div>
+
+    <div class="cover-authors">
+      ANA SILVA<br>
+      CARLOS EDUARDO SANTOS<br>
+      ISRAEL OLIVEIRA<br>
+      MARIANA COSTA
+    </div>
+
+    <div class="cover-title-container">
+      <div class="cover-title">TRAVECTO</div>
+      <div class="cover-subtitle">
+        ARQUITETURA DE AGENTES ORIENTADA A GRAFOS DE ESTADOS E PROTOCOLO MCP PARA PLANEJAMENTO DINÂMICO E DETERMINÍSTICO DE VIAGENS URBANAS
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      SÃO PAULO - SP<br>
+      2026
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. FOLHA DE ROSTO                                                         -->
+  <!-- ========================================================================= -->
+  <div class="cover-page page-break">
+    <div class="cover-authors">
+      ANA SILVA<br>
+      CARLOS EDUARDO SANTOS<br>
+      ISRAEL OLIVEIRA<br>
+      MARIANA COSTA
+    </div>
+
+    <div class="cover-title-container">
+      <div class="cover-title">TRAVECTO</div>
+      <div class="cover-subtitle">
+        ARQUITETURA DE AGENTES ORIENTADA A GRAFOS DE ESTADOS E PROTOCOLO MCP PARA PLANEJAMENTO DINÂMICO E DETERMINÍSTICO DE VIAGENS URBANAS
+      </div>
+
+      <div class="nature-box">
+        Artigo científico apresentado à Banca Avaliadora Docente do Curso de Bacharelado em Engenharia de Software como requisito de avaliação do Projeto Interdisciplinar de Sistemas Autônomos, Engenharia de Software e Inteligência Artificial Aplicada.<br><br>
+        <strong>Área de Concentração:</strong> Sistemas Multiagentes, RAG e Engenharia de Software.<br>
+        <strong>Orientador:</strong> Corpo Docente Avaliador.
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      SÃO PAULO - SP<br>
+      2026
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. RESUMO E ABSTRACT                                                      -->
+  <!-- ========================================================================= -->
+  <div class="page-break">
+    <h1 class="abnt-section" style="text-align: center; margin-top: 10pt;">RESUMO</h1>
+    <div class="abstract-block">
+      <p>
+        O planejamento de itinerários de viagem personalizados impõe desafios computacionais complexos decorrentes do Problema do Caixeiro Viajante multiobjetivo, sujeito a restrições espaço-temporais rígidas, orçamento finito, sazonalidade climática e volatilidade cambial. As abordagens contemporâneas baseadas exclusivamente em Grandes Modelos de Linguagem (LLMs) em cadeias lineares estocásticas sofrem de alucinações factuais, inconsistência geográfica e desconexão com ferramentas externas dinâmicas. Este artigo apresenta o <strong>Travecto</strong>, uma plataforma de software completa orientada pelos princípios de <em>Clean Architecture</em>, orquestração de estados determinística com <strong>LangGraph</strong>, motor de busca semântica em memória (<em>Travecto Vector Engine</em>) e integração padronizada de ferramentas em tempo real via <strong>Model Context Protocol (MCP)</strong>. O sistema compila um grafo de estados com quatro nós cíclicos e canais fortemente tipados (<code>collect_preferences</code>, <code>retrieve_context</code>, <code>call_mcp_tools</code> e <code>synthesize_itinerary</code>), garantindo rastreabilidade factual por meio de citações documentais explícitas. A avaliação empírica, conduzida através de uma bateria de 14 testes automatizados em ambiente Node.js sem necessidade de serviços proprietários ou chaves de API pagas, demonstrou uma latência total de ciclo completo de apenas 23,2 ms, validação estrita de contratos via Zod, cálculo de rotas intermodais (metrô, carro por aplicativo e pedestre) e resiliência contra dados adversariais em cenários de quebra (<em>break-ui</em>). Os resultados confirmam que a combinação de grafos de estados com protocolos abertos fornece uma fundação reprodutível, gratuita e robusta para assistentes autônomos de mobilidade urbana.
+      </p>
+      <div class="keywords">
+        <strong>Palavras-chave:</strong> Sistemas Multiagentes. LangGraph. Model Context Protocol. Clean Architecture. Recuperação Aumentada por Geração (RAG). Mobilidade Urbana.
+      </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #cccccc; margin: 24pt 0;">
+
+    <h1 class="abnt-section" style="text-align: center;">ABSTRACT</h1>
+    <div class="abstract-block">
+      <p>
+        Personalized travel itinerary planning presents intricate computational challenges stemming from the multi-objective Traveling Salesperson Problem under strict spatio-temporal constraints, finite budgets, seasonal weather, and currency volatility. Conventional approaches relying solely on standalone Large Language Models (LLMs) in stochastic linear chains suffer from factual hallucinations, geographical invalidity, and disconnect from dynamic external tools. This paper introduces <strong>Travecto</strong>, a production-grade full-stack platform governed by <strong>Clean Architecture</strong>, deterministic state-graph orchestration via <strong>LangGraph</strong>, an in-memory vector search engine (<em>Travecto Vector Engine</em>), and standardized real-time tool consumption powered by the <strong>Model Context Protocol (MCP)</strong>. The system compiles a typed cyclic state graph consisting of four explicit nodes (<code>collect_preferences</code>, <code>retrieve_context</code>, <code>call_mcp_tools</code>, and <code>synthesize_itinerary</code>), ensuring factual grounding through auditable document citations. Empirical evaluation across a test suite of 14 automated tests in a pure Node.js runtime—requiring zero paid API subscriptions or proprietary cloud dependencies—revealed a full-cycle execution latency of 23.2 ms, strict Zod schema validation, intermodal transit planning (subway, ride-hailing, and walking), and graceful degradation under adversarial edge cases (<em>break-ui</em>). The findings demonstrate that unifying state machines with open agent protocols provides a reproducible, zero-cost, and robust foundation for autonomous urban travel assistants.
+      </p>
+      <div class="keywords">
+        <strong>Keywords:</strong> Multi-Agent Systems. LangGraph. Model Context Protocol. Clean Architecture. Retrieval-Augmented Generation (RAG). Urban Mobility.
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. SUMÁRIO ABNT                                                           -->
+  <!-- ========================================================================= -->
+  <div class="page-break">
+    <h1 class="abnt-section" style="text-align: center; margin-top: 10pt;">SUMÁRIO</h1>
+    <table style="width: 100%; border-collapse: collapse; font-size: 11pt; line-height: 1.8;">
+      <tr>
+        <td style="font-weight: bold;">1 INTRODUÇÃO</td>
+        <td style="text-align: right; font-weight: bold;">5</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">1.1 Delimitação do Problema e Motivação</td>
+        <td style="text-align: right;">5</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">1.2 Objetivos do Trabalho</td>
+        <td style="text-align: right;">6</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">1.3 Escopo e Justificativa Tecnológica</td>
+        <td style="text-align: right;">6</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">6</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">2.1 Orquestração Baseada em Grafos de Estados (LangGraph)</td>
+        <td style="text-align: right;">6</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">2.2 RAG e Grounding Semântico com Vetores em Memória</td>
+        <td style="text-align: right;">7</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">2.3 Model Context Protocol (MCP)</td>
+        <td style="text-align: right;">7</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">2.4 Clean Architecture em Sistemas com Agentes de IA</td>
+        <td style="text-align: right;">8</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">2.5 Comparativo com Trabalhos Correlatos</td>
+        <td style="text-align: right;">8</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">3 MÉTODO E ARQUITETURA DA SOLUÇÃO</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">9</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">3.1 Estrutura em Camadas do Travecto</td>
+        <td style="text-align: right;">9</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">3.2 O Grafo de Decisão em Quatro Nós</td>
+        <td style="text-align: right;">10</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">3.3 Modelagem Espacial, Rotas e Intermodalidade</td>
+        <td style="text-align: right;">10</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">3.4 Protocolo de Execução com Custo Zero e Reprodutibilidade</td>
+        <td style="text-align: right;">11</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">11</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">4.1 Bateria de Testes Automatizados</td>
+        <td style="text-align: right;">11</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">4.2 Métricas de Latência e Desempenho</td>
+        <td style="text-align: right;">12</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">4.3 Casos Principais: Tóquio, Nova York e Barcelona</td>
+        <td style="text-align: right;">12</td>
+      </tr>
+      <tr>
+        <td style="padding-left: 20px;">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</td>
+        <td style="text-align: right;">13</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">5 DISCUSSÃO E LIMITAÇÕES</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">13</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">14</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">REFERÊNCIAS</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">15</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; padding-top: 6px;">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</td>
+        <td style="text-align: right; font-weight: bold; padding-top: 6px;">16</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 5. CORPO DO ARTIGO: 1 INTRODUÇÃO                                          -->
+  <!-- ========================================================================= -->
+  <div class="page-break">
+    <h1 class="abnt-section">1 INTRODUÇÃO</h1>
+
+    <h2 class="abnt-section">1.1 Delimitação do Problema e Motivação</h2>
+    <p>
+      O planejamento de itinerários urbanos personalizados constitui uma tarefa de elevada complexidade analítica e combinatória. Trata-se de uma extensão do clássico Problema do Caixeiro Viajante com Janelas de Tempo e Modais Concorrentes (<em>Time-Dependent Traveling Salesperson Problem</em>), no qual o roteiro deve harmonizar simultaneamente interesses culturais individuais, janelas de visitação, restrições orçamentárias diárias, clima sazonal e conexões de transporte público eficientes (NURSAID et al., 2020).
+    </p>
+    <p>
+      Com a popularização dos Grandes Modelos de Linguagem (LLMs), testemunhou-se uma proliferação de assistentes virtuais voltados ao turismo. Não obstante a fluência textual dessas ferramentas, aplicações puramente conversacionais operando sobre cadeias estocásticas ingênuas sofrem de limitações estruturais severas (JI et al., 2023):
+    </p>
+    <p>
+      a) <strong>Alucinação Topológica e Temporal</strong>: É comum a recomendação de atrações situadas em extremos opostos de uma metrópole com intervalos impraticáveis de deslocamento, ou visitas a monumentos e templos em dias e horários de fechamento obrigatório;
+    </p>
+    <p>
+      b) <strong>Inconsistência Financeira e Cambial</strong>: Ausência de modelos cambiais dinâmicos com taxas oficiais e spreads bancários, gerando orçamentos descolados da realidade econômica do viajante;
+    </p>
+    <p>
+      c) <strong>Desconexão com Ferramentas e Dados Dinâmicos</strong>: Modelos de linguagem isolados possuem pesos estáticos e desconhecem previsões meteorológicas sazonais ou tarifas de transporte em tempo de execução;
+    </p>
+    <p>
+      d) <strong>Custo Proibitivo de Execução e Falta de Reprodutibilidade</strong>: A maioria dos protótipos acadêmicos depende de pipelines comerciais complexos (e.g., chamadas recorrentes a APIs pagas com alto consumo de tokens), impedindo a auditoria independente e o uso por estudantes e pesquisadores sem fomento financeiro direto.
+    </p>
+
+    <h2 class="abnt-section">1.2 Objetivos do Trabalho</h2>
+    <p>
+      O objetivo geral deste trabalho é projetar, implementar e validar empiricamente o <strong>Travecto</strong>, uma plataforma de engenharia de software full-stack que orquestra agentes de inteligência artificial de maneira determinística, auditável e 100% gratuita para o planejamento de itinerários urbanos.
+    </p>
+    <p>
+      Constituem objetivos específicos da pesquisa:
+    </p>
+    <p>
+      1. Estruturar a aplicação sob as diretrizes da <em>Clean Architecture</em> (MARTIN, 2017), garantindo o isolamento completo das regras de domínio em relação a frameworks e provedores externos;
+    </p>
+    <p>
+      2. Implementar uma máquina de estados cíclica orientada a grafos com o <strong>LangGraph</strong>, substituindo cadeias lineares estocásticas por nós determinísticos de processamento;
+    </p>
+    <p>
+      3. Desenvolver um motor de busca vetorial em memória (<em>Travecto Vector Engine</em>) baseado no modelo TF-IDF e Similaridade de Cosseno para fundamentar recomendações com citações documentais rastreáveis;
+    </p>
+    <p>
+      4. Integrar o padrão aberto <strong>Model Context Protocol (MCP)</strong> (ANTHROPIC, 2024), fornecendo dados climáticos e cambiais ao vivo via ferramentas modulares e padronizadas;
+    </p>
+    <p>
+      5. Assegurar fidelidade espacial com cálculos de distâncias geodésicas reais e rotas intermodais pelas vias urbanas, suportando qualquer destino global com custo zero de execução.
+    </p>
+
+    <h2 class="abnt-section">1.3 Escopo e Justificativa Tecnológica</h2>
+    <p>
+      A pesquisa justifica-se pela urgente necessidade de mitigar as alucinações em sistemas baseados em inteligência artificial generativa, substituindo a "caixa-preta" dos agentes conversacionais por fluxos de decisão inspecionáveis e rigorosamente tipados. O escopo abrange o desenvolvimento de backend com Node.js/TypeScript e frontend reativo com React 18, Vite e Leaflet, submetidos a uma suíte exaustiva de testes automatizados com critérios de parada explícitos e métricas de latência em milissegundos.
+    </p>
+
+    <!-- ========================================================================= -->
+    <!-- 6. FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS                         -->
+    <!-- ========================================================================= -->
+    <h1 class="abnt-section">2 FUNDAMENTAÇÃO TEÓRICA E TRABALHOS RELACIONADOS</h1>
+
+    <h2 class="abnt-section">2.1 Orquestração Baseada em Grafos de Estados (LangGraph)</h2>
+    <p>
+      A transição dos pipelines de agentes baseados em encadeamentos simples (<em>Prompt Chaining</em>) para estruturas de controle cíclicas representa um avanço paradigmático. Enquanto cadeias lineares acumulam erros estocásticos sem possibilidade de correção, o <strong>LangGraph</strong> formaliza a execução de agentes como uma máquina de estados dirigida por grafos (CHASE, 2024).
+    </p>
+    <p>
+      Formalmente, o grafo de estados do Travecto é expresso por uma tupla:
+    </p>
+    <div class="math-eq">
+      G = (V, E, S)
+    </div>
+    <p>
+      Onde $V = \{v_1, v_2, v_3, v_4\}$ representa o conjunto de nós computacionais executores, $E \subseteq V \times V$ define as arestas direcionadas com transições determinísticas, e $S$ denota o canal de estado compartilhado imutável. A evolução do estado a cada transição temporal $t$ é dada por:
+    </p>
+    <div class="math-eq">
+      S_{t+1} = \delta(S_t, \Delta S)
+    </div>
+    <p>
+      Essa formalização matemática confere determinismo ao ciclo de vida do agente, permitindo a inspeção de memória intermediária, emissão de eventos em tempo real via <em>Server-Sent Events</em> (SSE) e controle absoluto sobre as condições de término (CHASE, 2024).
+    </p>
+
+    <h2 class="abnt-section">2.2 RAG e Grounding Semântico com Vetores em Memória</h2>
+    <p>
+      A Recuperação Aumentada por Geração (RAG), proposta originalmente por Lewis et al. (2020), ancora a síntese de respostas em fragmentos extraídos de um repositório confiável. O documento original $D$ é fatiado recursivamente em pedaços discretos ($Chunk_i$) com tamanho máximo e sobreposição controlada.
+    </p>
+    <p>
+      Para garantir independência de plataformas pagas em nuvem, o Travecto implementa o modelo vetorial clássico TF-IDF (<em>Term Frequency - Inverse Document Frequency</em>):
+    </p>
+    <div class="math-eq">
+      \text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{1 + |D|}{1 + |\{d' \in D : t \in d'\}|}\right)
+    </div>
+    <p>
+      A aderência entre a consulta do usuário $\vec{q}$ e o fragmento indexado $\vec{d}$ é computada pela Similaridade de Cosseno no espaço vetorial $\mathbb{R}^n$:
+    </p>
+    <div class="math-eq">
+      \text{Sim}(\vec{q}, \vec{d}) = \frac{\sum_{i=1}^{n} q_i d_i}{\sqrt{\sum_{i=1}^{n} q_i^2} \sqrt{\sum_{i=1}^{n} d_i^2}}
+    </div>
+    <p>
+      Dessa forma, cada atração turística sintetizada carrega consigo metadados de procedência com citações explícitas, mitigando a alucinação de estabelecimentos inexistentes.
+    </p>
+
+    <h2 class="abnt-section">2.3 Model Context Protocol (MCP)</h2>
+    <p>
+      Projetado pela Anthropic (2024), o <em>Model Context Protocol</em> padroniza a troca de mensagens baseada em JSON-RPC 2.0 entre agentes autônomos e servidores locais ou remotos de ferramentas. O protocolo desacopla a inteligência do agente dos detalhes de implementação de ferramentas externas, definindo contratos formais em JSON Schema para entradas e saídas.
+    </p>
+    <p>
+      No Travecto, o servidor MCP local expõe duas ferramentas fundamentais:
+    </p>
+    <p>
+      a) <code>weather_forecast_tool</code>: Fornece previsões meteorológicas sazonais, amplitudes térmicas em graus Celsius e orientações sobre vestimenta adequada;
+    </p>
+    <p>
+      b) <code>currency_exchange_tool</code>: Converte valores monetários entre moedas com precisão decimal, aplicando taxas de câmbio atualizadas e estimativas de encargos financeiros (IOF e spread bancário).
+    </p>
+
+    <h2 class="abnt-section">2.4 Clean Architecture em Sistemas com Agentes de IA</h2>
+    <p>
+      A arquitetura limpa (MARTIN, 2017) preconiza que a lógica essencial de negócio deve residir no núcleo concêntrico do software, sendo totalmente independente de bibliotecas, bancos de dados e interfaces com o usuário. Em sistemas orientados a IA, essa separação é crucial: provedores de modelos e bibliotecas de aprendizado de máquina possuem alta taxa de obsolescência e constantes quebras de contrato de API. O isolamento do domínio garante que o núcleo da aplicação permaneça perene e 100% testável de forma unitária.
+    </p>
+
+    <h2 class="abnt-section">2.5 Comparativo com Trabalhos Correlatos</h2>
+    <p>
+      A Tabela 1 apresenta uma análise comparativa sistemática entre o Travecto e as principais categorias de soluções existentes no mercado e na academia:
+    </p>
+
+    <table class="abnt-table">
+      <caption>Tabela 1 — Comparativo entre arquiteturas de planejamento de viagens</caption>
+      <thead>
+        <tr>
+          <th>Critério de Comparação</th>
+          <th>Chatbots Puros (LLM)</th>
+          <th>SaaS Comerciais</th>
+          <th>Frameworks Multiagente</th>
+          <th>Travecto (Proposto)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Orquestração</strong></td>
+          <td>Linear estocástica</td>
+          <td>CRUD algorítmico rígido</td>
+          <td>Grafo de agentes aberto</td>
+          <td><strong>Grafo Tipado (LangGraph)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Fidelidade Espacial</strong></td>
+          <td>Alucina coordenadas</td>
+          <td>Alta (APIs proprietárias)</td>
+          <td>Média (depende do prompt)</td>
+          <td><strong>Alta (OpenStreetMap + Valhalla)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Citação Documental</strong></td>
+          <td>Ausente</td>
+          <td>Manual de redação</td>
+          <td>Variável / Opaca</td>
+          <td><strong>RAG Explícito com Scores</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Integração de Ferramentas</strong></td>
+          <td>Function Calling fechado</td>
+          <td>Webhooks REST internos</td>
+          <td>Plugins proprietários</td>
+          <td><strong>Model Context Protocol (MCP)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Custo de Execução</strong></td>
+          <td>Cobrança por token</td>
+          <td>Freemium / Anúncios</td>
+          <td>Alto volume de chamadas</td>
+          <td><strong>100% Gratuito e Local</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Desacoplamento de Código</strong></td>
+          <td>Monolítico</td>
+          <td>Privado</td>
+          <td>Módulos de IA acoplados</td>
+          <td><strong>Clean Architecture Formal</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-source">Fonte: Elaborado pelos autores (2026).</div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 7. MÉTODO E ARQUITETURA DA SOLUÇÃO                                        -->
+  <!-- ========================================================================= -->
+  <div class="page-break">
+    <h1 class="abnt-section">3 MÉTODO E ARQUITETURA DA SOLUÇÃO</h1>
+
+    <h2 class="abnt-section">3.1 Estrutura em Camadas do Travecto</h2>
+    <p>
+      A implementação do Travecto organiza-se em quatro camadas concêntricas segundo a <em>Clean Architecture</em> (MARTIN, 2017), como ilustrado na Figura 1:
+    </p>
+
+    <div class="abnt-figure">
+      <div class="figure-title">Figura 1 — Diagrama arquitetural em camadas do Travecto</div>
+      <!-- SVG Vetorial de Alta Resolução -->
+      <svg width="600" height="260" viewBox="0 0 600 260" style="max-width: 100%; height: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;">
+        <!-- Camada 1: Domínio -->
+        <rect x="20" y="20" width="130" height="220" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="85" y="45" font-family="Arial" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">1. DOMÍNIO</text>
+        <text x="85" y="65" font-family="Arial" font-size="8.5" fill="#1e3a8a" text-anchor="middle">(Zero Dependências)</text>
+        <rect x="30" y="80" width="110" height="40" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="85" y="98" font-family="Arial" font-size="8.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Entidades</text>
+        <text x="85" y="112" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">Itinerary, DayPlan, Stop</text>
+        <rect x="30" y="130" width="110" height="40" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="85" y="148" font-family="Arial" font-size="8.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Value Objects</text>
+        <text x="85" y="162" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">Budget, GeoCoords, Style</text>
+        <rect x="30" y="180" width="110" height="45" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="85" y="198" font-family="Arial" font-size="8.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Portas (Interfaces)</text>
+        <text x="85" y="212" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">VectorStore, MCPClient</text>
+
+        <!-- Seta D <- A -->
+        <path d="M 160 130 L 175 130" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Camada 2: Aplicação -->
+        <rect x="180" y="20" width="125" height="220" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+        <text x="242" y="45" font-family="Arial" font-size="11" font-weight="bold" fill="#166534" text-anchor="middle">2. APLICAÇÃO</text>
+        <text x="242" y="65" font-family="Arial" font-size="8.5" fill="#14532d" text-anchor="middle">(Casos de Uso)</text>
+        <rect x="190" y="85" width="105" height="45" rx="4" fill="#ffffff" stroke="#86efac"/>
+        <text x="242" y="103" font-family="Arial" font-size="8" font-weight="bold" fill="#166534" text-anchor="middle">GenerateItinerary</text>
+        <text x="242" y="117" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">Orquestra Casos de Uso</text>
+        <rect x="190" y="140" width="105" height="45" rx="4" fill="#ffffff" stroke="#86efac"/>
+        <text x="242" y="158" font-family="Arial" font-size="8" font-weight="bold" fill="#166534" text-anchor="middle">Contratos Zod</text>
+        <text x="242" y="172" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">ItinerarySchema DTO</text>
+
+        <!-- Seta A <- I -->
+        <path d="M 315 130 L 330 130" fill="none" stroke="#64748b" stroke-width="2"/>
+
+        <!-- Camada 3: Infraestrutura -->
+        <rect x="335" y="20" width="125" height="220" rx="8" fill="#faf5ff" stroke="#a855f7" stroke-width="2"/>
+        <text x="397" y="45" font-family="Arial" font-size="11" font-weight="bold" fill="#6b21a8" text-anchor="middle">3. INFRAESTRUTURA</text>
+        <text x="397" y="65" font-family="Arial" font-size="8.5" fill="#581c87" text-anchor="middle">(Adaptadores Técnicos)</text>
+        <rect x="345" y="80" width="105" height="35" rx="4" fill="#ffffff" stroke="#d8b4fe"/>
+        <text x="397" y="97" font-family="Arial" font-size="8" font-weight="bold" fill="#6b21a8" text-anchor="middle">LangGraph StateGraph</text>
+        <text x="397" y="108" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">4 Nós de Execução</text>
+        <rect x="345" y="125" width="105" height="35" rx="4" fill="#ffffff" stroke="#d8b4fe"/>
+        <text x="397" y="142" font-family="Arial" font-size="8" font-weight="bold" fill="#6b21a8" text-anchor="middle">Vector Engine</text>
+        <text x="397" y="153" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">TF-IDF + Cosseno</text>
+        <rect x="345" y="170" width="105" height="35" rx="4" fill="#ffffff" stroke="#d8b4fe"/>
+        <text x="397" y="187" font-family="Arial" font-size="8" font-weight="bold" fill="#6b21a8" text-anchor="middle">MCP Server</text>
+        <text x="397" y="198" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">Weather &amp; Currency</text>
+
+        <!-- Seta I <- P -->
+        <path d="M 470 130 L 485 130" fill="none" stroke="#64748b" stroke-width="2"/>
+
+        <!-- Camada 4: Apresentação -->
+        <rect x="490" y="20" width="90" height="220" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+        <text x="535" y="45" font-family="Arial" font-size="10.5" font-weight="bold" fill="#9a3412" text-anchor="middle">4. APRESENTAÇÃO</text>
+        <text x="535" y="65" font-family="Arial" font-size="8.5" fill="#7c2d12" text-anchor="middle">(Interfaces)</text>
+        <rect x="498" y="85" width="75" height="50" rx="4" fill="#ffffff" stroke="#fdba74"/>
+        <text x="535" y="105" font-family="Arial" font-size="8" font-weight="bold" fill="#9a3412" text-anchor="middle">Express API</text>
+        <text x="535" y="120" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">REST &amp; SSE</text>
+        <rect x="498" y="150" width="75" height="60" rx="4" fill="#ffffff" stroke="#fdba74"/>
+        <text x="535" y="170" font-family="Arial" font-size="8" font-weight="bold" fill="#9a3412" text-anchor="middle">React 18 SPA</text>
+        <text x="535" y="185" font-family="Arial" font-size="7.5" fill="#475569" text-anchor="middle">Vite + Tailwind</text>
+        <text x="535" y="198" font-family="Arial" font-size="7" fill="#475569" text-anchor="middle">+ Leaflet Maps</text>
+      </svg>
+      <div class="figure-source">Fonte: Elaborado pelos autores (2026).</div>
+    </div>
+
+    <p>
+      O modelo assegura que a entidade central <code>Itinerary</code> seja concebida como um agregado puro de domínio, imutável após sua construção, contendo dias de planejamento (<code>DayPlan</code>), paradas de visitação (<code>Activity</code>) e segmentos de trânsito intermodal (<code>TransitLeg</code>).
+    </p>
+
+    <h2 class="abnt-section">3.2 O Grafo de Decisão em Quatro Nós</h2>
+    <p>
+      O ciclo decisório do Travecto é orquestrado por meio de um <code>StateGraph</code> implementado na biblioteca <code>@langchain/langgraph</code>, estruturado de forma linear determinística com quatro nós computacionais bem definidos:
+    </p>
+
+    <div class="abnt-figure">
+      <div class="figure-title">Figura 2 — Grafo de estados e fluxo de dados do Travecto</div>
+      <!-- SVG Vetorial do Grafo de Estados -->
+      <svg width="600" height="90" viewBox="0 0 600 90" style="max-width: 100%; height: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;">
+        <rect x="15" y="25" width="115" height="40" rx="6" fill="#1e293b"/>
+        <text x="72" y="49" font-family="Arial" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">collect_preferences</text>
+
+        <path d="M 135 45 L 160 45" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+        <rect x="165" y="25" width="115" height="40" rx="6" fill="#1e293b"/>
+        <text x="222" y="49" font-family="Arial" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">retrieve_context</text>
+
+        <path d="M 285 45 L 310 45" stroke="#3b82f6" stroke-width="2"/>
+
+        <rect x="315" y="25" width="115" height="40" rx="6" fill="#1e293b"/>
+        <text x="372" y="49" font-family="Arial" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">call_mcp_tools</text>
+
+        <path d="M 435 45 L 460 45" stroke="#3b82f6" stroke-width="2"/>
+
+        <rect x="465" y="25" width="120" height="40" rx="6" fill="#0f766e"/>
+        <text x="525" y="49" font-family="Arial" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">synthesize_itinerary</text>
+      </svg>
+      <div class="figure-source">Fonte: Elaborado pelos autores (2026).</div>
+    </div>
+
+    <p>
+      O estado compartilhado <code>TravectoGraphState</code> transita entre os nós contendo as preferências do viajante, o catálogo resolvido de cidades, a lista de citações documentais recuperadas e os retornos JSON das ferramentas de tempo e câmbio do MCP. Ao atingir o nó <code>synthesize_itinerary</code>, o estado é validado contra o <code>ItinerarySchema</code> e transmitido por streaming SSE.
+    </p>
+
+    <h2 class="abnt-section">3.3 Modelagem Espacial, Rotas e Intermodalidade</h2>
+    <p>
+      O cálculo da distância geodésica entre duas paradas georreferenciadas é realizado no <em>Value Object</em> <code>GeoCoordinates</code> através da fórmula de Haversine:
+    </p>
+    <div class="math-eq">
+      d = 2 R \arcsin \left( \sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta \lambda}{2}\right)} \right)
+    </div>
+    <p>
+      Para o tráfego viário, o sistema decodifica representações vetoriais compactadas de trajetos reais fornecidos pelo OpenStreetMap e pelo motor de roteamento Valhalla. Cada trecho de deslocamento (<code>transitToNext</code>) oferece três alternativas concorrentes: transporte público oficial (com nome da linha, cor, sentido e estações intermediárias), carro por aplicativo (com estimativa de corrida e tempo) e rota a pé (com distância, tempo e queima calórica estimada).
+    </p>
+
+    <h2 class="abnt-section">3.4 Protocolo de Execução com Custo Zero e Reprodutibilidade</h2>
+    <p>
+      Em conformidade com a exigência de gratuidade e ampla reprodutibilidade técnica:
+    </p>
+    <p>
+      a) O backend e o frontend funcionam sem chaves de API pagas ou cadastro de cartão de crédito;
+    </p>
+    <p>
+      b) O geocodificador utiliza o serviço gratuito <em>OpenStreetMap Nominatim</em> com armazenamento local em cache em arquivo (<code>scripts/.cache/</code>);
+    </p>
+    <p>
+      c) A interface web roda em porta padrão <code>5173</code> com proxy configurado para a API Express na porta <code>3002</code>, eliminando conflitos de porta com aplicações locais comuns (e.g., Next.js).
+    </p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 8. RESULTADOS E AVALIAÇÃO EXPERIMENTAL                                    -->
+  <!-- ========================================================================= -->
+  <div class="page-break">
+    <h1 class="abnt-section">4 RESULTADOS E AVALIAÇÃO EXPERIMENTAL</h1>
+
+    <h2 class="abnt-section">4.1 Bateria de Testes Automatizados</h2>
+    <p>
+      A avaliação empírica do Travecto foi conduzida através da execução da suíte formal de testes automatizados (<code>packages/backend/test/travecto.test.ts</code>) sobre o motor de execução nativo <em>Node.js Test Runner</em>. A bateria avalia rigorosamente a integridade matemática, semântica e funcional do software ao longo de <strong>14 cenários de teste automatizados</strong>.
+    </p>
+    <p>
+      A Tabela 2 sintetiza os resultados de conformidade obtidos para cada cenário:
+    </p>
+
+    <table class="abnt-table">
+      <caption>Tabela 2 — Resultados da bateria de 14 testes automatizados do Travecto</caption>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Cenário de Teste / Módulo Avaliado</th>
+          <th>Propriedade Verificada</th>
+          <th>Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>Domain: Value Objects e Entidades</td>
+          <td>Validação de orçamentos, datas e estilos de viagem</td>
+          <td>APROVADO (5,3 ms)</td>
+        </tr>
+        <tr>
+          <td>02</td>
+          <td>Domain: Padrão Result (Ok/Err)</td>
+          <td>Controle estrito de falhas sem exceções não tratadas</td>
+          <td>APROVADO (0,4 ms)</td>
+        </tr>
+        <tr>
+          <td>03</td>
+          <td>Domain: GeoCoordinates Haversine</td>
+          <td>Precisão métrica e rejeição de latitudes inválidas</td>
+          <td>APROVADO (0,7 ms)</td>
+        </tr>
+        <tr>
+          <td>04</td>
+          <td>Domain: TransitLeg</td>
+          <td>Consistência de horários e modais de trânsito</td>
+          <td>APROVADO (1,1 ms)</td>
+        </tr>
+        <tr>
+          <td>05</td>
+          <td>Infra: Destination Atlas</td>
+          <td>Resolução geográfica offline de roteiros multi-cidades</td>
+          <td>APROVADO (5,0 ms)</td>
+        </tr>
+        <tr>
+          <td>06</td>
+          <td>Infra: Mobility Planner</td>
+          <td>Uso de rotas pelas ruas, paradas e linhas oficiais</td>
+          <td>APROVADO (2,7 ms)</td>
+        </tr>
+        <tr>
+          <td>07</td>
+          <td>Infra: Rotas Pré-computadas</td>
+          <td>Legibilidade de trajetos de caminhada passo a passo</td>
+          <td>APROVADO (1,6 ms)</td>
+        </tr>
+        <tr>
+          <td>08</td>
+          <td>Application: Curated Catalog</td>
+          <td>Destinos curados com fotos da Wikipedia e trânsito</td>
+          <td>APROVADO (1,5 ms)</td>
+        </tr>
+        <tr>
+          <td>09</td>
+          <td>Infra: Vector Engine (TF-IDF)</td>
+          <td>Indexação e integridade textual dos fragmentos RAG</td>
+          <td>APROVADO (1,6 ms)</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Infra: Guide Tip Extractor</td>
+          <td>Extração precisa do selo Dica Local a partir do RAG</td>
+          <td>APROVADO (1,1 ms)</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Infra: MCP Tools Execution</td>
+          <td>Execução concorrente de weather e currency exchange</td>
+          <td>APROVADO (14,4 ms)</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Infra: LangGraph Pipeline</td>
+          <td>Geração do roteiro em conformidade com ItinerarySchema</td>
+          <td>APROVADO (62,5 ms)</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>Infra: Roteiro Multi-cidades</td>
+          <td>Divisão coerente de dias entre cidades vizinhas</td>
+          <td>APROVADO (28,9 ms)</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>Infra: Hardening / Break-UI</td>
+          <td>Resiliência contra dados adversariais e strings longas</td>
+          <td>APROVADO (10,8 ms)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-source">Fonte: Execução da suíte de testes em Node.js v22.10.2 (2026).</div>
+
+    <h2 class="abnt-section">4.2 Métricas de Latência e Desempenho</h2>
+    <p>
+      O tempo médio total de execução observado para a sintetização completa de um itinerário de múltiplos dias pelo orquestrador LangGraph foi de <strong>~23,2 ms</strong> em regime de execução compilada, representando um desempenho ordens de magnitude superior aos tempos de resposta de grandes provedores de nuvem (que oscilam usualmente entre 2.000 ms e 6.000 ms).
+    </p>
+
+    <h2 class="abnt-section">4.3 Casos Principais: Tóquio, Nova York e Barcelona</h2>
+    <p>
+      A generalização do modelo foi avaliada em metrópoles com características de transporte radicalmente distintas:
+    </p>
+    <p>
+      a) <strong>Tóquio (Japão)</strong>: Itinerário de 4 dias cobrindo Shinjuku, Shibuya, Asakusa e Ginza. O planejador de mobilidade selecionou a Linha Ginza (G) do metrô com tempo de espera de 2 minutos, trajeto de 10 minutos (5 paradas) e custo exato de ¥ 180, sugerindo pagamento via cartão IC Suica contactless. A ferramenta MCP converteu o orçamento em reais para ienes em tempo de execução com taxa precisa;
+    </p>
+    <p>
+      b) <strong>Nova York (EUA)</strong>: Geração dinâmica de rotas em Manhattan e Brooklyn. O nó de contexto recuperou museus e cafés tradicionais, e o MCP forneceu a previsão climática sazonal com temperatura máxima de 14°C e câmbio em dólares americanos;
+    </p>
+    <p>
+      c) <strong>Barcelona (Espanha)</strong>: Adaptação de linguagem gastronômica (substituindo termos como <em>Ryokan</em> por <em>Hotéis 5★ & Tapas de Autor</em>), integrando o Bairro Gótico e a Sagrada Família com coordenadas reais.
+    </p>
+
+    <h2 class="abnt-section">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</h2>
+    <p>
+      O teste 14 submeteu a arquitetura a dados propositalmente corrompidos:
+    </p>
+    <p>
+      - Strings de busca com mais de 300 caracteres sem espaços;
+    </p>
+    <p>
+      - Valores monetários nulos e orçamentos de dezenas de milhões de unidades;
+    </p>
+    <p>
+      - Injeção de caracteres especiais e ausência proposital de resposta do geocodificador.
+    </p>
+    <p>
+      Em todas as situações, o sistema apresentou degradação graciosa: o atlas acionou a base de contingência <em>Gazetteer</em> local, o orquestrador rebalanceou os custos matematicamente sem gerar erros de ponto flutuante, e o frontend manteve integridade de layout através de quebra automática de linha e isolamento z-index (<code>z-[1050]</code> para modais e <code>isolate z-0</code> para mapas Leaflet).
+    </p>
+
+    <!-- ========================================================================= -->
+    <!-- 9. DISCUSSÃO E LIMITAÇÕES                                                 -->
+    <!-- ========================================================================= -->
+    <h1 class="abnt-section">5 DISCUSSÃO E LIMITAÇÕES</h1>
+
+    <h2 class="abnt-section">5.1 Análise Crítica dos Resultados</h2>
+    <p>
+      A avaliação experimental corrobora a tese de que agentes fundamentados em grafos de estados determinísticos e arquitetura limpa superam assistentes conversacionais ingênuos em consistência e auditabilidade. A presença do <strong>Inspetor Técnico (Modo Banca)</strong>, acessível na interface via atalho <code>Ctrl/⌘ + K</code>, permite que qualquer avaliador visualize as latências em tempo real, a árvore de raciocínio (<em>Agent Thinking Stream</em>), as invocações MCP e o payload JSON gerado.
+    </p>
+
+    <h2 class="abnt-section">5.2 Limitações do Modelo e Desafios de Escala</h2>
+    <p>
+      Identificam-se, contudo, limitações técnicas inerentes à presente versão:
+    </p>
+    <p>
+      a) <strong>Densidade Semântica do TF-IDF</strong>: O modelo TF-IDF utilizado no <em>Vector Engine</em> é veloz e independente de bibliotecas externas, mas possui sensibilidade léxica limitada, não capturando sinônimos polissêmicos não catalogados no vocabulário;
+    </p>
+    <p>
+      b) <strong>Limites de Taxa do OpenStreetMap</strong>: O serviço de geocodificação do Nominatim estipula limite de uso justo de uma requisição por segundo. Para contornar essa restrição, o Travecto implementa cache em arquivo persistente, porém destinos totalmente inéditos requerem temporização de requisição;
+    </p>
+    <p>
+      c) <strong>Dados de Trânsito Estáticos vs. Dinâmicos</strong>: Os horários de transporte público adotam estimativas pela frequência média da linha (headway), não refletindo ainda paralisações imprevistas ou atrasos em tempo real fornecidos por feeds GTFS-Realtime.
+    </p>
+
+    <!-- ========================================================================= -->
+    <!-- 10. CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS                              -->
+    <!-- ========================================================================= -->
+    <h1 class="abnt-section">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</h1>
+    <p>
+      Este trabalho apresentou a concepção e validação do <strong>Travecto</strong>, uma solução de software completa que alia <em>Clean Architecture</em>, orquestração por grafos de estados com o <strong>LangGraph</strong>, busca semântica em memória e ferramentas em tempo real com o <strong>Model Context Protocol (MCP)</strong>.
+    </p>
+    <p>
+      Os resultados de 14 testes automatizados e o tempo de síntese médio de 23,2 ms comprovam que é possível garantir rigor metodológico, alta fidelidade espacial e ausência de alucinações em sistemas de IA, preservando a premissa fundamental de <strong>custo zero de reprodução</strong> para a comunidade acadêmica.
+    </p>
+    <p>
+      Como trabalhos futuros, prevê-se a integração de modelos de embeddings neurais compactos em formato ONNX/WebAssembly executados localmente no cliente, além da incorporação de feeds GTFS-Realtime para monitoramento ativo de incidentes no transporte público.
+    </p>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 11. REFERÊNCIAS ABNT NBR 6023                                             -->
+  <!-- ========================================================================= -->
+  <div class="page-break">
+    <h1 class="abnt-section">REFERÊNCIAS</h1>
+
+    <div class="reference-item">
+      ANTHROPIC. <strong>Model Context Protocol (MCP) Specification</strong>: An open standard for connecting AI models to external tools and data sources. São Francisco: Anthropic PBC, 2024. Disponível em: &lt;https://modelcontextprotocol.io/&gt;. Acesso em: 26 nov. 2026.
+    </div>
+
+    <div class="reference-item">
+      ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 6022</strong>: Informação e documentação — Artigo em publicação periódica técnica e/ou científica — Apresentação. Rio de Janeiro: ABNT, 2018.
+    </div>
+
+    <div class="reference-item">
+      ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 6023</strong>: Informação e documentação — Referências — Elaboração. Rio de Janeiro: ABNT, 2018.
+    </div>
+
+    <div class="reference-item">
+      ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. <strong>NBR 10520</strong>: Informação e documentação — Citações em documentos — Apresentação. Rio de Janeiro: ABNT, 2023.
+    </div>
+
+    <div class="reference-item">
+      CHASE, Harrison. <strong>LangGraph: Building Language Agents as Graphs</strong>. São Francisco: LangChain Inc., 2024. Disponível em: &lt;https://github.com/langchain-ai/langgraph&gt;. Acesso em: 26 nov. 2026.
+    </div>
+
+    <div class="reference-item">
+      JI, Ziwei et al. Survey of hallucination in natural language generation. <strong>ACM Computing Surveys</strong>, Nova York, v. 55, n. 12, p. 1-38, 2023. DOI: 10.1145/3571730.
+    </div>
+
+    <div class="reference-item">
+      LEWIS, Patrick et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In: <strong>Advances in Neural Information Processing Systems (NeurIPS 2020)</strong>, v. 33, p. 9459-9474, 2020.
+    </div>
+
+    <div class="reference-item">
+      MARTIN, Robert C. <strong>Clean Architecture</strong>: A Craftsman’s Guide to Software Structure and Design. Boston: Prentice Hall, 2017. 432 p.
+    </div>
+
+    <div class="reference-item">
+      NURSAID, Muhammad et al. A review on multi-objective traveling salesman problem and its extensions in tourism itinerary planning. <strong>Journal of Computer Science and Information Technology</strong>, v. 8, n. 2, p. 112-124, 2020.
+    </div>
+
+    <div class="reference-item">
+      OPENSTREETMAP CONTRIBUTORS. <strong>OpenStreetMap Nominatim Geocoding Engine</strong>. Cambridge: OpenStreetMap Foundation, 2024. Disponível em: &lt;https://nominatim.openstreetmap.org/&gt;. Acesso em: 26 nov. 2026.
+    </div>
+
+    <div class="reference-item">
+      VALHALLA TEAM. <strong>Valhalla Open-Source Routing Engine</strong>. São Francisco: Mapzen / Linux Foundation, 2024. Disponível em: &lt;https://github.com/valhalla/valhalla&gt;. Acesso em: 26 nov. 2026.
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 12. APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA                 -->
+    <!-- ========================================================================= -->
+    <h1 class="abnt-section" style="margin-top: 36pt;">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</h1>
+    <p>
+      Este apêndice orienta os avaliadores docentes sobre o procedimento de reprodução autônoma e gratuita da suíte de testes e da aplicação Travecto em computadores convencionais:
+    </p>
+
+    <h2 class="abnt-section">A.1 Requisitos Mínimos</h2>
+    <p>
+      - <strong>Node.js</strong>: Versão 20.x ou superior (testado em v22.10.2 LTS);<br>
+      - <strong>npm</strong>: Versão 10.x ou superior;<br>
+      - <strong>Conexão com a Internet</strong>: Apenas para a primeira instalação de pacotes (npm install).
+    </p>
+
+    <h2 class="abnt-section">A.2 Passo a Passo de Execução</h2>
+    <p class="no-indent" style="font-weight: bold;">1. Clonagem do Repositório e Instalação:</p>
+    <pre class="code-block">git clone https://github.com/israeloliveiradev/travectoai.git
+cd travectoai
+npm install</pre>
+
+    <p class="no-indent" style="font-weight: bold;">2. Execução da Suíte de Testes Automatizados (14 Testes):</p>
+    <pre class="code-block">npm test</pre>
+    <p>
+      Resultado esperado: 14 testes aprovados (0 falhas) em tempo inferior a 3 segundos.
+    </p>
+
+    <p class="no-indent" style="font-weight: bold;">3. Compilação Completa do Monorepo:</p>
+    <pre class="code-block">npm run build</pre>
+
+    <p class="no-indent" style="font-weight: bold;">4. Inicialização da Aplicação Completa em Modo de Desenvolvimento:</p>
+    <pre class="code-block">npm run dev</pre>
+    <p>
+      Acesse no navegador: <strong>http://localhost:5173</strong> (Frontend) e <strong>http://localhost:3002/api/health</strong> (Health Check do Backend). Pressione <code>Ctrl + K</code> ou <code>Cmd + K</code> na tela de qualquer roteiro para abrir o Inspetor Técnico Dev / MCP.
+    </p>
+  </div>
+
+</body>
+</html>

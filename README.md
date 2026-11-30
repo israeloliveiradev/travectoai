@@ -159,9 +159,9 @@ Para o usuário final, o Travecto é um SaaS de planejamento de viagens: a IA tr
 | --- | --- |
 | `/` | Página inicial com prévia interativa de um dia real em Tóquio, "Como funciona", destinos com rotas verificadas e preço (grátis durante o beta) |
 | `/entrar` | Entrar ou criar conta. É uma conta de demonstração: `ana@travecto.app` / `viajar2026` ou qualquer e-mail com senha de 6+ caracteres |
-| `/app` | Minhas viagens: roteiros salvos, apagar com "Desfazer" e ideias de destino |
-| `/app/nova` | Formulário de nova viagem com mapa de sugestões e progresso da geração |
-| `/app/viagens/:id` | A viagem: roteiro à esquerda (pílulas `Dia 1…N` e `Visão geral`) e mapa à direita |
+| `/app` | Minhas viagens: roteiros salvos com CRUD completo (editar, duplicar, excluir com diálogo de confirmação) e persistência local |
+| `/app/nova` | Formulário de nova viagem com seletor real de datas (cálculo automático de duração), suporte a destinos globais e progresso do orquestrador multiagente |
+| `/app/viagens/:id` | Workspace do roteiro: timeline interativa à esquerda (pílulas de dias, paradas, refeições e trechos) e mapa Leaflet sincronizado à direita |
 | `/app/conta` | Perfil, plano (Beta gratuito), dados salvos e sair |
 
 Não existe servidor de contas: a sessão e as viagens ficam no `localStorage` do navegador, separadas por usuário.
@@ -169,10 +169,13 @@ Não existe servidor de contas: a sessão e as viagens ficam no `localStorage` d
 A base vetorial já inicia com guias de **Austin**, **San Antonio**, **Tóquio**, **Paris**, **Rio de Janeiro** e **Roma**.
 
 ### 5.1 Criando um roteiro
-1. Em **Nova viagem**, escolha uma sugestão (ex.: **Tóquio · 4 dias**), no formulário ou no mapa, e clique em **Criar roteiro**. O roteiro é salvo em Minhas viagens.
-2. Cada dia tem visitas e **almoço e jantar em restaurantes reais** perto do roteiro, com horário de chegada e saída, custo estimado, foto da Wikipedia (com crédito) e, quando a dica vem dos guias indexados, o selo **Dica local**.
-3. Entre duas paradas aparece o **trecho passo a passo**. No transporte público: caminhada até a parada ou estação (com instruções rua a rua), espera estimada pela frequência da linha, linha com a cor oficial e o sentido, número de paradas, estações intermediárias, onde descer, caminhada final, tarifa e como pagar. Também há carro por app (tempo, distância e faixa de preço) e a pé. Os botões do trecho alternam entre as opções e a timeline avisa o tempo livre ou o atraso até a próxima parada.
-4. **Ver no mapa** destaca o trecho: caminhada pontilhada pelas ruas, carro tracejado e o percurso real da linha na sua cor, com as paradas de embarque e desembarque. Clique em um pino para ver o resumo e voltar ao card com **Ver no roteiro**.
+1. Em **Nova viagem**, digite qualquer destino global (ex.: **Nova York, EUA**, **Barcelona, Espanha**, etc.) ou selecione uma sugestão curada (ex.: **Tóquio · 4 dias**).
+2. Selecione as datas de início e fim no calendário — a duração em diárias é calculada automaticamente de forma bidirecional.
+3. Configure o perfil de orçamento (Econômico, Conforto ou Luxo contextualizado por destino) e o ritmo de deslocamento urbano.
+4. Clique em **Gerar Roteiro Completo com IA**. O backend (`POST /api/itinerary/generate`) orquestra os 4 nós do LangGraph, invoca as ferramentas MCP de câmbio e clima, recupera dados no RAG e emite o itinerário estruturado, persistindo-o no `localStorage` e navegando para `/app/viagens/:id`.
+5. Cada dia tem visitas e **almoço e jantar em restaurantes reais** perto do roteiro, com horário de chegada e saída, custo estimado, foto da Wikipedia (com crédito) e, quando a dica vem dos guias indexados, o selo **Dica local**.
+6. Entre duas paradas aparece o **trecho passo a passo**. No transporte público: caminhada até a parada ou estação (com instruções rua a rua), espera estimada pela frequência da linha, linha com a cor oficial e o sentido, número de paradas, estações intermediárias, onde descer, caminhada final, tarifa e como pagar. Também há carro por app (tempo, distância e faixa de preço) e a pé. Os botões do trecho alternam entre as opções e a timeline avisa o tempo livre ou o atraso até a próxima parada.
+7. **Ver no mapa** destaca o trecho: caminhada pontilhada pelas ruas, carro tracejado e o percurso real da linha na sua cor, com as paradas de embarque e desembarque. Clique em um pino para ver o resumo e voltar ao card com **Ver no roteiro**.
 
 ### 5.2 Rotas, linhas e fotos pré-calculadas
 Os seis destinos curados usam dados reais gerados uma vez por `scripts/precompute-curated-routes.ts` e gravados em `src/infrastructure/geo/curated/generated/curated-routes.generated.ts`:
@@ -205,11 +208,12 @@ A suíte cobre value objects, `TransitLeg`, o atlas de destinos, o planejador de
 
 ---
 
-## 6. Seção de Evidências para a Banca Avaliadora
+## 6. Seção de Evidências e Documentação Acadêmica para a Banca
 
-Para conferir o roteiro completo de 25 minutos, métricas consolidadas e o template de prints da defesa técnica, acesse o documento:
+Para a banca avaliadora, disponibilizamos os documentos formais com todo o embasamento teórico, métricas consolidadas e roteiro de apresentação:
 
-📁 **[Relatório de Evidências e Apresentação (docs/evidencias/APRESENTACAO_BANCA.md)](docs/evidencias/APRESENTACAO_BANCA.md)**
+- 📄 **[Artigo Científico Completo (Normas ABNT)](docs/artigo-travecto-abnt.md)**: Artigo acadêmico de 6 a 10 páginas estruturado segundo a ABNT NBR 6022/6023/10520, contendo contextualização do problema, fundamentação teórica, método e arquitetura detalhada em 4 camadas, resultados experimentais com 14 testes, análise de limitações e guia de reprodução gratuita.
+- 📁 **[Relatório de Evidências e Apresentação (docs/evidencias/APRESENTACAO_BANCA.md)](docs/evidencias/APRESENTACAO_BANCA.md)**: Roteiro cronometrado de 25 minutos para defesa ao vivo, tabela de latência por nó do LangGraph, exemplos completos de payloads de entrada/saída e template para captura de evidências visuais.
 
 ### Resumo das Métricas de Benchmark
 
