@@ -26,7 +26,7 @@ import { createRouter } from './presentation/routes.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3002;
 const isOfflineMode = process.env.TRAVECTO_OFFLINE === '1';
 
 app.use(cors());

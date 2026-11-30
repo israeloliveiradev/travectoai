@@ -134,8 +134,8 @@ travecto/
    npm run dev
    ```
    - **Frontend**: [http://localhost:5173](http://localhost:5173)
-   - **Backend API**: [http://localhost:3001](http://localhost:3001)
-   - **Health Check & Métricas**: [http://localhost:3001/api/health](http://localhost:3001/api/health)
+   - **Backend API**: [http://localhost:3002](http://localhost:3002)
+   - **Health Check & Métricas**: [http://localhost:3002/api/health](http://localhost:3002/api/health)
 
 3. **Executar a Suíte de Testes Automatizados**:
    ```bash

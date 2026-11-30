@@ -18,7 +18,7 @@ FROM node:22-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV PORT=3001
+ENV PORT=3002
 
 COPY package.json package-lock.json* ./
 COPY packages/backend/package.json ./packages/backend/
@@ -27,7 +27,7 @@ RUN npm install --omit=dev
 
 COPY --from=builder /app/packages/backend/dist ./packages/backend/dist
 
-EXPOSE 3001
+EXPOSE 3002
 
 CMD ["node", "packages/backend/dist/server.js"]
 
