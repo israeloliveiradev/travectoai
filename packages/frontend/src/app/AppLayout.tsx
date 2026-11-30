@@ -143,9 +143,14 @@ const PAGES_WITH_OWN_NEW_TRIP_ACTION = new Set(['/app', '/app/nova']);
 export function AppLayout() {
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const searchParams = new URLSearchParams(search);
+  const initialInspectorOpen = searchParams.get('inspector') === 'true';
   const showsNewTripButton = !PAGES_WITH_OWN_NEW_TRIP_ACTION.has(pathname.replace(/\/$/, ''));
-  const [inspector, setInspector] = useState<{ isOpen: boolean; source: InspectorOpenSource }>({ isOpen: false, source: 'pointer' });
+  const [inspector, setInspector] = useState<{ isOpen: boolean; source: InspectorOpenSource }>({
+    isOpen: initialInspectorOpen,
+    source: 'pointer',
+  });
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   useCommandShortcut('k', () => setInspector((current) => ({ isOpen: !current.isOpen, source: 'keyboard' })));

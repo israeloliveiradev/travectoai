@@ -35,11 +35,23 @@ interface TechInspectorProps {
 
 export function TechInspector(props: TechInspectorProps) {
   const { isOpen, openSource, onClose } = props;
-  const [activeTab, setActiveTab] = useState<InspectorTab>('execution');
+  const initialTab = typeof window !== 'undefined' 
+    ? (new URLSearchParams(window.location.search).get('tab') as InspectorTab) || 'execution'
+    : 'execution';
+  const [activeTab, setActiveTab] = useState<InspectorTab>(initialTab);
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const isInstant = openSource === 'keyboard';
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const tab = new URLSearchParams(window.location.search).get('tab') as InspectorTab;
+      if (tab && TABS.some(t => t.id === tab)) {
+        setActiveTab(tab);
+      }
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     containerRef.current?.toggleAttribute('inert', !isOpen);

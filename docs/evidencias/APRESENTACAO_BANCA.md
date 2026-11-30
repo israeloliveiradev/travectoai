@@ -10,6 +10,7 @@
 > **Endpoints Ativos**: Backend em `http://localhost:3002` (Health: `/api/health`) | Frontend em `http://localhost:5173`  
 > **Artigo Acadêmico em PDF**: [docs/artigo-travecto-abnt.pdf](../artigo-travecto-abnt.pdf) (Normas ABNT completas com KaTeX)  
 > **Fonte Markdown do Artigo**: [docs/artigo-travecto-abnt.md](../artigo-travecto-abnt.md)  
+> **Guia Completo de Defesa com Prints e Perguntas da Banca**: [GUIA_DEFESA_BANCA.md](GUIA_DEFESA_BANCA.md)  
 
 ---
 
