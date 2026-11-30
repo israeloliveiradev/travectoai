@@ -40,7 +40,7 @@ function renderInline(tex) {
   });
 }
 
-// Seções a serem indexadas no Sumário
+// Seções a serem indexadas no Sumário (Sem Apêndice A)
 const sections = [
   { id: 'secao-1', title: '1 INTRODUÇÃO', level: 1, search: '1 INTRODUÇÃO' },
   { id: 'secao-1-1', title: '1.1 Delimitação do Problema e Motivação', level: 2, search: '1.1 DELIMITAÇÃO DO PROBLEMA' },
@@ -64,8 +64,7 @@ const sections = [
   { id: 'secao-4-4', title: '4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)', level: 2, search: '4.4 CENÁRIO ADVERSARIAL' },
   { id: 'secao-5', title: '5 DISCUSSÃO E LIMITAÇÕES', level: 1, search: '5 DISCUSSÃO E LIMITAÇÕES' },
   { id: 'secao-6', title: '6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS', level: 1, search: '6 CONSIDERAÇÕES FINAIS' },
-  { id: 'secao-referencias', title: 'REFERÊNCIAS', level: 1, search: 'REFERÊNCIAS' },
-  { id: 'secao-apendice', title: 'APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA', level: 1, search: 'APÊNDICE A' }
+  { id: 'secao-referencias', title: 'REFERÊNCIAS', level: 1, search: 'REFERÊNCIAS' }
 ];
 
 function buildSumarioTable(pageMap = {}) {
@@ -299,8 +298,7 @@ function processHTML(baseHTML, pageMap = {}) {
     { target: '<h2 class="abnt-section">4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)</h2>', id: 'secao-4-4', title: '4.4 Cenário Adversarial de Quebra (Break-UI / Hardening)' },
     { target: '<h1 class="abnt-section">5 DISCUSSÃO E LIMITAÇÕES</h1>', id: 'secao-5', title: '5 DISCUSSÃO E LIMITAÇÕES' },
     { target: '<h1 class="abnt-section">6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS</h1>', id: 'secao-6', title: '6 CONSIDERAÇÕES FINAIS E TRABALHOS FUTUROS' },
-    { target: '<h1 class="abnt-section">REFERÊNCIAS</h1>', id: 'secao-referencias', title: 'REFERÊNCIAS' },
-    { target: '<h1 class="abnt-section">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</h1>', id: 'secao-apendice', title: 'APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA' }
+    { target: '<h1 class="abnt-section">REFERÊNCIAS</h1>', id: 'secao-referencias', title: 'REFERÊNCIAS' }
   ];
 
   headingReplacements.forEach(({ target, id, title }) => {
@@ -310,14 +308,10 @@ function processHTML(baseHTML, pageMap = {}) {
     html = html.replace(target, replacement);
   });
 
-  // Garantir que APÊNDICE A e REFERÊNCIAS iniciem em nova página
+  // Garantir que REFERÊNCIAS inicie em nova página
   html = html.replace(
     '<h1 class="abnt-section" id="secao-referencias">REFERÊNCIAS</h1>',
     '<div class="page-break"><h1 class="abnt-section" id="secao-referencias">REFERÊNCIAS</h1>'
-  );
-  html = html.replace(
-    '<h1 class="abnt-section" id="secao-apendice">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</h1>',
-    '</div><div class="page-break"><h1 class="abnt-section" id="secao-apendice">APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA</h1>'
   );
 
   // 6. Equações Matemáticas KaTeX

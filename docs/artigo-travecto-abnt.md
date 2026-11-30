@@ -55,7 +55,6 @@ Personalized travel itinerary planning presents intricate computational challeng
 | [**5 DISCUSSÃO E LIMITAÇÕES**](#5-discussão-e-limitações) | **17** |
 | [**6 CONCLUSÃO E TRABALHOS FUTUROS**](#6-conclusão-e-trabalhos-futuros) | **17** |
 | [**REFERÊNCIAS**](#referências) | **19** |
-| [**APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA**](#apêndice-a--guia-de-reprodução-experimental-gratuita) | **19** |
 
 ---
 
@@ -329,54 +328,3 @@ NURSAID, Muhammad et al. A review on multi-objective traveling salesman problem 
 OPENSTREETMAP CONTRIBUTORS. **OpenStreetMap Nominatim Geocoding Engine**. Cambridge: OpenStreetMap Foundation, 2024. Disponível em: <https://nominatim.openstreetmap.org/>. Acesso em: 26 nov. 2026.
 
 VALHALLA TEAM. **Valhalla Open-Source Routing Engine**. São Francisco: Mapzen / Linux Foundation, 2024. Disponível em: <https://github.com/valhalla/valhalla>. Acesso em: 26 nov. 2026.
-
----
-
-## APÊNDICE A — GUIA DE REPRODUÇÃO EXPERIMENTAL GRATUITA (STEP-BY-STEP)
-
-O projeto Travecto foi projetado para reprodução imediata por avaliadores da banca sem necessidade de configurações de chaves de API pagas ou serviços em nuvem.
-
-### A.1 Requisitos Mínimos de Sistema
-- **Node.js**: Versão 20.x ou superior (desenvolvido e testado em v22.10.2 LTS);
-- **npm**: Versão 10.x ou superior;
-- **Sistema Operacional**: Compatível com Windows 10/11, Linux (Ubuntu/Debian) e macOS;
-- **Docker & Docker Compose** *(Opcional)*: Para execução em contêineres isolados.
-
-### A.2 Instruções de Execução Local
-
-1. **Clonagem do Repositório**:
-   ```bash
-   git clone https://github.com/israeloliveiradev/travectoai.git
-   cd travectoai
-   ```
-
-2. **Instalação das Dependências (Monorepo)**:
-   ```bash
-   npm install
-   ```
-
-3. **Execução da Bateria de Testes Automatizados**:
-   Para atestar as 14 evidências de conformidade arquitetural, execute:
-   ```bash
-   npm test
-   ```
-   *Resultado esperado*: `pass 14, fail 0, cancelled 0` com duração total inferior a 3 segundos.
-
-4. **Compilação e Verificação Estática de Tipagem (TypeScript)**:
-   ```bash
-   npm run build
-   ```
-   *Resultado esperado*: Compilação de backend e frontend (`vite build`) com zero erros de tipagem.
-
-5. **Inicialização do Sistema Completo em Modo de Desenvolvimento**:
-   ```bash
-   npm run dev
-   ```
-   - **Backend & Orquestrador LangGraph**: Ativo em `http://localhost:3002`;
-   - **Frontend Interativo (Vite)**: Disponível em `http://localhost:5173`;
-   - **Health Check da Arquitetura**: `http://localhost:3002/api/health`.
-
-### A.3 Roteiro de Demonstração para Avaliação da Banca
-1. Abra `http://localhost:5173` e visualize a prévia real na página inicial;
-2. Acesse `/app/nova` para testar o planejamento autônomo (digite "Nova York", "Tóquio" ou "Barcelona", selecione datas e clique em "Gerar Roteiro");
-3. Na página de visualização do roteiro gerado (`/app/viagens/:tripId`), pressione `Ctrl + K` (ou `Cmd + K` no Mac) para abrir o **Inspetor Técnico Dev / MCP** e auditar os nós de execução do LangGraph, chamadas MCP e citações documentais em tempo de execução.
