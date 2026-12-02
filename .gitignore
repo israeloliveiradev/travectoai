@@ -33,4 +33,8 @@ Thumbs.db
 *.code-workspace
 _specs
 
+# Local presentation study guide (kept local only)
+docs/evidencias/GUIA_DEFESA_BANCA.*
+scripts/build-guia-pdf.js
+
 

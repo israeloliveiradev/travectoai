@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travecto — Apresentação Oficial para Banca Examinadora</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23131b2e'/><path d='M9 21.5 15.5 11l7.5 10' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><circle cx='9' cy='21.5' r='2.6' fill='white'/><circle cx='23' cy='21' r='2.6' fill='%232563eb'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       TRAVECTO OFFICIAL VISUAL IDENTITY TOKENS
+       Espelhado diretamente de packages/frontend/src/index.css
+       ========================================================================= */
+    :root {
+      --surface: #faf8ff;
+      --surface-dim: #e8ecfa;
+      --card: #ffffff;
+      --card-tint: #f2f3ff;
+      --card-accent: #eaedff;
+      --card-strong: #dae2fd;
+      --ink: #131b2e;
+      --ink-2: #434655;
+      --ink-3: #686d80;
+      --inverse-bg: #161d2f;
+      --inverse-ink: #eef0ff;
+      --border: #d8ddf0;
+      --border-strong: #b9c2e0;
+      --primary: #004ac6;
+      --primary-bright: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --secondary: #006c49;
+      --secondary-bright: #10b981;
+      --secondary-container: #d1fae5;
+      --secondary-ink: #005c3d;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --shadow-sm: 0 2px 10px rgba(19, 27, 46, 0.05);
+      --shadow-md: 0 12px 32px rgba(19, 27, 46, 0.09);
+      --shadow-lg: 0 24px 56px rgba(19, 27, 46, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    html.dark {
+      --surface: #0e1320;
+      --surface-dim: #111726;
+      --card: #151c2e;
+      --card-tint: #192238;
+      --card-accent: #1e2842;
+      --card-strong: #273454;
+      --ink: #eef0ff;
+      --ink-2: #c3c8dd;
+      --ink-3: #8c93ae;
+      --inverse-bg: #080c15;
+      --inverse-ink: #eef0ff;
+      --border: #25304d;
+      --border-strong: #37466e;
+      --primary: #6b9fff;
+      --primary-bright: #3b82f6;
+      --primary-soft: rgba(107, 159, 255, 0.14);
+      --secondary: #4edea3;
+      --secondary-bright: #34d399;
+      --secondary-container: rgba(16, 185, 129, 0.16);
+      --secondary-ink: #6cf8bb;
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --danger: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle architectural grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(0, 108, 73, 0.08), transparent 38%),
+        linear-gradient(to right, rgba(115, 118, 134, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(115, 118, 134, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================================
+       TOP HUD NAVIGATION BAR
+       ========================================================================= */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .hud-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--card-tint);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .block-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-bright);
+      flex-shrink: 0;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .status-pill:hover { border-color: var(--primary-bright); color: var(--primary); }
+    .status-pill .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .status-pill.online {
+      background: var(--secondary-container);
+      border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+      color: var(--secondary-ink);
+    }
+    .status-pill.online .led {
+      background: var(--secondary-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+    .status-pill.offline {
+      background: var(--amber-soft);
+      border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+      color: var(--amber);
+    }
+    .status-pill.offline .led { background: var(--amber); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--card-tint);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .timer-pill.warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .timer-pill.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .hud-btn:hover {
+      border-color: var(--primary-bright);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .hud-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+       SLIDE STAGE & TRANSITIONS
+       ========================================================================= */
+    .deck {
+      position: fixed;
+      top: 58px;
+      bottom: 54px;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 26px 44px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(34px) scale(0.99);
+      pointer-events: none;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-34px) scale(0.99);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* =========================================================================
+       TYPOGRAPHY & HEADERS
+       ========================================================================= */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .eyebrow.emerald {
+      color: var(--secondary-ink);
+      background: var(--secondary-container);
+    }
+
+    .eyebrow.amber {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .eyebrow.danger {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.1vw, 52px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: clamp(14.5px, 1.35vw, 17px);
+      line-height: 1.55;
+      color: var(--ink-2);
+      max-width: 880px;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .slide-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =========================================================================
+       CARDS, GRIDS, BADGES & BUTTONS
+       ========================================================================= */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-2-wide { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 22px; align-items: stretch; }
+    .grid-2-img { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 22px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-tint {
+      background: var(--card-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .card-dark {
+      background: var(--inverse-bg);
+      color: var(--inverse-ink);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-highlight {
+      background: linear-gradient(135deg, var(--primary-soft), var(--secondary-container));
+      border: 1px solid color-mix(in srgb, var(--primary-bright) 30%, transparent);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.emerald { color: var(--secondary); }
+    .kpi-label { font-size: 12px; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+
+    .btn-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      box-shadow: 0 6px 16px rgba(0, 74, 198, 0.24);
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-live:hover {
+      background: var(--primary-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-live.emerald {
+      background: var(--secondary);
+      box-shadow: 0 6px 16px rgba(0, 108, 73, 0.24);
+    }
+    .btn-live.emerald:hover { background: #008258; }
+
+    .btn-live.ghost {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-live.ghost:hover {
+      border-color: var(--primary-bright);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-live.dark {
+      background: var(--inverse-bg);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-live.dark:hover { background: #1f2942; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* =========================================================================
+       SCREENSHOT FRAMES (ZOOMABLE)
+       ========================================================================= */
+    .shot-frame {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .shot-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .shot-chrome {
+      height: 26px;
+      padding: 0 10px;
+      background: var(--card-tint);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+    .shot-dots { display: flex; gap: 5px; }
+    .shot-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
+    .shot-dots span:nth-child(1) { background: #f87171; }
+    .shot-dots span:nth-child(2) { background: #fbbf24; }
+    .shot-dots span:nth-child(3) { background: #34d399; }
+
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      object-fit: cover;
+      object-position: top;
+    }
+    .shot-frame.compact img { max-height: 235px; }
+    .shot-frame.tall img { max-height: 430px; }
+
+    .shot-caption {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(19, 27, 46, 0.82);
+      color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    /* =========================================================================
+       CLEAN LISTS, CODE & FORMULAS
+       ========================================================================= */
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary-bright);
+      font-weight: 700;
+    }
+    .list li strong { color: var(--ink); }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--card-accent);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    pre.code-block {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      background: #0d1322;
+      color: #dbeafe;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(107, 159, 255, 0.2);
+      overflow-x: auto;
+    }
+    .tok-k { color: #93c5fd; }
+    .tok-s { color: #6cf8bb; }
+    .tok-n { color: #fcd34d; }
+    .tok-c { color: #7c89a6; }
+
+    /* Pure CSS publication-grade math formula box */
+    .formula-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--card-tint);
+      border: 1px solid var(--border-strong);
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 18px;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.92em;
+    }
+    .frac .num { padding: 0 6px 3px; border-bottom: 1.5px solid var(--ink); }
+    .frac .den { padding: 3px 6px 0; }
+    .sqrt { display: inline-flex; align-items: center; }
+    .sqrt .rad { border-top: 1.5px solid var(--ink); padding: 1px 4px 0; margin-left: -1px; }
+
+    /* =========================================================================
+       TABLES
+       ========================================================================= */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 9px 12px;
+      background: var(--card-tint);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table td {
+      padding: 8.5px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+    .pill-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--secondary-container);
+      color: var(--secondary-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-blue {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       FLOW DIAGRAMS (LANGGRAPH & CLEAN ARCHITECTURE)
+       ========================================================================= */
+    .graph-flow {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto 1fr auto 1fr auto 1fr auto auto;
+      align-items: center;
+      gap: 7px;
+    }
+    .graph-terminal {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--inverse-bg);
+      color: #ffffff;
+      text-align: center;
+    }
+    .graph-terminal.end { background: var(--secondary); }
+    .graph-arrow {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--primary-bright);
+      font-weight: 800;
+      text-align: center;
+    }
+    .graph-node {
+      background: var(--card);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--primary-bright);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .graph-node.rag { border-top-color: #7c3aed; }
+    .graph-node.mcp { border-top-color: var(--secondary-bright); }
+    .graph-node.synth { border-top-color: #d97706; }
+    .graph-node .n-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .graph-node .n-lat {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .graph-node p { font-size: 12px; line-height: 1.4; color: var(--ink-2); }
+
+    .arch-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .arch-layer {
+      display: grid;
+      grid-template-columns: 185px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-left: 5px solid var(--primary);
+    }
+    .arch-layer.l1 { border-left-color: #006c49; background: color-mix(in srgb, var(--secondary-container) 35%, var(--card)); }
+    .arch-layer.l2 { border-left-color: #004ac6; }
+    .arch-layer.l3 { border-left-color: #7c3aed; }
+    .arch-layer.l4 { border-left-color: #d97706; }
+    .arch-layer .layer-title { font-family: var(--font-display); font-weight: 800; font-size: 14.5px; color: var(--ink); }
+    .arch-layer .layer-path { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
+
+    /* =========================================================================
+       Q&A ACCORDION
+       ========================================================================= */
+    .qa-list { display: flex; flex-direction: column; gap: 10px; }
+    details.qa-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      transition: border-color 0.15s ease;
+    }
+    details.qa-item[open] {
+      border-color: var(--primary-bright);
+      box-shadow: var(--shadow-sm);
+    }
+    details.qa-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.qa-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    details.qa-item[open] summary::after { content: '−'; }
+    details.qa-item .qa-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    /* =========================================================================
+       BOTTOM HUD & PROGRESS BAR
+       ========================================================================= */
+    .hud-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      z-index: 40;
+    }
+
+    .progress-track {
+      position: fixed;
+      bottom: 53px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 41;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary-bright));
+      width: 6%;
+      transition: width 0.3s ease;
+    }
+
+    .nav-controls { display: flex; align-items: center; gap: 10px; }
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 68px;
+      text-align: center;
+    }
+    .shortcuts-hint {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--card-tint);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       SPEAKER NOTES DRAWER (TOGGLE WITH N)
+       ========================================================================= */
+    .notes-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 66px;
+      width: min(460px, calc(100vw - 40px));
+      max-height: 46vh;
+      overflow-y: auto;
+      background: var(--inverse-bg);
+      color: var(--inverse-ink);
+      border: 1px solid rgba(107, 159, 255, 0.35);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-lg);
+      z-index: 55;
+      display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .notes-speaker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #6cf8bb;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .notes-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    .notes-body strong { color: #ffffff; }
+
+    /* =========================================================================
+       SLIDE GRID OVERVIEW MODAL (TOGGLE WITH G)
+       ========================================================================= */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 19, 32, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 80;
+      display: none;
+      padding: 36px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: block; }
+    .overview-head {
+      max-width: 1200px;
+      margin: 0 auto 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+    }
+    .overview-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .overview-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .overview-card:hover { border-color: var(--primary-bright); transform: translateY(-2px); }
+    .overview-card.current { border-color: var(--secondary-bright); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+    .overview-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .overview-title { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--ink); }
+    .overview-meta { font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }
+
+    /* =========================================================================
+       IMAGE LIGHTBOX
+       ========================================================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 21, 0.92);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    /* =========================================================================
+       COVER SLIDE ACCENTS
+       ========================================================================= */
+    .cover-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .member-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .member-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .member-role { font-size: 11px; color: var(--ink-3); }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #0d1322;
+      color: #6cf8bb;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border: 1px solid rgba(108, 248, 187, 0.3);
+      cursor: pointer;
+    }
+    .copy-chip:hover { border-color: #6cf8bb; }
+
+    @media (max-width: 980px) {
+      .cover-hero, .grid-2, .grid-2-wide, .grid-2-img, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .graph-flow { grid-template-columns: 1fr; }
+      .graph-arrow { transform: rotate(90deg); }
+      .slide { padding: 18px 20px; }
+      .brand-sub, .shortcuts-hint { display: none; }
+    }
+
+    @media print {
+      .hud-top, .hud-bottom, .progress-track, .notes-drawer, .overview-modal, .lightbox { display: none !important; }
+      html, body, .deck { position: static; overflow: visible; height: auto; }
+      .slide { position: static; opacity: 1 !important; transform: none !important; page-break-after: always; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP HUD BAR
+       ========================================================================= -->
+  <header class="hud-top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#131b2e" />
+        <path d="M9 21.5 15.5 11l7.5 10" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="9" cy="21.5" r="2.6" fill="#ffffff" />
+        <circle cx="23" cy="21" r="2.6" fill="#3b82f6" />
+      </svg>
+      <span class="brand-title">Travecto</span>
+      <span class="brand-sub">Pós-Graduação em IA · Defesa Oficial</span>
+    </div>
+
+    <div class="hud-center">
+      <div class="block-pill" id="hudBlock">
+        <span class="block-dot"></span>
+        <span id="hudBlockText">Capa · Visão Geral</span>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" class="status-pill" id="healthPill" title="Clique para verificar http://localhost:3002/api/health">
+        <span class="led"></span>
+        <span id="healthText">Verificando localhost…</span>
+      </button>
+      <button type="button" class="timer-pill" id="timerBtn" title="Clique para Iniciar/Pausar cronômetro de 25 min (Duplo clique zera)">
+        ⏱ <span id="timerDisplay">00:00</span> / 25:00
+      </button>
+      <button type="button" class="hud-btn" id="notesBtn" title="Notas do Orador (Tecla N)">📝 Notas</button>
+      <button type="button" class="hud-btn" id="overviewBtn" title="Grade de Slides (Tecla G)">⊞ Slides</button>
+      <button type="button" class="hud-btn" id="themeBtn" title="Alternar Claro/Escuro (Tecla D)">◐ Tema</button>
+      <button type="button" class="hud-btn" id="fsBtn" title="Tela Cheia (Tecla F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SLIDE DECK CONTAINER (15 SLIDES)
+       ========================================================================= -->
+  <main class="deck" id="deck">
+
+    <!-- =======================================================================
+         SLIDE 1: CAPA OFICIAL
+         ======================================================================= -->
+    <section class="slide active" data-title="Capa Oficial" data-block="Capa · Visão Geral"
+      data-notes="<strong>Boas-vindas:</strong> Cumprimente o Prof. Alexandre Moraes de Souza Lima e a banca avaliadora. Apresente o Travecto como um assistente inteligente de roteirização urbana multiagente que combina Clean Architecture, LangGraph, RAG Vetorial e MCP operando 100% em localhost a custo zero.">
+      <div class="slide-inner">
+        <div class="cover-hero">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <span class="eyebrow">Pós-Graduação em Inteligência Artificial · 2026</span>
+            <h1>Travecto: Assistente Multiagente para Planejamento Urbano Determinístico</h1>
+            <p class="lead">
+              Arquitetura de agentes orientada a <strong>Grafos de Estados (LangGraph)</strong>, <strong>RAG Vetorial (TF-IDF + Cosseno)</strong> e <strong>Model Context Protocol (MCP)</strong> sob Clean Architecture em 4 camadas.
+            </p>
+
+            <div class="card-tint" style="padding:14px 16px;">
+              <div style="font-size:12px; color:var(--ink-3); font-weight:600;">DISCIPLINA & ORIENTAÇÃO</div>
+              <div style="font-size:14px; font-weight:700; color:var(--ink); margin-top:3px;">
+                Construção De Assistentes Virtuais Inteligentes
+              </div>
+              <div style="font-size:13px; color:var(--ink-2); margin-top:2px;">
+                Docente Responsável: <strong>Prof. Alexandre Moraes de Souza Lima</strong>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:4px;">
+              <a class="btn-live" href="http://localhost:5173/" target="_blank">🚀 Abrir Aplicação (Localhost:5173) ↗</a>
+              <a class="btn-live emerald" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=rag" target="_blank">🔍 Abrir Inspetor RAG/MCP ↗</a>
+              <a class="btn-live ghost" href="../Entrega Artigo - Travecto.pdf" target="_blank">📄 Artigo ABNT (PDF)</a>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card" style="padding:18px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--primary); text-transform:uppercase;">Integrantes da Equipe</span>
+              </div>
+              <div class="team-grid">
+                <div class="member-chip">
+                  <div class="avatar">IO</div>
+                  <div class="member-name">Israel Oliveira</div>
+                </div>
+                <div class="member-chip">
+                  <div class="avatar">MO</div>
+                  <div class="member-name">Mateus Oliveira</div>
+                </div>
+                <div class="member-chip">
+                  <div class="avatar">ML</div>
+                  <div class="member-name">Marcus Vinicius de Lima</div>
+                </div>
+                <div class="member-chip">
+                  <div class="avatar">AA</div>
+                  <div class="member-name">Almir Carlos de Araujo</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="card" style="padding:14px; text-align:center;">
+                <div class="kpi-val">~23 ms</div>
+                <div class="kpi-label">Ciclo LangGraph</div>
+              </div>
+              <div class="card" style="padding:14px; text-align:center;">
+                <div class="kpi-val emerald">14 / 14</div>
+                <div class="kpi-label">Testes Aprovados</div>
+              </div>
+              <div class="card" style="padding:14px; text-align:center;">
+                <div class="kpi-val">R$ 0</div>
+                <div class="kpi-label">Custo de Execução</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 2: PROBLEMA, MOTIVAÇÃO & LANDING PAGE
+         ======================================================================= -->
+    <section class="slide" data-title="Problema & Proposta de Valor" data-block="Problema & Motivação"
+      data-notes="<strong>Fala sugerida:</strong> Planejar uma viagem urbana é um problema clássico do Caixeiro Viajante com janelas de tempo, múltiplos modais e orçamento finito. Prompts ingênuos em LLMs sofrem com alucinação geográfica (sugerir dois pontos a 30km em 15 minutos), erros de câmbio e dependência de APIs pagas. O Travecto resolve isso unindo Engenharia de Software rigorosa com agentes determinísticos.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow">Motivação Científica &amp; Proposta de Valor</span>
+            <h2>Por que Prompts Ingênuos Falham em Roteirização Urbana?</h2>
+          </div>
+          <a class="btn-live" href="http://localhost:5173/" target="_blank">🌐 Abrir Landing Page ↗</a>
+        </div>
+
+        <div class="grid-2-img">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card" style="border-left:4px solid var(--danger);">
+              <h3 style="color:var(--danger); margin-bottom:8px;">Limitações de Wrappers de LLM Puros</h3>
+              <ul class="list">
+                <li><strong>Alucinação Geográfica:</strong> Sugerem atrações impossíveis de conectar na mesma janela de tempo (violação do TSP urbano).</li>
+                <li><strong>Cálculos Não-Determinísticos:</strong> Erram conversões de câmbio, IOF, tarifas de metrô e tetos orçamentários.</li>
+                <li><strong>Caixa-Preta e Lock-in:</strong> Dependência crítica de APIs pagas sem auditoria do raciocínio nem garantias de parada.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="border-left:4px solid var(--secondary);">
+              <h3 style="color:var(--secondary); margin-bottom:8px;">A Resposta do Travecto</h3>
+              <ul class="list">
+                <li><strong>Grafo Determinístico (LangGraph):</strong> Fluxo finito de 4 nós com estado tipado e eventos SSE em ~23 ms.</li>
+                <li><strong>Ancoragem Documental (RAG):</strong> Só exibe <em>"Dica Local"</em> quando há similaridade vetorial positiva nos guias.</li>
+                <li><strong>Ferramentas Abertas (MCP):</strong> Clima e câmbio isolados via JSON-RPC 2.0 (padrão Anthropic), custo zero e offline-first.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="shot-frame tall" onclick="openLightbox(this)">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>http://localhost:5173/</span>
+              <span>🔍 Ampliar</span>
+            </div>
+            <img src="img/01_landing_page.png" alt="Landing Page do Travecto" />
+            <span class="shot-caption">Identidade visual nativa · Prévia imediata sem fricção</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 3: CLEAN ARCHITECTURE
+         ======================================================================= -->
+    <section class="slide" data-title="Clean Architecture (4 Camadas)" data-block="Clean Architecture"
+      data-notes="<strong>Fala sugerida:</strong> Em IA, frameworks evoluem a cada trimestre. Por isso adotamos Clean Architecture (Robert C. Martin): o Domínio tem ZERO dependências de Express, React ou LangGraph. Se trocarmos o motor vetorial ou o provedor de mapas amanhã, as entidades de viagem, Haversine e validação de orçamento permanecem intactas e 100% testáveis.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow">Arquitetura · Engenharia de Software</span>
+            <h2>Clean Architecture: Regra da Dependência & Desacoplamento</h2>
+          </div>
+          <a class="btn-live ghost" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=architecture" target="_blank">🏛️ Ver Aba Arquitetura ao Vivo ↗</a>
+        </div>
+
+        <div class="arch-stack">
+          <div class="arch-layer l1">
+            <div>
+              <div class="layer-title">1. Domain (Núcleo)</div>
+              <div class="layer-path">backend/src/domain/</div>
+            </div>
+            <div style="font-size:13px; color:var(--ink-2);">
+              Entidades (<code class="inline">Itinerary</code>, <code class="inline">DayPlan</code>, <code class="inline">Activity</code>, <code class="inline">TransitLeg</code>), Value Objects (<code class="inline">GeoCoordinates</code>, <code class="inline">Budget</code>, <code class="inline">DateRange</code>), Padrão <code class="inline">Result</code> e Interfaces de Portas (<code class="inline">IVectorStoreRepository</code>, <code class="inline">IMCPClient</code>, <code class="inline">IDestinationAtlas</code>).
+            </div>
+            <span class="pill-ok">0 deps externas</span>
+          </div>
+
+          <div class="arch-layer l2">
+            <div>
+              <div class="layer-title">2. Application</div>
+              <div class="layer-path">backend/src/application/</div>
+            </div>
+            <div style="font-size:13px; color:var(--ink-2);">
+              Casos de Uso (<code class="inline">GenerateItinerary</code>, <code class="inline">IndexTravelDocument</code>, <code class="inline">QueryDestinationContext</code>, <code class="inline">ExecuteMcpTool</code>) e contrato estrito de saída <code class="inline">ItinerarySchema</code> validado em runtime com <strong>Zod</strong>.
+            </div>
+            <span class="pill-blue">Contratos Zod</span>
+          </div>
+
+          <div class="arch-layer l3">
+            <div>
+              <div class="layer-title">3. Infrastructure</div>
+              <div class="layer-path">backend/src/infrastructure/</div>
+            </div>
+            <div style="font-size:13px; color:var(--ink-2);">
+              Orquestrador <strong>LangGraph StateGraph</strong> (4 nós), <strong>Travecto Vector Engine</strong> (TF-IDF + Cosseno), <strong>Servidor MCP</strong> (Clima & Câmbio), <strong>Destination Atlas</strong> (6 curados + Gazetteer + Nominatim) e <strong>Mobility Planner</strong>.
+            </div>
+            <span class="pill-blue">Adaptadores</span>
+          </div>
+
+          <div class="arch-layer l4">
+            <div>
+              <div class="layer-title">4. Presentation</div>
+              <div class="layer-path">backend/src/presentation/ + frontend/</div>
+            </div>
+            <div style="font-size:13px; color:var(--ink-2);">
+              API REST Express + <strong>Server-Sent Events (SSE)</strong> com DTOs Zod na borda HTTP, consumida pelo Frontend <strong>React 18 + Vite + Tailwind + Leaflet</strong> com Inspetor Técnico integrado.
+            </div>
+            <span class="pill-blue">REST + SSE + UI</span>
+          </div>
+        </div>
+
+        <div class="card-tint" style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 18px;">
+          <div style="font-size:13px; color:var(--ink-2);">
+            <strong>Por que não apenas um Jupyter Notebook?</strong> Um notebook serve para exploração pontual, mas não valida arquitetura em camadas, contratos de API, streaming SSE, tratamento de erros de interface (Break-UI) nem interoperabilidade cliente-servidor MCP.
+          </div>
+          <span class="pill-ok" style="white-space:nowrap;">Produção-Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 4: ORQUESTRAÇÃO LANGGRAPH STATEGRAPH
+         ======================================================================= -->
+    <section class="slide" data-title="Orquestração LangGraph StateGraph" data-block="LangGraph StateGraph"
+      data-notes="<strong>Fala sugerida:</strong> Modelamos o agente como uma máquina de estados finita e dirigida G = (V, E, S) usando LangGraph. Diferente de agentes ReAct livres que podem entrar em loop infinito, cada nó atualiza o canal imutável TravectoGraphState com critérios explícitos de parada (START -> 4 nós -> END) e limite rígido de recursão. Cada transição emite eventos SSE em tempo real.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow">Orquestração · Máquina de Estados</span>
+            <h2>Máquina de Estados Finita com LangGraph StateGraph</h2>
+          </div>
+          <a class="btn-live" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=execution" target="_blank">⚡ Ver Aba Execução (SSE) ↗</a>
+        </div>
+
+        <div class="graph-flow">
+          <div class="graph-terminal">START</div>
+          <div class="graph-arrow">→</div>
+
+          <div class="graph-node">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="n-name">1. collect_preferences</span>
+              <span class="n-lat">1.8 ms</span>
+            </div>
+            <p>Valida orçamento, datas e estilo (Zod); resolve destino no Atlas (curado, gazetteer ou OSM).</p>
+          </div>
+          <div class="graph-arrow">→</div>
+
+          <div class="graph-node rag">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="n-name">2. retrieve_context</span>
+              <span class="n-lat">3.4 ms</span>
+            </div>
+            <p>Busca vetorial TF-IDF + Similaridade de Cosseno nos 37 chunks dos guias Markdown locais.</p>
+          </div>
+          <div class="graph-arrow">→</div>
+
+          <div class="graph-node mcp">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="n-name">3. call_mcp_tools</span>
+              <span class="n-lat">11.2 ms</span>
+            </div>
+            <p>Executa em paralelo (<code class="inline">Promise.all</code>) clima sazonal e câmbio via servidor MCP.</p>
+          </div>
+          <div class="graph-arrow">→</div>
+
+          <div class="graph-node synth">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="n-name">4. synthesize_itinerary</span>
+              <span class="n-lat">6.8 ms</span>
+            </div>
+            <p>Aloca turnos, calcula rotas intermodais, injeta selos <em>Dica Local</em> e valida <code class="inline">ItinerarySchema</code>.</p>
+          </div>
+          <div class="graph-arrow">→</div>
+          <div class="graph-terminal end">END</div>
+        </div>
+
+        <div class="grid-2-wide">
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Garantias Matemáticas de Parada & Estado</h3>
+            <ul class="list">
+              <li><strong>Grafo Acíclico Dirigido (DAG):</strong> <code class="inline">G = (V, E, S)</code> sem arestas de retrocesso ilimitadas — término garantido em 4 transições determinísticas.</li>
+              <li><strong>Estado Compartilhado Imutável:</strong> Canal <code class="inline">TravectoGraphState</code> com reducers tipados acumulando <code class="inline">stepLogs</code>, <code class="inline">ragContext</code>, <code class="inline">mcpWeather</code> e <code class="inline">mcpCurrency</code>.</li>
+              <li><strong>Trava de Segurança:</strong> <code class="inline">recursionLimit = 10</code> no runtime do LangGraph impede qualquer loop infinito mesmo em extensões futuras.</li>
+              <li><strong>Observabilidade Real (SSE):</strong> Cada transição <code class="inline">started → completed</code> é transmitida via <em>Server-Sent Events</em> para a UI.</li>
+            </ul>
+          </div>
+
+          <div class="shot-frame compact" onclick="openLightbox(this)">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>Inspetor · Aba Execução</span>
+              <span>🔍 Ampliar</span>
+            </div>
+            <img src="img/06_inspector_execucao.png" alt="Aba Execução do LangGraph no Inspetor Técnico" />
+            <span class="shot-caption">Ciclo completo auditável em ~23,2 ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 5: CASO PRINCIPAL — DASHBOARD & NOVA VIAGEM
+         ======================================================================= -->
+    <section class="slide" data-title="Demo: Dashboard & Nova Viagem" data-block="Demo · Dashboard & CRUD"
+      data-notes="<strong>Fala sugerida:</strong> Agora vamos ao vivo no localhost! No Dashboard (/app), temos CRUD completo com persistência por sessão (editar título, duplicar, excluir com confirmação). Em Nova Viagem (/app/nova), escolhemos qualquer cidade, datas com cálculo bidirecional e estilo. Ao clicar em Gerar Roteiro, o grafo LangGraph executa em streaming SSE e entrega o roteiro validado pelo Zod.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow emerald">Demonstração ao Vivo · Caso Principal</span>
+            <h2>Demonstração ao Vivo: Fluxo Completo de Criação & CRUD</h2>
+          </div>
+          <div class="btn-row">
+            <a class="btn-live" href="http://localhost:5173/app" target="_blank">📋 Abrir Dashboard (/app) ↗</a>
+            <a class="btn-live emerald" href="http://localhost:5173/app/nova" target="_blank">✨ Nova Viagem (/app/nova) ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="shot-frame" onclick="openLightbox(this)">
+              <div class="shot-chrome">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <span>http://localhost:5173/app</span>
+                <span>🔍 Ampliar</span>
+              </div>
+              <img src="img/02_dashboard_crud.png" alt="Dashboard CRUD de Viagens" />
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <h3>1. Gestão Completa (CRUD) no Dashboard</h3>
+              <p style="font-size:13px; color:var(--ink-2); margin-top:4px; line-height:1.5;">
+                Isolamento de sessão via <code class="inline">localStorage</code> particionado; renomeação inline, duplicação instantânea e exclusão protegida por diálogo de confirmação.
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="shot-frame" onclick="openLightbox(this)">
+              <div class="shot-chrome">
+                <div class="shot-dots"><span></span><span></span><span></span></div>
+                <span>http://localhost:5173/app/nova</span>
+                <span>🔍 Ampliar</span>
+              </div>
+              <img src="img/03_nova_viagem_form.png" alt="Formulário de Nova Viagem" />
+            </div>
+            <div class="card" style="padding:14px 16px;">
+              <h3>2. Orquestração em Tempo Real (POST + SSE)</h3>
+              <p style="font-size:13px; color:var(--ink-2); margin-top:4px; line-height:1.5;">
+                Suporta destinos únicos ou combinados (ex.: <strong>Austin &amp; San Antonio</strong> ou <strong>Tóquio</strong>), moeda ISO 4217, ritmo e interesses especiais disparando o grafo LangGraph.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 6: CASO PRINCIPAL — WORKSPACE, MAPA & HAVERSINE
+         ======================================================================= -->
+    <section class="slide" data-title="Workspace, Mobilidade & Haversine" data-block="Workspace & Mobilidade"
+      data-notes="<strong>Fala sugerida:</strong> No Workspace de Tóquio (/app/viagens/tokyo-day-01), vejam a riqueza operacional: timeline sincronizada com mapa Leaflet, rotas intermodais reais (Metrô Linha Ginza/Yamanote com tarifa em Ienes e cartão Suica, Carro por App e Caminhada com calorias). Cada parada mostra o selo Dica Local vindo do RAG e as distâncias respeitam a fórmula geodésica de Haversine.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow emerald">Caso Principal · Mobilidade &amp; Mapa</span>
+            <h2>Workspace Interativo: Mobilidade Intermodal &amp; Precisão Geodésica</h2>
+          </div>
+          <a class="btn-live emerald" href="http://localhost:5173/app/viagens/tokyo-day-01" target="_blank">🗼 Abrir Roteiro de Tóquio ao Vivo ↗</a>
+        </div>
+
+        <div class="grid-2-img">
+          <div style="display:flex; flex-direction:column; gap:13px;">
+            <div class="card">
+              <h3 style="margin-bottom:8px;">3 Modais Simultâneos por Trecho (<code class="inline">TransitLeg</code>)</h3>
+              <ul class="list">
+                <li><strong>Transporte Público:</strong> Linha oficial com cor, estação de embarque/desembarque, headway e tarifa local (ex.: ¥ 180 / Suica; CapMetro US$ 1,25).</li>
+                <li><strong>Carro por Aplicativo:</strong> Estimativa de tempo em tráfego urbano e faixa de preço rateada por ocupação (4 passageiros/carro).</li>
+                <li><strong>Caminhada Pedonal:</strong> Percurso real pelas ruas (polylines), duração e estimativa calórica (<code class="inline">E ≈ 0,05 × dist_m</code>).</li>
+              </ul>
+            </div>
+
+            <div class="card-tint" style="padding:14px 16px;">
+              <div style="font-size:11.5px; font-weight:700; color:var(--primary); text-transform:uppercase; font-family:var(--font-mono); margin-bottom:8px;">
+                Distância Geodésica — Fórmula de Haversine (R = 6.371 km)
+              </div>
+              <div class="formula-box" style="font-size:15.5px; padding:10px 12px;">
+                <span><i>d</i> = 2<i>R</i> &middot; arcsin</span>
+                <span class="sqrt">(&radic;<span class="rad">sin&sup2;(<i>&Delta;&phi;</i>/2) + cos(<i>&phi;</i><sub>1</sub>)cos(<i>&phi;</i><sub>2</sub>)sin&sup2;(<i>&Delta;&lambda;</i>/2)</span>)</span>
+              </div>
+              <p style="font-size:12px; color:var(--ink-3); margin-top:7px;">
+                Implementada diretamente em <code class="inline">GeoCoordinates</code> para validar coerência geográfica entre paradas consecutivas.
+              </p>
+            </div>
+          </div>
+
+          <div class="shot-frame tall" onclick="openLightbox(this)">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>http://localhost:5173/app/viagens/tokyo-day-01</span>
+              <span>🔍 Ampliar</span>
+            </div>
+            <img src="img/04_caso_principal_roteiro_mapa.png" alt="Workspace do Roteiro de Tóquio com Mapa Interativo Leaflet" />
+            <span class="shot-caption">Timeline + Dica Local (RAG) + Rotas Leaflet sincronizadas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 7: CENÁRIO DE FALHA & DEGRADAÇÃO GRACIOSA
+         ======================================================================= -->
+    <section class="slide" data-title="Tratamento de Erros & Degradação Graciosa" data-block="Resiliência & Fallback"
+      data-notes="<strong>Fala sugerida:</strong> Um bom assistente se prova quando algo dá errado ou foge do previsto. Aqui mostramos nossas 4 barreiras defensivas: validação estrita no Domínio (Value Objects + Result Pattern), validação HTTP via Zod, e degradação graciosa em 3 camadas caso o usuário digite um país que NÃO possui guia no RAG (ex.: Lisboa ou Cairo) — o sistema nunca quebra nem inventa citações falsas.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow amber">Cenário de Falha &amp; Limites</span>
+            <h2>Engenharia Defensiva: Tratamento de Erros &amp; Degradação Graciosa</h2>
+          </div>
+          <a class="btn-live ghost" href="http://localhost:3002/api/health" target="_blank">💚 Testar /api/health ↗</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="border-top:4px solid var(--danger);">
+            <h3>1. Barreiras no Domínio</h3>
+            <ul class="list" style="margin-top:8px;">
+              <li><strong>Padrão <code class="inline">Result&lt;T, E&gt;</code>:</strong> Falhas de domínio retornam erros tipados sem exceções não tratadas.</li>
+              <li><strong><code class="inline">GeoCoordinates</code>:</strong> Bloqueia latitudes fora de <code class="inline">[-90, 90]</code> e longitudes fora de <code class="inline">[-180, 180]</code>.</li>
+              <li><strong><code class="inline">Budget</code>:</strong> Rejeita valores negativos e códigos monetários fora da norma ISO 4217.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--primary-bright);">
+            <h3>2. Validação nas Bordas (Zod)</h3>
+            <ul class="list" style="margin-top:8px;">
+              <li><strong>Entrada HTTP:</strong> Payloads malformados são interceptados antes de acionar o grafo LangGraph (HTTP 400).</li>
+              <li><strong>Saída <code class="inline">ItinerarySchema</code>:</strong> Garante que nenhum roteiro incompleto ou corrompido chegue ao usuário.</li>
+              <li><strong>XSS Zero:</strong> Escapamento nativo no React + sanitização de strings de entrada.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--secondary-bright);">
+            <h3>3. País Fora do RAG?</h3>
+            <ul class="list" style="margin-top:8px;">
+              <li><strong>Atlas em 3 Camadas:</strong> 6 Curados → Gazetteer Mundial Offline → Nominatim (OSM).</li>
+              <li><strong>0 Chunks no RAG:</strong> Não trava e <em>não alucina</em>; omite eticamente o selo "Dica Local".</li>
+              <li><strong>Blueprints Paramétricos:</strong> Gera roteiro estruturado em torno do centro real + moeda oficial.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-dark">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-family:var(--font-mono); font-size:11.5px; color:#6cf8bb; font-weight:700;">FALLBACK EM CASCATA — TRAVECTO DESTINATION ATLAS</span>
+            <span style="font-family:var(--font-mono); font-size:11px; color:#93c5fd;">packages/backend/src/infrastructure/geo/travecto-destination-atlas.ts</span>
+          </div>
+          <pre class="code-block" style="margin:0; border:none; padding:10px 12px;"><span class="tok-c">// 1º Catálogo Curado (6 cidades + rotas reais) → 2º Gazetteer Offline → 3º OpenStreetMap Nominatim</span>
+<span class="tok-k">const</span> knownCities = <span class="tok-k">this</span>.findKnownCities(destination);
+<span class="tok-k">if</span> (knownCities.length &gt; <span class="tok-n">0</span>) <span class="tok-k">return</span> { query: destination, cities: knownCities };
+<span class="tok-k">const</span> geocoded = <span class="tok-k">this</span>.onlineGeocoder ? <span class="tok-k">await</span> <span class="tok-k">this</span>.onlineGeocoder.geocode(destination) : <span class="tok-k">null</span>;
+<span class="tok-k">if</span> (geocoded) <span class="tok-k">return</span> { query: destination, cities: [geocoded] };
+<span class="tok-k">throw new</span> DestinationNotFoundError(destination); <span class="tok-c">// Erro tipado tratado graciosamente na API</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 8: HARDENING DE INTERFACE — BREAK-UI
+         ======================================================================= -->
+    <section class="slide" data-title="Hardening de UI (Break-UI)" data-block="Hardening · Break-UI"
+      data-notes="<strong>Fala sugerida:</strong> Além das falhas de backend, aplicamos a disciplina Break-UI para provar resiliência visual diante de dados extremos. Clique no botão para abrir o roteiro extremo ao vivo: um destino galês de 58 caracteres sem espaço (Llanfairpwllgwyngyll...), ideogramas chineses, orçamento de R$ 1,48 milhão e temperaturas árticas de -38°C. A interface se adapta sem estourar nenhuma caixa.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow danger">Cenário de Estresse Adversarial · Break-UI</span>
+            <h2>Hardening de Interface: Disciplina Break-UI ao Vivo</h2>
+          </div>
+          <a class="btn-live dark" href="http://localhost:5173/app/viagens/worst-case-itinerary" target="_blank">⚠️ Abrir Roteiro Extremo (Break-UI) ↗</a>
+        </div>
+
+        <div class="grid-2-img">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="card">
+              <h3 style="margin-bottom:8px;">Dados Adversariais Injetados no Teste</h3>
+              <ul class="list">
+                <li><strong>String de 58 chars sem espaço:</strong> <code class="inline">Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch</code></li>
+                <li><strong>Multi-alfabeto (CJK + Latino):</strong> Combinação com <code class="inline">斯瓦尔巴群岛</code> (Svalbard, Noruega) e acentuação complexa.</li>
+                <li><strong>Valores Limítrofes:</strong> Orçamento de <strong>R$ 1.489.750,50</strong> (8 viajantes), clima polar <strong>-38°C</strong> e textos de 2.000+ caracteres.</li>
+                <li><strong>Defesa CSS + Contrato:</strong> <code class="inline">min-w-0</code>, <code class="inline">break-words</code>, <code class="inline">overflow-hidden</code> e validação automatizada na suíte de testes (<code class="inline">Worst case data hardening</code>).</li>
+              </ul>
+            </div>
+
+            <div class="card-tint" style="padding:14px 16px;">
+              <div style="font-size:12.5px; color:var(--ink-2); line-height:1.5;">
+                <strong>Como demonstrar na hora:</strong> Clique em <em>"Abrir Roteiro Extremo"</em> acima ou, dentro do Inspetor Técnico (<kbd>Ctrl+K</kbd>), na aba <strong>Execução</strong>, clique em <em>"Abrir roteiro extremo (break-ui)"</em>.
+              </div>
+            </div>
+          </div>
+
+          <div class="shot-frame tall" onclick="openLightbox(this)">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>http://localhost:5173/app/viagens/worst-case-itinerary</span>
+              <span>🔍 Ampliar</span>
+            </div>
+            <img src="img/05_cenario_falha_break_ui.png" alt="Cenário Break-UI com dados extremos" />
+            <span class="shot-caption">Zero quebra de layout sob carga adversarial extrema</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 9: INTEGRAÇÃO 1 — RAG VETORIAL
+         ======================================================================= -->
+    <section class="slide" data-title="Integração 1: RAG Vetorial" data-block="Integração · RAG Vetorial"
+      data-notes="<strong>Fala sugerida:</strong> Abrindo o Inspetor Técnico na aba RAG, provamos a recuperação real de documentos: temos 6 guias curados em Markdown fatiados em 37 chunks (600 chars, 120 overlap). Ao clicar no atalho 'Tóquio: Bagagem Shinkansen', o TravectoVectorEngine calcula a Similaridade de Cosseno em ~1,18 ms e mostra os fragmentos que originam o selo Dica Local. Depois clique em '+ Florianópolis ao vivo' para provar atualização dinâmica em runtime!">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow" style="background:rgba(124,58,237,0.12); color:#6d28d9;">Integração 1 · Recuperação Documental (RAG)</span>
+            <h2>RAG Vetorial Real: TF-IDF, Cosseno &amp; Atualização Dinâmica</h2>
+          </div>
+          <div class="btn-row">
+            <a class="btn-live" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=rag" target="_blank">📚 Abrir Aba RAG ao Vivo ↗</a>
+            <a class="btn-live ghost" href="http://localhost:3002/api/rag/documents" target="_blank">{ } GET /api/rag/documents ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-2-img">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card">
+              <h3 style="margin-bottom:8px;">Pipeline do <code class="inline">TravectoVectorEngine</code></h3>
+              <ul class="list">
+                <li><strong>Corpus Curado:</strong> 6 guias Markdown (Tóquio, Paris, Roma, Rio, Austin, San Antonio) → <strong>37 chunks</strong> (600 chars / 120 overlap).</li>
+                <li><strong>Indexação Dinâmica:</strong> <code class="inline">POST /api/rag/documents</code> ou botão <strong>+ Florianópolis ao vivo</strong> fatia e recalcula TF-IDF sem reiniciar.</li>
+                <li><strong>Ancoragem Visual:</strong> Apenas chunks com score <code class="inline">cos &gt; 0</code> geram o selo dourado <strong>"Dica Local"</strong> nas paradas do itinerário.</li>
+                <li><strong>Performance:</strong> Latência de busca de <strong>1,18 ms</strong> em memória, 100% determinístico e custo zero.</li>
+              </ul>
+            </div>
+
+            <div class="card-tint" style="padding:12px 16px;">
+              <div style="font-size:11px; font-weight:700; color:#6d28d9; font-family:var(--font-mono); text-transform:uppercase; margin-bottom:6px;">
+                Similaridade de Cosseno sobre Vetores TF-IDF
+              </div>
+              <div class="formula-box" style="font-size:15.5px; padding:10px 12px;">
+                <span>Sim(<i>q&#8407;</i>, <i>d&#8407;</i>) =</span>
+                <span class="frac">
+                  <span class="num">&sum;<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>q</i><sub><i>i</i></sub> <i>d</i><sub><i>i</i></sub></span>
+                  <span class="den">
+                    <span class="sqrt">&radic;<span class="rad">&sum;<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>q</i><sub><i>i</i></sub><sup>2</sup></span></span>
+                    &middot;
+                    <span class="sqrt">&radic;<span class="rad">&sum;<sub><i>i</i>=1</sub><sup><i>n</i></sup> <i>d</i><sub><i>i</i></sub><sup>2</sup></span></span>
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="shot-frame tall" onclick="openLightbox(this)">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>Inspetor · Aba RAG (Busca + Atalhos + Indexação ao Vivo)</span>
+              <span>🔍 Ampliar</span>
+            </div>
+            <img src="img/10_inspector_rag_novo.png" alt="Painel RAG do Inspetor Técnico" />
+            <span class="shot-caption">Teste ao vivo: 1 clique em "Tóquio" + "+ Florianópolis"</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 10: INTEGRAÇÃO 2 — SERVIDOR MCP
+         ======================================================================= -->
+    <section class="slide" data-title="Integração 2: Servidor MCP (Anthropic)" data-block="Integração · Servidor MCP"
+      data-notes="<strong>Fala sugerida:</strong> Na aba MCP do Inspetor, demonstramos o Model Context Protocol — o padrão aberto da Anthropic baseado em JSON-RPC 2.0 e JSON Schema. Em vez de o LLM chutar clima ou errar contas de câmbio, o nó call_mcp_tools invoca concorrentemente (Promise.all em 11,2 ms) weather_forecast_tool e currency_exchange_tool. Clique no atalho 'Câmbio R$ 10.000 -> JPY' e depois expanda 'Ver payload JSON-RPC oficial'!">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow emerald">Integração 2 · Model Context Protocol (MCP)</span>
+            <h2>Model Context Protocol (MCP): Ferramentas Determinísticas JSON-RPC 2.0</h2>
+          </div>
+          <div class="btn-row">
+            <a class="btn-live emerald" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=mcp" target="_blank">🔌 Abrir Aba MCP ao Vivo ↗</a>
+            <a class="btn-live ghost" href="http://localhost:3002/api/mcp/tools" target="_blank">{ } GET /api/mcp/tools ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-2-img">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="card">
+              <h3 style="margin-bottom:8px;">Por que MCP em vez de Function Calling Proprietário?</h3>
+              <ul class="list">
+                <li><strong>Padrão Aberto (Anthropic):</strong> Arquitetura cliente-servidor desacoplada via <strong>JSON-RPC 2.0</strong> + <strong>JSON Schema</strong>.</li>
+                <li><strong>Interoperabilidade Real:</strong> As ferramentas do Travecto podem ser consumidas por Claude Desktop, Cursor ou qualquer agente MCP sem reescrita.</li>
+                <li><strong>Execução Concorrente (~11,2 ms):</strong> <code class="inline">Promise.all</code> no nó <code class="inline">call_mcp_tools</code> aciona simultaneamente:
+                  <br>• <code class="inline">weather_forecast_tool</code> (estação, °C, chuva, UV, roupas);
+                  <br>• <code class="inline">currency_exchange_tool</code> (taxa comercial, IOF 1,1%, spread, dicas de pagamento).
+                </li>
+              </ul>
+            </div>
+
+            <pre class="code-block" style="margin:0;"><span class="tok-c">// Contrato real executado via POST /api/mcp/execute</span>
+{
+  <span class="tok-k">"toolName"</span>: <span class="tok-s">"currency_exchange_tool"</span>,
+  <span class="tok-k">"input"</span>: { <span class="tok-k">"destination"</span>: <span class="tok-s">"Tóquio"</span>, <span class="tok-k">"baseCurrency"</span>: <span class="tok-s">"BRL"</span>, <span class="tok-k">"targetCurrency"</span>: <span class="tok-s">"JPY"</span>, <span class="tok-k">"amount"</span>: <span class="tok-n">10000</span> },
+  <span class="tok-k">"success"</span>: <span class="tok-n">true</span>, <span class="tok-k">"protocol"</span>: <span class="tok-s">"JSON-RPC 2.0 / MCP"</span>
+}</pre>
+          </div>
+
+          <div class="shot-frame tall" onclick="openLightbox(this)">
+            <div class="shot-chrome">
+              <div class="shot-dots"><span></span><span></span><span></span></div>
+              <span>Inspetor · Aba MCP (Atalhos + Cards Visuais + Payload JSON-RPC)</span>
+              <span>🔍 Ampliar</span>
+            </div>
+            <img src="img/11_inspector_mcp_novo.png" alt="Painel MCP do Inspetor Técnico" />
+            <span class="shot-caption">1 clique para executar Clima ou Câmbio + inspecionar JSON-RPC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 11: VALIDAÇÃO EXPERIMENTAL & 14 TESTES
+         ======================================================================= -->
+    <section class="slide" data-title="Validação & 14 Testes Automatizados" data-block="Validação · 14 Testes"
+      data-notes="<strong>Fala sugerida:</strong> Para encerrar com evidência empírica de engenharia, rodamos ao vivo no terminal o comando 'npm test'. Todos os 14 testes unitários e de integração — cobrindo Domínio, Haversine, Atlas multi-cidade, Vector Engine RAG, ferramentas MCP, pipeline LangGraph completo e Break-UI — passam em cerca de 1,1 segundo com 0 falhas e custo zero.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow">Evidência Empírica &amp; Reprodutibilidade</span>
+            <h2>Validação Experimental: 14 / 14 Testes Aprovados em ~1,1s</h2>
+          </div>
+          <button type="button" class="copy-chip" onclick="copyText('npm test', this)">
+            <span>$ npm test</span>
+            <span style="opacity:0.75;">📋 Copiar</span>
+          </button>
+        </div>
+
+        <div class="grid-2-wide">
+          <pre class="code-block" style="font-size:11.8px; line-height:1.58;">> @travecto/backend@1.0.0 test · tsx --test test/travecto.test.ts
+
+<span class="tok-s">✔</span> Domain - Value Objects &amp; Entity Validation <span class="tok-c">(1.95ms)</span>
+<span class="tok-s">✔</span> Domain - Result Pattern &amp; Type Guards <span class="tok-c">(0.15ms)</span>
+<span class="tok-s">✔</span> Domain - GeoCoordinates measures real distances and rejects invalid points <span class="tok-c">(0.22ms)</span>
+<span class="tok-s">✔</span> Domain - TransitLeg requires details for the recommended mode <span class="tok-c">(0.31ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Destination atlas resolves multi-city trips offline <span class="tok-c">(2.00ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Mobility planner uses precomputed street routes &amp; lines <span class="tok-c">(0.77ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Precomputed routes keep directions and walking readable <span class="tok-c">(0.81ms)</span>
+<span class="tok-s">✔</span> Application - Curated catalog lists destinations with photos and counts <span class="tok-c">(0.92ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Vector engine keeps guide bullets intact and finds them <span class="tok-c">(1.34ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Guide tip extractor turns a matching bullet into local tip <span class="tok-c">(1.08ms)</span>
+<span class="tok-s">✔</span> Infrastructure - MCP Tools Execution <span class="tok-c">(11.09ms)</span>
+<span class="tok-s">✔</span> Infrastructure - LangGraph pipeline satisfies ItinerarySchema (Zod) <span class="tok-c">(45.25ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Austin &amp; San Antonio trip splits days &amp; uses CapMetro <span class="tok-c">(23.01ms)</span>
+<span class="tok-s">✔</span> Infrastructure - Worst case data hardening (break-ui) <span class="tok-c">(8.07ms)</span>
+
+<span class="tok-n">ℹ tests 14 | pass 14 | fail 0 | duration_ms 1084.09</span></pre>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Etapa do Grafo</th>
+                  <th>Latência</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code class="inline">collect_preferences</code></td><td><strong>1,8 ms</strong></td><td><span class="pill-ok">OK</span></td></tr>
+                <tr><td><code class="inline">retrieve_context</code> (RAG)</td><td><strong>3,4 ms</strong></td><td><span class="pill-ok">OK</span></td></tr>
+                <tr><td><code class="inline">call_mcp_tools</code> (MCP)</td><td><strong>11,2 ms</strong></td><td><span class="pill-ok">OK</span></td></tr>
+                <tr><td><code class="inline">synthesize_itinerary</code></td><td><strong>6,8 ms</strong></td><td><span class="pill-ok">OK</span></td></tr>
+                <tr style="background:var(--card-tint);"><td><strong>Ciclo Completo (SSE)</strong></td><td><strong>~23,2 ms</strong></td><td><span class="pill-ok">100%</span></td></tr>
+              </tbody>
+            </table>
+
+            <div class="card-highlight">
+              <div style="font-size:13px; color:var(--ink); line-height:1.5;">
+                <strong>Reprodutibilidade Acadêmica Garantida:</strong> Qualquer avaliador clona o repositório, roda <code class="inline">npm install &amp;&amp; npm test</code> e reproduz integralmente os resultados sem cartão de crédito ou API keys pagas.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 12: LIMITAÇÕES, TRABALHOS FUTUROS & CONCLUSÃO
+         ======================================================================= -->
+    <section class="slide" data-title="Trabalhos Futuros (v2.0) & Conclusão" data-block="Roadmap v2.0 & Conclusão"
+      data-notes="<strong>Fala sugerida:</strong> Demonstrando maturidade científica, delimitamos o escopo atual e mapeamos 4 evoluções naturais para a v2.0: RAG Híbrido com embeddings neurais locais (ONNX/WASM), feeds GTFS-Realtime, servidores MCP de reserva direta (Amadeus/Hotelaria) e persistência relacional SQLite/Prisma. Agradecemos à banca e ficamos à disposição para perguntas!">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow">Maturidade Científica &amp; Encerramento</span>
+            <h2>Limitações Conhecidas, Roadmap v2.0 &amp; Conclusão</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="border-top:4px solid var(--primary-bright);">
+            <h3 style="margin-bottom:10px;">Roadmap de Trabalhos Futuros (Versão 2.0)</h3>
+            <ul class="list">
+              <li><strong>RAG Híbrido Local (Denso + Esparso):</strong> Combinar TF-IDF com embeddings neurais compactos via ONNX/WebAssembly (<code class="inline">all-MiniLM-L6-v2</code>) para capturar sinônimos complexos mantendo custo zero.</li>
+              <li><strong>Trânsito em Tempo Real (GTFS-RT):</strong> Integrar alertas de atrasos, interdições e desvios dinâmicos no <code class="inline">MobilityPlanner</code>.</li>
+              <li><strong>MCP de Reserva &amp; Checkout:</strong> Acoplar servidores MCP externos (Amadeus / redes hoteleiras) para emissão autônoma de bilhetes.</li>
+              <li><strong>Persistência Multi-Dispositivo:</strong> SQLite/PostgreSQL via Prisma + exportação de cronogramas em <code class="inline">.ics</code> (Google/Apple Calendar).</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top:4px solid var(--secondary-bright); display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <h3 style="margin-bottom:10px;">Síntese das Contribuições Alcançadas</h3>
+              <ul class="list">
+                <li><strong>Arquitetura Robusta:</strong> Clean Architecture real protegendo o domínio contra volatilidade de frameworks de IA.</li>
+                <li><strong>Determinismo &amp; Auditabilidade:</strong> LangGraph StateGraph com critérios formais de parada e Inspetor Técnico embutido.</li>
+                <li><strong>Integrações Reais Verificáveis:</strong> RAG vetorial atualizável em runtime + Servidor MCP JSON-RPC 2.0.</li>
+                <li><strong>Engenharia de Qualidade:</strong> 14 testes automatizados, hardening Break-UI e documentação científica ABNT completa.</li>
+              </ul>
+            </div>
+
+            <div class="card-dark" style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-family:var(--font-display); font-weight:800; font-size:17px;">Obrigado! Perguntas da Banca?</div>
+                <div style="font-size:12px; color:#93c5fd; margin-top:2px;">Israel Oliveira · Mateus Oliveira · Marcus Vinicius de Lima · Almir Carlos de Araujo</div>
+              </div>
+              <button type="button" class="btn-live emerald" onclick="goToSlide(12)">🎛️ Painel Localhost →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 13: CENTRAL DE CONTROLE LOCALHOST (HUB DE DEMO & Q&A)
+         ======================================================================= -->
+    <section class="slide" data-title="Central de Controle Localhost" data-block="Hub Interativo · Demo & Q&A"
+      data-notes="<strong>Dica para o Q&A:</strong> Deixe este slide aberto durante as perguntas dos professores! Qualquer tela, endpoint de API, aba do Inspetor Técnico ou PDF que o avaliador pedir para ver está a 1 clique de distância.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow emerald">Hub Operacional de Demonstração</span>
+            <h2>Central de Links Rápidos — Localhost &amp; Entregáveis</h2>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="copy-chip" onclick="copyText('npm run dev', this)">$ npm run dev 📋</button>
+            <button type="button" class="copy-chip" onclick="copyText('npm test', this)">$ npm test 📋</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h3>🌐 Frontend (localhost:5173)</h3>
+            <a class="btn-live ghost" href="http://localhost:5173/" target="_blank" style="justify-content:space-between;"><span>1. Landing Page</span><span>/ ↗</span></a>
+            <a class="btn-live ghost" href="http://localhost:5173/app" target="_blank" style="justify-content:space-between;"><span>2. Dashboard CRUD</span><span>/app ↗</span></a>
+            <a class="btn-live ghost" href="http://localhost:5173/app/nova" target="_blank" style="justify-content:space-between;"><span>3. Nova Viagem (SSE)</span><span>/app/nova ↗</span></a>
+            <a class="btn-live" href="http://localhost:5173/app/viagens/tokyo-day-01" target="_blank" style="justify-content:space-between;"><span>4. Caso Principal (Tóquio)</span><span>tokyo-day-01 ↗</span></a>
+            <a class="btn-live dark" href="http://localhost:5173/app/viagens/worst-case-itinerary" target="_blank" style="justify-content:space-between;"><span>5. Cenário Falha (Break-UI)</span><span>worst-case ↗</span></a>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h3>🔬 Inspetor Técnico (Modo Banca)</h3>
+            <a class="btn-live ghost" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=execution" target="_blank" style="justify-content:space-between;"><span>Aba 1 · Execução LangGraph</span><span>tab=execution ↗</span></a>
+            <a class="btn-live" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=rag" target="_blank" style="justify-content:space-between;"><span>Aba 2 · RAG + Florianópolis</span><span>tab=rag ↗</span></a>
+            <a class="btn-live emerald" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=mcp" target="_blank" style="justify-content:space-between;"><span>Aba 3 · MCP Clima &amp; Câmbio</span><span>tab=mcp ↗</span></a>
+            <a class="btn-live ghost" href="http://localhost:5173/app/viagens/tokyo-day-01?inspector=true&tab=architecture" target="_blank" style="justify-content:space-between;"><span>Aba 4 · Clean Architecture</span><span>tab=architecture ↗</span></a>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+            <h3>⚙️ API Backend &amp; Documentos</h3>
+            <a class="btn-live ghost" href="http://localhost:3002/api/health" target="_blank" style="justify-content:space-between;"><span>Health Check JSON</span><span>:3002/health ↗</span></a>
+            <a class="btn-live ghost" href="http://localhost:3002/api/rag/documents" target="_blank" style="justify-content:space-between;"><span>Guias Indexados RAG</span><span>/api/rag ↗</span></a>
+            <a class="btn-live ghost" href="http://localhost:3002/api/mcp/tools" target="_blank" style="justify-content:space-between;"><span>Schemas Ferramentas MCP</span><span>/api/mcp ↗</span></a>
+            <a class="btn-live ghost" href="../Entrega Artigo - Travecto.pdf" target="_blank" style="justify-content:space-between;"><span>📄 Artigo Científico ABNT</span><span>PDF ↗</span></a>
+            <a class="btn-live ghost" href="APRESENTACAO_BANCA.md" target="_blank" style="justify-content:space-between;"><span>📁 Relatório de Evidências</span><span>MD ↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 14: BACKUP Q&A — PARTE 1 (ARQUITETURA & IA)
+         ======================================================================= -->
+    <section class="slide" data-title="Backup Q&A · Parte 1 (Técnica)" data-block="Backup · Arguição da Banca"
+      data-notes="<strong>Slides de Apoio para Arguição:</strong> Se a banca fizer uma dessas perguntas técnicas, clique no item correspondente para expandir o argumento fundamentado.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow">Slides de Apoio · Arguição Técnica (Parte 1/2)</span>
+            <h2>Respostas Fundamentadas para Perguntas da Banca</h2>
+          </div>
+        </div>
+
+        <div class="qa-list">
+          <details class="qa-item" open>
+            <summary>Q1. Por que construir uma aplicação completa em vez de entregar apenas um Jupyter Notebook?</summary>
+            <div class="qa-body">
+              Notebooks são excelentes para experimentação exploratória, mas assistentes virtuais em produção exigem <strong>orquestração de estado persistente, contratos tipados na borda HTTP (Zod), streaming SSE, protocolo cliente-servidor MCP real, validação de interface contra dados extremos (Break-UI) e testes automatizados</strong>. Entregar a aplicação completa em Clean Architecture eleva o rigor de engenharia sem perder a facilidade de reprodução (<code class="inline">npm install &amp;&amp; npm test</code>).
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q2. Por que TF-IDF + Similaridade de Cosseno no RAG em vez de embeddings pagos (OpenAI)?</summary>
+            <div class="qa-body">
+              Três justificativas técnicas: <strong>(1) Custo zero e reprodutibilidade acadêmica</strong> sem chaves ou cartão de crédito; <strong>(2) Latência de 1,18 ms</strong> em memória contra 150–400 ms de rede em APIs externas; <strong>(3) Determinismo e auditabilidade termo a termo</strong>. Como o domínio é fechado em guias locais curados, o TF-IDF entrega alta precisão lexical (termos como "Shinkansen", "Louvre", "CapMetro"). Na v2.0, combinaremos com embeddings neurais locais via ONNX.
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q3. Como o LangGraph evita loops infinitos ou alucinações contínuas?</summary>
+            <div class="qa-body">
+              O agente é formalizado como um grafo dirigido finito <code class="inline">G = (V, E, S)</code> com fluxo determinístico (<code class="inline">START → collect_preferences → retrieve_context → call_mcp_tools → synthesize_itinerary → END</code>), canal de estado imutável (<code class="inline">TravectoGraphState</code>) e trava rígida de <code class="inline">recursionLimit = 10</code>, tornando ciclos infinitos matematicamente impossíveis.
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q4. Qual a diferença prática entre MCP e o Function Calling proprietário da OpenAI?</summary>
+            <div class="qa-body">
+              O Function Calling da OpenAI é acoplado à API de um único fornecedor. O <strong>Model Context Protocol (MCP)</strong>, padrão aberto da Anthropic, desacopla cliente e servidor usando <strong>JSON-RPC 2.0</strong> e <strong>JSON Schema</strong>. As mesmas ferramentas <code class="inline">weather_forecast_tool</code> e <code class="inline">currency_exchange_tool</code> podem ser consumidas por qualquer agente compatível sem alterar uma linha de código.
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q5. Por que Clean Architecture em vez de MVC tradicional?</summary>
+            <div class="qa-body">
+              Pela rápida obsolescência das bibliotecas de IA. Em Clean Architecture, a camada de <strong>Domínio</strong> tem zero dependências externas. Podemos trocar Express, LangGraph ou o motor vetorial preservando 100% das regras de negócio (orçamento, coordenadas, Haversine, deslocamentos) e sua suíte de testes unitários.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 15: BACKUP Q&A — PARTE 2 (FUNCIONALIDADE & DADOS)
+         ======================================================================= -->
+    <section class="slide" data-title="Backup Q&A · Parte 2 (Dados & Resiliência)" data-block="Backup · Arguição da Banca"
+      data-notes="<strong>Slides de Apoio para Arguição (Parte 2):</strong> Perguntas sobre países fora do RAG, funcionamento offline, latência de ~23ms e validação de atrações reais.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <div class="slide-header-left">
+            <span class="eyebrow emerald">Slides de Apoio · Funcionalidade &amp; Resiliência (Parte 2/2)</span>
+            <h2>Perguntas sobre Dados, Offline, Latência e Grounding</h2>
+          </div>
+        </div>
+
+        <div class="qa-list">
+          <details class="qa-item" open>
+            <summary>Q6. O que acontece se eu digitar um país que NÃO tem guia cadastrado no RAG?</summary>
+            <div class="qa-body">
+              O sistema aplica <strong>degradação graciosa em 3 camadas</strong>: o Atlas resolve a cidade via Gazetteer mundial offline ou OpenStreetMap Nominatim (obtendo coordenadas e moeda oficial). O nó <code class="inline">retrieve_context</code> identifica 0 fragmentos relevantes, registra o log e o sintetizador constrói o roteiro via <code class="inline">GENERIC_DAY_BLUEPRINTS</code> sem exibir o selo <em>"Dica Local"</em> (garantindo honestidade epistêmica). Além disso, novos guias podem ser indexados em tempo real via aba RAG ou <code class="inline">POST /api/rag/documents</code>.
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q7. Como vocês garantem que uma atração ou restaurante realmente existe?</summary>
+            <div class="qa-body">
+              Pela barreira de <strong>ancoragem (grounding)</strong>: o catálogo curado usa coordenadas reais verificadas no OpenStreetMap, rotas pré-computadas com polylines viárias reais, fotos da Wikimedia Commons com licença e o selo <em>"Dica Local"</em> só é atribuído quando há correspondência vetorial (<code class="inline">cos &gt; 0</code>) com um guia Markdown verificado.
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q8. Por que a geração leva apenas ~23 ms enquanto LLMs em nuvem levam 5 a 10 segundos?</summary>
+            <div class="qa-body">
+              Porque não dependemos de decodificação auto-regressiva token a token em servidores remotos. O grafo LangGraph, o índice vetorial TF-IDF e o servidor MCP executam localmente em Node.js de forma assíncrona e paralela (<code class="inline">Promise.all</code>), transmitindo eventos via SSE quase instantaneamente.
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q9. Se a internet cair durante a apresentação, o Travecto continua funcionando?</summary>
+            <div class="qa-body">
+              <strong>Sim!</strong> Backend, grafo LangGraph, RAG vetorial com 37 chunks, servidor MCP, catálogo curado (6 cidades com rotas pré-computadas), gazetteer mundial e todos os 14 testes rodam 100% offline. Apenas a geocodificação de cidades inéditas no Nominatim usa rede (com cache local em disco).
+            </div>
+          </details>
+
+          <details class="qa-item">
+            <summary>Q10. Como múltiplos usuários são isolados sem um banco SQL configurado?</summary>
+            <div class="qa-body">
+              Por particionamento de sessão no navegador (<code class="inline">localStorage</code> segregado por <code class="inline">userId</code>), eliminando setup de infraestrutura pesada para avaliação da banca e permitindo reprodução instantânea com um único comando <code class="inline">npm run dev</code>.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       PROGRESS BAR & BOTTOM HUD
+       ========================================================================= -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <footer class="hud-bottom">
+    <div class="nav-controls">
+      <button type="button" class="hud-btn" id="prevBtn" aria-label="Slide anterior">← Anterior</button>
+      <span class="slide-counter" id="slideCounter">1 / 15</span>
+      <button type="button" class="hud-btn" id="nextBtn" aria-label="Próximo slide">Próximo →</button>
+    </div>
+
+    <div class="shortcuts-hint">
+      <span><kbd>←</kbd> <kbd>→</kbd> Navegar</span>
+      <span><kbd>N</kbd> Notas</span>
+      <span><kbd>G</kbd> Todos os Slides</span>
+      <span><kbd>F</kbd> Tela Cheia</span>
+      <span><kbd>D</kbd> Tema</span>
+    </div>
+
+    <div style="font-size:12px; color:var(--ink-3); font-weight:600;" id="hudSpeaker">
+      Travecto · Pós-Graduação em IA
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       SPEAKER NOTES DRAWER
+       ========================================================================= -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Notas da Apresentação">
+    <div class="notes-header">
+      <span class="notes-speaker" id="notesSpeaker">📝 Notas</span>
+      <button type="button" class="hud-btn" id="closeNotesBtn" style="height:26px; font-size:11px;">Fechar (N)</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- =========================================================================
+       SLIDE GRID OVERVIEW MODAL
+       ========================================================================= -->
+  <div class="overview-modal" id="overviewModal" role="dialog" aria-modal="true" aria-label="Visão geral de slides">
+    <div class="overview-head">
+      <div>
+        <h2 style="color:#ffffff; font-size:22px;">Mapa Completo da Apresentação (15 Slides)</h2>
+        <p style="font-size:13px; color:#94a3b8; margin-top:4px;">Clique em qualquer slide para saltar instantaneamente (ideal durante o Q&amp;A)</p>
+      </div>
+      <button type="button" class="hud-btn" id="closeOverviewBtn">Fechar (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- =========================================================================
+       IMAGE ZOOM LIGHTBOX
+       ========================================================================= -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Visualização ampliada" />
+  </div>
+
+  <!-- =========================================================================
+       INTERACTIVE CONTROLLER SCRIPT
+       ========================================================================= -->
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const hudBlockText = document.getElementById('hudBlockText');
+    const hudSpeaker = document.getElementById('hudSpeaker');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesSpeaker = document.getElementById('notesSpeaker');
+    const notesBody = document.getElementById('notesBody');
+    const notesBtn = document.getElementById('notesBtn');
+    const overviewModal = document.getElementById('overviewModal');
+    const overviewGrid = document.getElementById('overviewGrid');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, idx) => {
+        slide.classList.remove('active', 'prev');
+        if (idx === current) slide.classList.add('active');
+        else if (idx < current) slide.classList.add('prev');
+      });
+
+      const active = slides[current];
+      const block = active.dataset.block || '';
+      const title = active.dataset.title || '';
+      const notes = active.dataset.notes || 'Sem notas para este slide.';
+
+      slideCounter.textContent = `${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      hudBlockText.textContent = block;
+      notesSpeaker.textContent = `📝 Slide ${current + 1} · ${title}`;
+      notesBody.innerHTML = notes;
+
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      history.replaceState(null, '', `#slide-${current + 1}`);
+      renderOverview();
+    }
+
+    function goToSlide(index) {
+      overviewModal.classList.remove('open');
+      updateSlide(index);
+    }
+
+    function nextSlide() { if (current < slides.length - 1) updateSlide(current + 1); }
+    function prevSlide() { if (current > 0) updateSlide(current - 1); }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+
+    // Build Overview Grid
+    function renderOverview() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((slide, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'overview-card' + (idx === current ? ' current' : '');
+        btn.innerHTML = `
+          <div class="overview-num">SLIDE ${String(idx + 1).padStart(2, '0')}</div>
+          <div class="overview-title">${slide.dataset.title || 'Slide'}</div>
+          <div class="overview-meta">${slide.dataset.block || ''}</div>
+        `;
+        btn.addEventListener('click', () => goToSlide(idx));
+        overviewGrid.appendChild(btn);
+      });
+    }
+
+    // Speaker Notes toggle
+    function toggleNotes() {
+      const open = notesDrawer.classList.toggle('open');
+      notesBtn.classList.toggle('active', open);
+    }
+    notesBtn.addEventListener('click', toggleNotes);
+    document.getElementById('closeNotesBtn').addEventListener('click', toggleNotes);
+
+    // Overview toggle
+    function toggleOverview() {
+      overviewModal.classList.toggle('open');
+    }
+    document.getElementById('overviewBtn').addEventListener('click', toggleOverview);
+    document.getElementById('closeOverviewBtn').addEventListener('click', toggleOverview);
+
+    // Theme toggle
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('travecto-deck-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      } catch (e) {}
+    }
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    try {
+      if (localStorage.getItem('travecto-deck-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    document.getElementById('fsBtn').addEventListener('click', toggleFullscreen);
+
+    // Lightbox
+    window.openLightbox = function (frame) {
+      const img = frame.querySelector('img');
+      if (!img) return;
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    };
+    window.closeLightbox = function () {
+      document.getElementById('lightbox').classList.remove('open');
+    };
+
+    // Copy CLI helper
+    window.copyText = async function (text, el) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = el.innerHTML;
+        el.innerHTML = `<span>✔ Copiado: ${text}</span>`;
+        setTimeout(() => { el.innerHTML = orig; }, 1600);
+      } catch (e) {}
+    };
+
+    // 25-minute presentation timer
+    let timerSeconds = 0;
+    let timerInterval = null;
+    const timerBtn = document.getElementById('timerBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+
+    function renderTimer() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      timerBtn.classList.remove('warn', 'danger');
+      if (mins >= 24) timerBtn.classList.add('danger');
+      else if (mins >= 20) timerBtn.classList.add('warn');
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          renderTimer();
+        }, 1000);
+      }
+    }
+
+    timerBtn.addEventListener('click', toggleTimer);
+    timerBtn.addEventListener('dblclick', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 0;
+      renderTimer();
+    });
+
+    // Live Localhost Health Monitor
+    const healthPill = document.getElementById('healthPill');
+    const healthText = document.getElementById('healthText');
+
+    async function checkLocalhostHealth() {
+      healthText.textContent = 'Verificando…';
+      try {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), 2200);
+        const res = await fetch('http://localhost:3002/api/health', { signal: controller.signal });
+        clearTimeout(id);
+        if (res.ok) {
+          const data = await res.json();
+          const docs = data?.metrics?.rag?.indexedDocuments ?? 6;
+          const chunks = data?.metrics?.rag?.totalChunks ?? 37;
+          healthPill.classList.remove('offline');
+          healthPill.classList.add('online');
+          healthText.textContent = `Localhost OK · ${docs} guias · ${chunks} chunks`;
+          return;
+        }
+      } catch (e) {}
+      healthPill.classList.remove('online');
+      healthPill.classList.add('offline');
+      healthText.textContent = 'Localhost offline (rode npm run dev)';
+    }
+
+    healthPill.addEventListener('click', checkLocalhostHealth);
+    checkLocalhostHealth();
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'Escape') {
+        overviewModal.classList.remove('open');
+        closeLightbox();
+        return;
+      }
+      if (overviewModal.classList.contains('open')) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Home') {
+        updateSlide(0);
+      } else if (e.key === 'End') {
+        updateSlide(slides.length - 1);
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleOverview();
+      } else if (e.key.toLowerCase() === 'd') {
+        toggleTheme();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key.toLowerCase() === 't') {
+        toggleTimer();
+      }
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Initial slide from URL hash
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    if (hashMatch) {
+      updateSlide(parseInt(hashMatch[1], 10) - 1);
+    } else {
+      updateSlide(0);
+    }
+  </script>
+</body>
+</html>
