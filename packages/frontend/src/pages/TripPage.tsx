@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import L, { LatLngBoundsExpression } from 'leaflet';
 import { DashboardSidebar } from '../components/layout/DashboardSidebar.js';
@@ -8,6 +8,7 @@ import { useTheme } from '../hooks/useTheme.js';
 import { TILE_LAYERS } from '../components/map/map-styles.js';
 import { Itinerary, OrchestrationStepEvent } from '../types/index.js';
 import { TechInspector } from '../components/inspector/TechInspector.js';
+import { WORST_CASE_ITINERARY } from '../fixtures/worst-case-itinerary.js';
 
 const DEFAULT_STEP_EVENTS: OrchestrationStepEvent[] = [
   {
@@ -667,6 +668,8 @@ const TOKYO_DAYS: Record<number, ItineraryDayData> = {
 export const TripPage: React.FC = () => {
   const { theme } = useTheme();
   const { tripId } = useParams<{ tripId: string }>();
+  const navigate = useNavigate();
+  const isWorstCase = tripId === WORST_CASE_ITINERARY.id;
   const [activeDay, setActiveDay] = useState<number>(1);
   const [selectedModalPerSegment, setSelectedModalPerSegment] = useState<Record<string, 'transit' | 'car' | 'walk'>>({
     'seg-1': 'transit',
@@ -692,6 +695,7 @@ export const TripPage: React.FC = () => {
   const mapRef = useRef<L.Map | null>(null);
 
   const [itinerary, setItinerary] = useState<Itinerary | null>(() => {
+    if (tripId === WORST_CASE_ITINERARY.id) return WORST_CASE_ITINERARY;
     if (!tripId || tripId === 'tokyo-day-01') return null;
     try {
       const raw = localStorage.getItem('travecto_saved_itineraries');
@@ -706,6 +710,11 @@ export const TripPage: React.FC = () => {
   });
 
   useEffect(() => {
+    if (tripId === WORST_CASE_ITINERARY.id) {
+      setItinerary(WORST_CASE_ITINERARY);
+      setActiveDay(1);
+      return;
+    }
     if (!tripId || tripId === 'tokyo-day-01') {
       setItinerary(null);
       return;
@@ -1792,6 +1801,11 @@ export const TripPage: React.FC = () => {
               stepEvents={DEFAULT_STEP_EVENTS}
               currentStep={null}
               itinerary={itinerary}
+              isWorstCase={isWorstCase}
+              onToggleWorstCase={() => {
+                setIsInspectorOpen(false);
+                navigate(isWorstCase ? '/app/viagens/tokyo-day-01' : `/app/viagens/${WORST_CASE_ITINERARY.id}`);
+              }}
               onClose={() => setIsInspectorOpen(false)}
             />
           </main>
